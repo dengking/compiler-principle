@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-control-flow~meet.md",
+                "file": "docs/index.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tag-control-flow~meet"
+              "title": "index"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 374.21484375
   },
   "right": {
     "id": "37903c228bb84492",
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-control-flow~meet.md",
+                "file": "docs/index.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-control-flow~meet.md",
+                "file": "docs/index.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-control-flow~meet.md",
+                "file": "docs/index.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,41 +190,50 @@
   },
   "active": "0644f45564660ffc",
   "lastOpenFiles": [
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-abstract-interpretation-trade-completeness-for-soundness.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/未命名.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-Rice's-theorem~undecidable.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/abstract-interpretation.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/lfp=least-fixed-point/lfp=least-fixed-point.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~NFA-to-DFA~powerset-subset-construction-algorithm=子集构造~worklist=工作表~可达子集集合的最小不动点.txt",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/tag-.txt",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/mkdocs.yml",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/index.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-worklist-fixpoint-algorithm.txt",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-transfer-function~monotonic.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-order-dual=上下翻转.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-monotone-dataflow-framework=单调数据流框架.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-live-variable-analysis.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-information-lattice=信息格.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-fix-point~MFP=最大不动点~meet~top-down=自上而下.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-fix-point~LFP=最小不动点~join~bottom-up=自上而下.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-control-flow-join-point=控制流汇合处.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-constant-propagation=常量传播~powerset-lattice=幂集格.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-constant-propagation.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-bit-vector=位向量.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-abstract-interpretation=抽象解释.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-UNDEF=undefined~起点端.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-Rice's-theorem.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-NAC=not-a-constant=终点端.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-LLVM-attributor.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-Galois-connection=Galois连接~soundness=可信.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/mkdocs.yml",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/lfp=least-fixed-point",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/lattice-in-compiler-summary.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/intuition-2.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/intuition-1.md",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices",
-    "docs/compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints",
-    "docs/compiler/middle-end/optimization/Expression-optimization/Common-subexpression-elimination/tag-rolling-hash-Rabin-Karp-hash-去重-CSE=common-subexpression-elimination.txt",
-    "docs/compiler/middle-end/optimization/Expression-optimization/Common-subexpression-elimination/tag-data-flow-analysis~CSE=common-sub-expression-elimination~local.txt"
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/未命名.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/tensorize.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/tag-.txt",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/mkdocs.yml",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/index.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/tag-.txt",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/mkdocs.yml",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/index.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model",
+    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/tag-.txt",
+    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/index.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/mkdocs.yml",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-block-level-programming~Triton.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-block-level-programming~.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-polyhedral-model=多面体模型~华为-AKG.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-polyhedral-model=多面体模型.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-Roofline-model=屋顶线模型.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-AI=arithmetic-intensity=算术强度.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-算术强度（AI=Arithmetic Intensity.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-memory-hierarchy=存储层次.txt",
+    "docs/dl-compiler/pipeline/operator-optimizer/tensorize",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-compilation/index.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tile.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/index.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/tag-profiler~NVIDIA-Nsight Compute.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/tag-profiler~.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/未命名.md",
+    "docs/dl-compiler/pipeline/analysis/shape-propagation/shape-propagation.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/constant-folding&constant-propagation.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/index.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/operator-fusion.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/scheduling-and-execution/index.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/index.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/parallel-and-device-placement/index.md",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/NVM-architecture.jpeg",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-IR.png",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-2-TVM.jpeg",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/Microsoft-Project-Brainwave.jpeg",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/LLVM-IR.jpeg",
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/Intel-NGraph.jpeg"
   ]
 }

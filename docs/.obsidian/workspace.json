@@ -8,59 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "5bc82f55f08842d6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/abstract-interpretation.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "abstract-interpretation"
-            }
-          },
-          {
-            "id": "0f52911caa1cdc2e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "compiler/middle-end/static-analysis/Lattices&Fixpoints/intuition-1.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "intuition-1"
-            }
-          },
-          {
-            "id": "ff070e1583885c4f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "index.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "index"
-            }
-          },
-          {
             "id": "59dea71862b71d5f",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "compiler/middle-end/static-analysis/Lattices&Fixpoints/tag-order-dual=上下翻转.md",
+                "file": "dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tag-order-dual=上下翻转"
+              "title": "tag-decouple-algorithms-from-schedules"
             }
           }
         ]
@@ -201,7 +159,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/abstract-interpretation.md",
+                "file": "dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -229,53 +187,53 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "5bc82f55f08842d6",
+  "active": "59dea71862b71d5f",
   "lastOpenFiles": [
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-abstract-interpretation-trade-completeness-for-soundness.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/abstract-interpretation.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-Rice's-theorem~undecidable.md",
+    "dl-compiler/pipeline/operator-optimizer/Polyhedral-Model之后-Auto-Tiling-与-Auto-Tensorize的技术演进/index.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
+    "dl-compiler/pipeline/operator-optimizer/tensorize/tensorize.md",
+    "dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/index.md",
+    "dl-compiler/pipeline/operator-optimizer/index.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/index.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/tag-.txt",
+    "dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/mkdocs.yml",
+    "dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model",
+    "dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/tag-.txt",
+    "dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/mkdocs.yml",
+    "dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/index.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model",
+    "dl-compiler/pipeline/operator-optimizer/tensorize/tag-.txt",
+    "dl-compiler/pipeline/operator-optimizer/tensorize/mkdocs.yml",
+    "dl-compiler/pipeline/operator-optimizer/tile/tile.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/tag-block-level-programming~Triton.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/tag-memory-hierarchy=存储层次.txt",
+    "dl-compiler/pipeline/operator-optimizer/tile/tag-polyhedral-model=多面体模型~华为-AKG.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/tag-Roofline-model=屋顶线模型.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/tag-AI=arithmetic-intensity=算术强度.md",
     "index.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/tag-.txt",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/lfp=least-fixed-point/lfp=least-fixed-point.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/index.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/mkdocs.yml",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~NFA-to-DFA~powerset-subset-construction-algorithm=子集构造~worklist=工作表~可达子集集合的最小不动点.txt",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-worklist-fixpoint-algorithm.txt",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-transfer-function~monotonic.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-order-dual=上下翻转.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-monotone-dataflow-framework=单调数据流框架.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-live-variable-analysis.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-information-lattice=信息格.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-fix-point~MFP=最大不动点~meet~top-down=自上而下.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-fix-point~LFP=最小不动点~join~bottom-up=自上而下.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-control-flow-join-point=控制流汇合处.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-constant-propagation=常量传播~powerset-lattice=幂集格.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-constant-propagation.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-bit-vector=位向量.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-abstract-interpretation=抽象解释.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-UNDEF=undefined~起点端.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-Rice's-theorem.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-NAC=not-a-constant=终点端.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-LLVM-attributor.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/tag-Galois-connection=Galois连接~soundness=可信.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/mkdocs.yml",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/lfp=least-fixed-point",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/lattice-in-compiler-summary.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/intuition-2.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/intuition-1.md",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices",
-    "compiler/middle-end/analysis/abstract-interpretation&lattices&fixpoints",
-    "compiler/middle-end/optimization",
-    "compiler/middle-end/analysis/data-flow-analysis/tag-register-allocation~live-variable-analysis=活跃变量分析.txt",
-    "dl-compiler/books/新智元-深度学习的IR之争/programming-language-IR.png",
-    "dl-compiler/books/新智元-深度学习的IR之争/XLA.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/NVM-architecture.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/NNVM-IR.png",
-    "dl-compiler/books/新智元-深度学习的IR之争/NNVM-2-TVM.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/Intel-NGraph.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/Microsoft-Project-Brainwave.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/LLVM-IR.jpeg",
-    "AI-compiler/books/新智元-深度学习的IR之争/programming-language-IR.png"
+    "dl-compiler/pipeline/operator-optimizer/tensorize",
+    "dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-compilation/index.md",
+    "dl-compiler/pipeline/operator-optimizer/tile/index.md",
+    "dl-compiler/pipeline/operator-optimizer/Polyhedral-compilation/index.md",
+    "dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/tag-profiler~NVIDIA-Nsight Compute.md",
+    "dl-compiler/pipeline/analysis/shape-propagation/shape-propagation.md",
+    "dl-compiler/pipeline/memory-optimization/tensor-lifetime-analysis/tensor-lifetime-analysis.md",
+    "dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/constant-folding&constant-propagation.md",
+    "dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/index.md",
+    "dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/operator-fusion.md",
+    "dl-compiler/pipeline/graph-optimizer/scheduling-and-execution/index.md",
+    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/index.md",
+    "dl-compiler/pipeline/graph-optimizer/parallel-and-device-placement/index.md",
+    "dl-compiler/pipeline/graph-optimizer/operator-transformation/index.md",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/NVM-architecture.jpeg",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-IR.png",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-2-TVM.jpeg",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/Microsoft-Project-Brainwave.jpeg",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/LLVM-IR.jpeg",
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/Intel-NGraph.jpeg",
+    "dl-compiler/books/新智元-深度学习的IR之争/programming-language-IR.png"
   ]
 }

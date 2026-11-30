@@ -229,30 +229,30 @@ $$
 
 ### 1.4.1　语义保持变换
 
-两类编译器的每一次优化，本质上都是一个保持语义的程序变换。判断变换是否合法、证明变换是否正确，依赖的是相同的形式化工具：操作语义、等价关系、不变式。区别只在于"语义"的定义不同（见 1.6.5 节）。
+两类编译器的每一次优化，本质上都是一个保持语义的程序变换。判断变换是否合法、证明变换是否正确，依赖的是相同的形式化工具：[[docs/compiler/3-layers-of-a-language-specification/semantic/formal-semantic/operational-semantics/operational-semantics|操作语义]]、等价关系、不变式。区别只在于"语义"的定义不同（见 1.6.5 节）。
 
 ### 1.4.2　中间表示的设计原则
 
 无论哪一类编译器，好的 IR 都要满足以下原则：
 
-- **显式化**：把隐含的信息变成显式的，例如 SSA 把定义—使用关系变成显式的。
-- **规范化**：同一含义尽量只有一种表达方式，便于模式匹配。
-- **可分析**：方便进行依赖分析、别名分析、形状推导等。
+- **显式化**：把隐含的信息变成显式的，例如 SSA 把**定义—使用关系**变成显式的。
+- **规范化**：同一含义尽量只有一种表达方式，便于**模式匹配**。
+- **可分析**：方便进行**依赖分析**、**别名分析**、**形状推导**等。
 - **可组合**：Pass 之间可以自由组合。
 
-深度学习编译器的图 IR 普遍采用 SSA 形式，TVM 的 Relax、XLA 的 HLO、MLIR 的各个方言都是如此。函数式表示、区域（region）与块参数等概念也在两边通用。
+深度学习编译器的图 IR 普遍采用 **SSA** 形式，TVM 的 Relax、XLA 的 HLO、MLIR 的各个方言都是如此。**函数式表示**、区域（region）与**块参数**等概念也在两边通用。
 
 ### 1.4.3　数据流分析与依赖分析
 
-传统编译器中的活跃变量分析、到达定值分析、常量传播，在计算图上都有对应形式，例如张量生命周期分析、形状传播、常量子图识别。
+传统编译器中的**活跃变量分析**、**到达定值分析**、**常量传播**，在计算图上都有对应形式，例如[[dl-compiler/pipeline/memory-optimization/tensor-lifetime-analysis/tensor-lifetime-analysis|张量生命周期分析]]、[[dl-compiler/pipeline/analysis/shape-propagation/shape-propagation|形状传播]]、[[dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/constant-folding&constant-propagation|常量子图识别]]。
 
-循环优化所依赖的**数据依赖理论**，例如依赖向量、距离向量、方向向量，以及判断循环变换合法性的方法，是传统编译器和张量编译器共同的基础。
+**循环优化**所依赖的**数据依赖理论**，例如依赖向量、距离向量、方向向量，以及判断循环变换合法性的方法，是传统编译器和张量编译器共同的基础。
 
 ### 1.4.4　循环变换与多面体模型
 
 循环分块（tiling）、交换（interchange）、融合（fusion）、分裂（fission）、展开（unrolling）、倾斜（skewing）等变换，最初是为了让 FORTRAN 数值程序在向量机和缓存体系上高效运行而研究的。张量编译器的调度原语，本质上就是这些变换的参数化封装。
 
-多面体模型把循环嵌套视为整数集合与仿射映射，从而把循环变换转化为数学上的线性规划或整数规划问题。它在传统编译器中有 Polly（LLVM）、Graphite（GCC）、PLuTo 等实现，在深度学习编译器中有 Tensor Comprehensions、AKG，以及 MLIR 中的 Affine 方言。
+**多面体模型**把循环嵌套视为整数集合与仿射映射，从而把循环变换转化为数学上的线性规划或整数规划问题。它在传统编译器中有 Polly（LLVM）、Graphite（GCC）、PLuTo 等实现，在深度学习编译器中有 Tensor Comprehensions、AKG，以及 MLIR 中的 Affine 方言。
 
 ### 1.4.5　代价模型与 Pass 管理
 
