@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
+                "file": "dl-compiler/pipeline/operator-optimizer/index.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tag-decouple-algorithms-from-schedules"
+              "title": "index"
             }
           }
         ]
@@ -159,7 +159,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
+                "file": "dl-compiler/pipeline/operator-optimizer/index.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -189,8 +189,10 @@
   },
   "active": "59dea71862b71d5f",
   "lastOpenFiles": [
-    "dl-compiler/pipeline/operator-optimizer/Polyhedral-Model之后-Auto-Tiling-与-Auto-Tensorize的技术演进/index.md",
     "dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
+    "dl-compiler/pipeline/operator-optimizer/tag-profiler~NVIDIA-Nsight Compute.md",
+    "dl-compiler/pipeline/operator-optimizer/tag-Roofline.txt",
+    "dl-compiler/pipeline/operator-optimizer/Polyhedral-Model之后-Auto-Tiling-与-Auto-Tensorize的技术演进/index.md",
     "dl-compiler/pipeline/operator-optimizer/tensorize/tensorize.md",
     "dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/index.md",
     "dl-compiler/pipeline/operator-optimizer/index.md",
@@ -211,7 +213,6 @@
     "dl-compiler/pipeline/operator-optimizer/tile/tag-Roofline-model=屋顶线模型.md",
     "dl-compiler/pipeline/operator-optimizer/tile/tag-AI=arithmetic-intensity=算术强度.md",
     "index.md",
-    "dl-compiler/pipeline/operator-optimizer/tensorize",
     "dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-compilation/index.md",
     "dl-compiler/pipeline/operator-optimizer/tile/index.md",
     "dl-compiler/pipeline/operator-optimizer/Polyhedral-compilation/index.md",
@@ -224,7 +225,6 @@
     "dl-compiler/pipeline/graph-optimizer/scheduling-and-execution/index.md",
     "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/index.md",
     "dl-compiler/pipeline/graph-optimizer/parallel-and-device-placement/index.md",
-    "dl-compiler/pipeline/graph-optimizer/operator-transformation/index.md",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",

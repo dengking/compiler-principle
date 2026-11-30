@@ -502,7 +502,7 @@ TVM MetaSchedule 属于这一类。它需要搜索空间、代价模型、候选
 
 更高的自动化并不免费：它通常需要更大的搜索空间、更准确的代价模型、更多编译与测量时间，并可能降低性能结果的可解释性和稳定性。
 
-关于这一方向的历史与最新技术，可继续阅读 [Polyhedral Model 之后：Auto-Tiling 与 Auto-Tensorize 的技术演进](docs/AI-compiler/pipeline/Optimization/Polyhedral-Model之后-Auto-Tiling-与-Auto-Tensorize的技术演进/index.md)。
+关于这一方向的历史与最新技术，可继续阅读 [Tile §7.3：从多面体模型到搜索与学习](docs/AI-compiler/pipeline/operator-optimizer/tile/tile.md) 与 [Tensorize §8.6：多面体模型之后的 Auto-Tensorize 演进](docs/AI-compiler/pipeline/operator-optimizer/tensorize/tensorize.md)。
 
 ---
 
@@ -566,9 +566,10 @@ graph TD
 ### 13.2 仓库内延伸阅读
 
 - [AI 编译器完整 Pipeline](../index.md)
-- [算子级优化](docs/AI-compiler/pipeline/Optimization/Operator-Level-Optimization/index.md)
+- [算子级优化](docs/AI-compiler/pipeline/operator-optimizer/index.md)
 - [指令级优化](docs/AI-compiler/pipeline/codegen/Instruction-Optimization/index.md)
-- [Polyhedral Model 之后：Auto-Tiling 与 Auto-Tensorize 的技术演进](docs/AI-compiler/pipeline/Optimization/Polyhedral-Model之后-Auto-Tiling-与-Auto-Tensorize的技术演进/index.md)
+- [Tile：多面体模型之后的 Auto-Tiling 演进（§7.3）](docs/AI-compiler/pipeline/operator-optimizer/tile/tile.md)
+- [Tensorize：多面体模型之后的 Auto-Tensorize 演进（§8.6）](docs/AI-compiler/pipeline/operator-optimizer/tensorize/tensorize.md)
 - [GPU 计算基础](../../Hardware/GPU-computation/index.md)
 
 ### 13.3 官方资料

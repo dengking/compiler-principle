@@ -642,9 +642,26 @@ $$
 
 | 方案 | 核心思想 |
 |---|---|
+| **TVM tensorize 原语**（OSDI 2018） | 人工声明张量内建函数，编译器做匹配替换（见 7.1 节）。最早的实用机制，但每条指令、每种算子都需要人工描述 |
 | **UNIT**（CGO 2021） | 统一描述不同硬件的张量指令，自动检查算子是否可以张量化，并生成相应的调度 |
 | **AMOS**（ISCA 2022） | 把软件循环到硬件指令维度的映射形式化，枚举所有合法映射，再用性能模型选择最优的 |
+| **Hidet**（ASPLOS 2023） | **任务映射（Task-Mapping）** 编程范式：把"哪个线程算哪些元素"作为一等公民，细粒度控制张量程序，调度表达力更强 |
+| **Graphene**（ASPLOS 2023） | 面向 GPU 的张量 IR，用层次化的布局与线程映射抽象表达复杂的张量核心指令映射 |
 | **TensorIR**（ASPLOS 2023） | 在 TVM 中实现上述"出现特征"分析，配合 `transform_block_layout`、`transform_layout`、`pad_einsum` 等原语，自动把任意算子变换成内建函数能匹配的形式 |
+| **Triton / Mosaic** | 块级编程：程序员写块，编译器负责把块内计算映射到 Tensor Core / MXU（见 10.3 节）。以牺牲部分自动化换取性能可控 |
+
+AMOS 的思路较有代表性：
+
+```
+传统 tensorize：人工描述硬件指令的 compute intrinsic + 手工匹配
+        ↓
+AMOS：定义"软件-硬件映射"抽象
+    • 描述硬件指令的计算语义与访存能力
+    • 自动探索：循环如何切分、映射到指令的哪个维度
+    • 结合搜索找最优映射
+        ↓
+显著降低支持新硬件 / 新算子的人工成本
+```
 
 ### 8.5 TVM MetaSchedule 的自动张量化流程
 
@@ -681,6 +698,64 @@ intrin_group = get_wmma_intrin_group(
 ```
 
 值得一提的是，TVM 早期的自动调度器 **Ansor 不支持张量化**，这是它在 Tensor Core 上性能不足的主要原因之一，也是 TensorIR 被提出的重要动机。
+
+### 8.6 多面体模型之后：Auto-Tensorize 的技术演进
+
+多面体模型（Pluto、PPCG、isl 等）擅长判定循环变换的合法性、推导 tiling / fusion 的结构，但**模型本身不涉及硬件张量指令**：它能告诉你"这段循环可以怎样切"，却不知道"切出来的块能不能、该怎样交给 Tensor Core"。auto-tiling 一侧的演进见 Tile 一文 7.3 节；auto-tensorize 一侧要额外解决三个问题：
+
+```
+循环嵌套（如 GEMM / Conv）
+      │
+      │ ① 计算模式匹配：这段循环 ≟ 指令语义？（7 章：结构比较 / 8.2 节：出现特征映射）
+      ▼
+模式匹配 / 等价性判定
+      │
+      │ ② 循环重排 + tiling：切出与指令形状对齐的块（Tile 一文）
+      ▼
+tensorize 边界对齐
+      │
+      │ ③ 数据布局变换：fragment / 共享内存布局 / 分形格式（4.3 节）
+      ▼
+硬件张量指令（mma 16×8×16、MXU、Cube 等：固定的数据形状 + 布局要求）
+```
+
+沿着这三个问题，技术路线大致经历了以下几个阶段：
+
+```
+手工 intrinsic 匹配
+    TVM tensorize 原语（2018）：人写内建函数描述，编译器做结构匹配
+        ↓
+自动 intrinsic 匹配
+    UNIT（2021）：统一指令抽象，自动检测可张量化的循环
+    TensorIR（2023）：出现特征分析 + 布局变换原语，MetaSchedule 自动张量化
+        ↓
+自动软硬件映射
+    AMOS（2022）：形式化"循环 → 指令维度"的映射，枚举 + 性能模型选择
+        ↓
+更强的映射表达力
+    Hidet / Graphene（2023）：把线程映射与布局作为一等公民描述
+        ↓
+分层的自动化
+    Triton / Mosaic：用户写块，编译器负责块内张量化（10.3 节）
+    MLIR：linalg → vector.contract → 硬件 dialect 的逐层下降（10.2 节）
+```
+
+研究前沿：
+
+- **等价饱和（Equality Saturation）**：用 e-graph（egg / egglog）同时保留 tiling、张量化等变换的多种等价形式，再按代价模型抽取最优程序，避免过早提交某种映射（详见 Tile 一文 10.5 节）；
+- **学习式代价模型与强化学习**：选择哪枚印章、哪种维度映射本身就是搜索空间的一部分（11.6 节），学习代价模型与 RL 被用来减少实测次数；
+- **动态形状**：TVM Unity / Relax 等把符号化形状贯穿到 tiling 与张量化的决策中，填充与掩码的选择要在运行时形状未知的情况下完成（11.1 节）；
+- **端到端生成**：Nautilus 等工作尝试从数学描述出发，在一个逐层下降的流程中统一处理分块、融合与张量化（Tile 一文 8.4 节）。
+
+| 维度 | 多面体模型 | 搜索式（Ansor 等） | Auto-tensorize（AMOS 等） |
+|---|---|---|---|
+| **tiling 结构** | 解析推导（合法性强） | 自动生成 sketch | 由指令映射决定 |
+| **tile size** | 不擅长 | 搜索 + 代价模型 | 搜索 |
+| **张量指令映射** | 不涉及 | 有限（需 tensorize 原语） | **核心目标** |
+| **合法性保证** | ✅ 强 | 依赖框架 | 依赖映射抽象 |
+| **动态 shape** | 弱 | 逐步支持 | 逐步支持 |
+
+一句话概括：**auto-tensorize 正在从"手工 intrinsic 匹配"走向"自动软硬件映射抽象"，并与 auto-tiling 一起以 MLIR 等多层 IR 为共同底座。**
 
 ---
 
@@ -996,6 +1071,8 @@ Hopper 上的高性能 kernel 通常使用**线程束专用化（Warp Specializa
 - Feng et al., *TensorIR: An Abstraction for Automatic Tensorized Program Optimization*, ASPLOS 2023
 - Weng et al., *UNIT: Unifying Tensorized Instruction Compilation*, CGO 2021
 - Zheng et al., *AMOS: Enabling Automatic Mapping for Tensor Computations on Spatial Accelerators with Hardware Abstraction*, ISCA 2022
+- Ding et al., *Hidet: Task-Mapping Programming Paradigm for Deep Learning Tensor Programs*, ASPLOS 2023
+- Hagedorn et al., *Graphene: An IR for Optimized Tensor Computations on GPUs*, ASPLOS 2023
 - Ikarashi et al., *Exocompilation for Productive Programming of Hardware Accelerators*, PLDI 2022
 - Tillet et al., *Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations*, MAPL 2019
 - Jouppi et al., *In-Datacenter Performance Analysis of a Tensor Processing Unit*, ISCA 2017

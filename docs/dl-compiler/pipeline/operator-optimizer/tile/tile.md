@@ -17,7 +17,7 @@
 7. Tile 大小怎么选：约束与权衡
 8. Tile 与算子融合：从 Halo 到 FlashAttention
 9. 主流编译器中的 Tile 实现
-10. 进阶话题：布局分块、Swizzle、动态形状
+10. 进阶话题：布局分块、Swizzle、动态形状、等价饱和
 11. 总结
 
 ---
@@ -469,7 +469,7 @@ GPU 是按"波次"执行线程块的。假设每个 SM 同一时刻只运行一�
 | **掩码/谓词（Masking / Predication）** | 加载和存储时检查越界，越界的位置不访问 | 不浪费内存，但每次访存都有判断开销。Triton 的 `mask=` 参数用的就是这种方式 |
 | **循环剥离（Loop Peeling）** | 主体部分用无判断的快速路径，尾部单独生成一段代码 | 性能最好，但代码量变大 |
 
-### 7.3 选择方法的演进
+### 7.3 选择方法的演进：从多面体模型到搜索与学习
 
 ```
 手写库             模板 + 搜索          自动生成搜索空间         解析建模 / 用户指定
@@ -481,6 +481,145 @@ GPU 是按"波次"执行线程块的。假设每个 SM 同一时刻只运行一�
 - **Ansor / MetaSchedule**：自动生成多级 tile 结构，在**搜索空间（Search Space）** 中进行进化搜索，并用 XGBoost 或神经网络作为代价模型。
 - **多面体编译器**（Pluto、PPCG、AKG）：根据依赖关系和容量约束直接求解 tile 的形状。
 - **Triton**：把 tile 大小交给用户声明，再通过 `@triton.autotune` 从少量候选配置中实测选出最优的。
+
+下面沿着"多面体模型之后"这条主线，把 auto-tiling 的几条技术路线展开。
+
+#### 7.3.1 起点：多面体模型的局限
+
+多面体模型（Pluto、PPCG、isl 等，见 9.6 节）奠定了循环变换的理论基础：它精确建模迭代空间与依赖关系，能自动推导出 tiling / fusion / skewing 的**结构**，并保证变换合法。但在实践中有几个根本局限：
+
+```
+擅长：
+    ✅ 循环变换合法性判定（依赖分析）
+    ✅ 自动发现 tiling / fusion / skewing 的【结构】
+
+痛点：
+    ❌ tile size 的具体取值 → Pluto 只回答"可以 tile"，不回答"tile 多大最优"
+       （tile size 选择本质上是非凸优化问题）
+    ❌ 硬件张量指令映射（Tensor Core 等）→ 模型本身不涉及（见 Tensorize 一文 8.6 节）
+    ❌ 搜索空间爆炸 + 解析代价模型不准
+    ❌ 只适用于静态控制流的仿射循环嵌套（SCoP），对非仿射、动态 shape、
+       稀疏计算、不规则访存支持弱
+```
+
+一句话：**多面体模型解决了"如何合法地变换循环"，却把"选多大的 tile"留给了后人。** 此后的工作大致沿以下几条路线展开。
+
+#### 7.3.2 路线一：搜索式自动调度（工业界主流）
+
+把 tiling/调度当作**搜索问题**，用代价模型 + 搜索算法自动探索：
+
+| 系统 | 年份 | 核心思想 | 对 tiling 的处理 |
+|---|---|---|---|
+| **Halide auto-scheduler** | 2016+ | 算法与调度分离，beam search / 树搜索 + 学习代价模型 | 自动选择 tile 大小与 compute_at 位置 |
+| **AutoTVM** | 2018 | 手写模板 + ML 代价模型 + 模拟退火搜索 | 模板中预定义 tiling 参数，搜索最优 tile size |
+| **Ansor** | 2020 | **无模板**，分层生成 sketch + 随机注解 + 进化搜索 | 自动生成包含多种 tiling 结构的草图（见 5.3 节），再搜索参数 |
+| **MetaSchedule** | 2022 | 统一 AutoTVM 与 Ansor，可编程的随机调度原语 | 用 `split`、`reorder`、`sample_perfect_tile` 等原语描述 tiling（见 9.2 节） |
+
+```
+计算定义（algorithm）
+      │
+      ▼
+生成搜索空间（tiling 结构 / sketch）
+      │
+      ▼
+代价模型（学习 / 解析） ◄──────┐
+      │                       │ 实测结果反馈，迭代更新
+      ▼                       │
+搜索算法（进化 / beam / RL）───┘
+      │
+      ▼
+最优 tile 配置 + 调度
+```
+
+Ansor 是分水岭：它不依赖手写模板，而是通过递归分解计算自动生成包含各种 tiling 结构的搜索空间，再用进化搜索 + 学习代价模型剪枝。这标志着 tile 选择从"理论推导"转向"数据驱动搜索"。
+
+#### 7.3.3 路线二：多面体 + 自动调优
+
+这条线试图**保留多面体的合法性保证**，同时用搜索或学习弥补 tile size 决策：
+
+| 系统 | 特点 |
+|---|---|
+| **Tensor Comprehensions**（Facebook） | 多面体 IR + 遗传算法调 tile size |
+| **Tiramisu** | 多层 IR，多面体调度 + 显式调度命令 |
+| **AKG**（华为，昇腾） | 多面体自动 tiling + 针对 NPU 的存储层次（见 9.6 节） |
+| **Polly / MLIR Affine** | LLVM / MLIR 内的多面体基础设施 |
+| **LOOPer**（2024） | 首个使用深度学习代价模型的多面体自动调度器，预测不同 tile size 与循环变换组合的性能，弥补 Pluto 等解析代价模型不准的问题 |
+
+#### 7.3.4 路线三：构造式——ROLLER
+
+ROLLER（OSDI 2022，Microsoft）走了一条"**不搜索，而是构造**"的路。它的核心抽象 **rTile** 是一种与硬件特性对齐的 tile 表示：tile 形状要与内存事务宽度、bank 数、SM 数量、Tensor Core 规格等对齐。算子计算被建模为基于 rTile 的数据处理流水线，再通过递归构造算法直接生成 **rProgram**。
+
+由于"对齐硬件"已经把有效 tile 的候选压缩到很少，ROLLER 的编译时间只需数秒，而不是搜索式方法的小时级，性能则与之相当。它说明：**把硬件约束（7.1 节）直接编码进 tile 的表示，就可以大幅缩小甚至消除搜索空间。**
+
+#### 7.3.5 路线四：代价模型——从解析到学习
+
+tile 选择的核心难点是**代价预测**，因为每次真实测量都很昂贵：
+
+```
+纯解析模型（roofline、cache model）→ 不够准
+        ↓
+学习式代价模型（XGBoost / GNN / Transformer）
+    • TVM / Ansor 的代价模型
+    • TenSet：大规模张量程序性能数据集，用于预训练与迁移
+    • TLP、TiRex 等基于学习模型的性能预测器
+        ↓
+减少真实硬件测量次数，加速搜索
+```
+
+#### 7.3.6 路线五：强化学习
+
+- **Pearl**（2025）：用深度强化学习选择代码优化序列（tiling、unroll、向量化等）。RL agent 学习的是"在什么代码上下文中应用什么优化"的**策略**，而不是对每个 kernel 从头搜索。
+- **AutoTriton**（2025）：用强化学习自动生成 Triton kernel，包括 tiling 结构与参数，把"人写 Triton kernel"这个过程本身自动化。
+
+#### 7.3.7 路线六：可分层的自动化
+
+另一种思路是不追求全自动，而是在合适的抽象层提供自动化：
+
+- **MLIR Linalg + Transform Dialect**（见 9.3 节）：编译器提供 tiling 的框架，由人或上层工具通过 transform 脚本指定多层分块（"tiling tower"）和 tile 大小；之后的向量化 / 张量化按 pass 逐层下降。社区也在推进"分块感知"的向量化，让 tile 之后的向量化自动衔接。
+- **Triton**（见 9.4 节）：程序员管块级（tile 大小与块间数据流），编译器管块内（合并访存、共享内存、流水线、张量化）。
+
+#### 7.3.8 演进脉络与对比
+
+```
+Polyhedral Model（1990s–2010s）
+    │  理论优美，但 tile size 选择和张量指令映射是弱项
+    │
+    ├── 搜索驱动 ──────────────────────────────────────
+    │   Halide auto-scheduler → AutoTVM (2018) → Ansor (2020) → MetaSchedule (2022)
+    │
+    ├── 多面体 + 调优 ─────────────────────────────────
+    │   Tensor Comprehensions / Tiramisu / AKG → LOOPer (2024，DL 代价模型)
+    │
+    ├── 构造式 ────────────────────────────────────────
+    │   ROLLER (2022) —— 硬件对齐的 rTile，秒级编译
+    │
+    ├── 学习 / RL ─────────────────────────────────────
+    │   学习代价模型 + TenSet → Pearl (2025) / AutoTriton (2025)
+    │
+    ├── IR 结构 / 分层自动化 ─────────────────────────
+    │   MLIR Linalg + Transform Dialect；Triton 块级编程
+    │
+    └── 融合与端到端（见 8.4 节）─────────────────────
+        Welder (2023) / TileFlow (2023) → Nautilus (2026)
+```
+
+| 维度 | 多面体模型 | 搜索式（Ansor 等） | 构造式（ROLLER） |
+|---|---|---|---|
+| **tiling 结构** | 解析推导（合法性强） | 自动生成 sketch | 按硬件对齐规则构造 |
+| **tile size** | 不擅长 | 搜索 + 代价模型 | 构造 + 少量评估 |
+| **编译时间** | 较长 | 小时级 | 秒级 |
+| **张量指令映射** | 不涉及 | 依赖 tensorize 原语 | 通过对齐 Tensor Core 规格间接支持 |
+| **合法性保证** | ✅ 强 | 依赖框架 | 依赖框架 |
+| **动态 shape** | 弱 | 逐步支持（见 10.4 节） | 弱 |
+
+总体趋势：
+
+- 从"纯编译器推导"走向"**搜索 + 学习**"的混合范式，多面体退居为合法性骨架；
+- 从"通用循环优化"走向"**硬件感知**"：tile size 必须与 Tensor Core、共享内存等规格对齐；
+- 从"全自动"走向"**可分层的自动化**"（Triton 让人管块级，MLIR 让人或工具管 transform pipeline）；
+- 最新的方向是"**数学描述直接到高效 kernel**"，用逐层下降 + 自动调度统一处理 tiling、融合与张量化（见 8.4 节）。
+
+> 注：2024 年之后的工作（LOOPer、Pearl、AutoTriton、Nautilus 等）仍在快速演进，具体数据与发表信息以原论文为准。
 
 ---
 
@@ -551,6 +690,16 @@ Q 块 i │ S₀ │ S₁ │ S₂ │ S₃ │  每次只在 SRAM 中计算一�
 ```
 
 FlashAttention 展示了一个重要的事实：**能否对某个维度做 tile，有时取决于能否对算法做数学上的改写。** 普通的 tile 只是重新排列循环，FlashAttention 则先改写了归约的数学形式，才使 tile 成为可能。目前 Triton、TVM、MLIR 等都能表达这类 kernel，但通常还需要人工给出算法上的改写。
+
+### 8.4 融合与分块的联合优化：Welder、TileFlow 与 Nautilus
+
+8.1～8.3 节的例子都需要人来决定"融合哪些算子、在哪一层融合、块多大"。近年的研究开始把**融合 + 分块**作为一个整体自动优化：
+
+- **Welder**（OSDI 2023）：引入 **tile-graph** 抽象，把一串算子的内存访问建模为 tile 之间的数据流图，从**整体访存**而不是单个算子的角度，逐层（全局内存 → 共享内存 → 寄存器）决定 tile 大小和融合边界。相比多面体模型，它更直接地考虑了存储层次的影响。
+- **TileFlow**（MICRO 2023）：把融合数据流的设计空间刻画为三个维度——**计算顺序（Compute Ordering）、资源绑定（Resource Binding）、循环分块（Loop Tiling）**，并用以 tile 为中心的树形表示（tile-centric notation）表达各种融合数据流，为 tiling + fusion 的联合优化提供了形式化基础与快速的性能建模。
+- **Nautilus**（2026，UIUC）：尝试从"类数学公式"的代数描述**全自动**编译出高效的分块 GPU kernel。它通过多层逐级下降（高层表达式重写 → tile 优化器），让自动调度器在搜索优化序列时既保持程序结构足够规整、便于 tile 优化器施展，又能捕捉归约融合等全局变换对性能的影响。对注意力，它能自动发现 FlashAttention-3 级别的融合 kernel，据报告在 GH200 上相比现有编译器吞吐量最高提升 23%，在 RTX 5090 上最高提升 42%。
+
+这条线的意义在于：FlashAttention 式的"先改写数学、再分块"，正在从专家手工设计走向编译器自动发现。
 
 ---
 
@@ -784,7 +933,7 @@ def matmul(x, y, bm=128, bk=128, bn=128):
 
 ### 9.6 多面体编译器与 NPU 编译器
 
-- **多面体模型（Polyhedral Model）**：把迭代空间看作整数点构成的多面体，把依赖表示为仿射关系，用整数线性规划求出合法且局部性好的**分块超平面（Tiling Hyperplane）**。代表性工作有 Pluto、PPCG、Tensor Comprehensions（Facebook）、Tiramisu 和华为的 **AKG**。它的优点是能够严格处理依赖关系复杂的循环，缺点是编译时间较长，对非仿射计算的支持有限。
+- **多面体模型（Polyhedral Model）**：把迭代空间看作整数点构成的多面体，把依赖表示为仿射关系，用整数线性规划求出合法且局部性好的**分块超平面（Tiling Hyperplane）**。代表性工作有 Pluto、PPCG、Tensor Comprehensions（Facebook）、Tiramisu 和华为的 **AKG**。它的优点是能够严格处理依赖关系复杂的循环，缺点是编译时间较长，对非仿射计算的支持有限。多面体模型之后 tile 大小选择的各条技术路线见 7.3 节。
 
 - **昇腾 NPU（CANN / AKG / Ascend C）**：昇腾的存储层次是 GM（全局内存）→ L1 Buffer → L0A/L0B（Cube 单元的输入缓冲）→ L0C（累加缓冲），以及供 Vector 单元使用的 Unified Buffer，每一级都需要显式的 tile 和数据搬运。在 Ascend C 编程中，开发者需要在 Host 侧编写 **Tiling 函数**，根据输入形状计算出每个核、每次循环处理的数据块大小，将结果作为 TilingData 传给 Device 侧的 kernel。这把"tile 大小的决策"和"kernel 的执行"在架构上明确分开了。
 
@@ -855,6 +1004,19 @@ Tile 把计算在空间上切开以后，还可以在**时间**上让不同块�
 - **运行时选择**：预先编译多种 tile 配置，在运行时根据实际形状选择（cuBLAS 的启发式选择、CUTLASS 的 profiler 结果、Ascend C 的 Host 侧 Tiling 函数都属于这类方法）。
 - 特殊情况：在 decode 阶段 M 很小（M=1~16），大块 tile 会造成大量浪费，因此会改用 Split-K 或者 GEMV 专用的 tile 方案。
 
+多面体模型假设静态的仿射边界，这正是它在动态形状场景下吃力的原因；TVM Unity / Relax 等则把**符号化形状**贯穿到 tile 与张量化的决策中。
+
+### 10.5 等价饱和：避免变换的阶段顺序问题
+
+tile、融合、张量化等变换之间相互影响，按固定顺序逐个应用时，前一步的选择可能堵死后一步更好的选择，这就是**阶段顺序问题（Phase-Ordering Problem）**。
+
+**等价饱和（Equality Saturation）** 用 **e-graph** 同时保存一个程序的所有等价形式：先把所有重写规则（例如各种 split / reorder / 融合方式）反复应用到饱和，再从 e-graph 中按代价模型抽取最优程序，从而避免过早提交某个变换。
+
+- **egg / egglog**：通用的 e-graph 库，已被用于探索 tiling / tensorize 等变换空间；
+- 在张量图层，**TASO / PET** 用类似的思路做子图替换，**Tensat** 则直接用 egg 实现了图级的等价饱和优化。
+
+这一方向目前主要处于研究阶段，难点在于 e-graph 规模的膨胀与抽取阶段的代价建模。
+
 ---
 
 ## 11. 总结
@@ -879,7 +1041,7 @@ Tile 把计算在空间上切开以后，还可以在**时间**上让不同块�
 2. **Tile 的实现**：split + reorder 是基本操作，再配合 bind（并行）、cache/compute_at（存储）、vectorize/tensorize（指令）才能构成完整的调度。
 3. **Tile 的层次**：有几级存储和几级并行，通常就有几级 tile，最内层与硬件指令形状对齐。
 4. **Tile 的权衡**：大块提高复用，小块提高并行度和占用率。容量、对齐、bank 冲突、波次量化和边界处理共同决定了最优 tile 大小。
-5. **Tile 的发展方向**：从人工编写（cuBLAS）到模板搜索（AutoTVM），再到自动生成搜索空间（Ansor/MetaSchedule），另一个方向是把 tile 交给用户作为编程模型（Triton/Pallas），同时硬件也开始直接支持 tile（TMA、AMX、NPU 的分形格式）。
+5. **Tile 的发展方向**：从人工编写（cuBLAS）到模板搜索（AutoTVM），再到自动生成搜索空间（Ansor/MetaSchedule）；多面体模型退居合法性骨架，tile 大小交给搜索、学习代价模型、强化学习或硬件对齐的构造（ROLLER）来决定；另一个方向是把 tile 交给用户作为编程模型（Triton/Pallas）；融合与分块的联合优化（Welder、TileFlow、Nautilus）正走向端到端自动化；同时硬件也开始直接支持 tile（TMA、AMX、NPU 的分形格式）。
 
 不管编译器的形式如何变化，它们处理的都是同一个问题：**按照硬件的存储层次，把数据和计算组织成大小合适的块。**
 
@@ -894,5 +1056,17 @@ Tile 把计算在空间上切开以后，还可以在**时间**上让不同块�
 - Feng et al., *TensorIR: An Abstraction for Automatic Tensorized Program Optimization*, ASPLOS 2023
 - Tillet et al., *Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations*, MAPL 2019
 - Dao et al., *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*, NeurIPS 2022
+- Bondhugula et al., *A Practical Automatic Polyhedral Parallelizer and Locality Optimizer*, PLDI 2008（Pluto）
+- Vasilache et al., *Tensor Comprehensions: Framework-Agnostic High-Performance Machine Learning Abstractions*, 2018
+- Baghdadi et al., *Tiramisu: A Polyhedral Compiler for Expressing Fast and Portable Code*, CGO 2019
+- Zhao et al., *AKG: Automatic Kernel Generation for Neural Processing Units using Polyhedral Transformations*, PLDI 2021
+- Chen et al., *Learning to Optimize Tensor Programs*, NeurIPS 2018（AutoTVM）
+- Adams et al., *Learning to Optimize Halide with Tree Search and Random Programs*, SIGGRAPH 2019
+- Shao et al., *Tensor Program Optimization with Probabilistic Programs*, NeurIPS 2022（MetaSchedule）
+- Zheng et al., *TenSet: A Large-scale Program Performance Dataset for Learned Tensor Compilers*, NeurIPS 2021
+- Zhu et al., *ROLLER: Fast and Efficient Tensor Compilation for Deep Learning*, OSDI 2022
+- Shi et al., *Welder: Scheduling Deep Learning Memory Access via Tile-graph*, OSDI 2023
+- Zheng et al., *TileFlow: A Framework for Modeling Fusion Dataflow via Tree-based Analysis*, MICRO 2023
+- Willsey et al., *egg: Fast and Extensible Equality Saturation*, POPL 2021
 - NVIDIA CUTLASS 文档：*Efficient GEMM in CUDA*
 - MLIR 文档：*Transform Dialect Tutorial*、*Linalg Dialect Rationale*
