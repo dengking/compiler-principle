@@ -11,14 +11,10 @@
             "id": "0644f45564660ffc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "docs/index.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "index"
+              "title": "新标签页"
             }
           }
         ]
@@ -83,7 +79,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 374.21484375
+    "width": 756.59765625
   },
   "right": {
     "id": "37903c228bb84492",
@@ -99,7 +95,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/index.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +113,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/index.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +155,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/index.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,42 +183,42 @@
   },
   "active": "0644f45564660ffc",
   "lastOpenFiles": [
-    "docs/dl-compiler/pipeline/operator-optimizer/tag-profiler~NVIDIA-Nsight Compute.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tag-Roofline.txt",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-decouple-algorithms-from-schedules.md",
+    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-tile=分块.md",
     "docs/dl-compiler/pipeline/operator-optimizer/tile/未命名.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/tensorize.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/tag-.txt",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/mkdocs.yml",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/index.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/tag-.txt",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/mkdocs.yml",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model/index.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-model",
-    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/tag-.txt",
-    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/index.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tensorize/mkdocs.yml",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-block-level-programming~Triton.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-block-level-programming~.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-polyhedral-model=多面体模型~华为-AKG.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-polyhedral-model=多面体模型.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-Roofline-model=屋顶线模型.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-AI=arithmetic-intensity=算术强度.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-算术强度（AI=Arithmetic Intensity.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-memory-hierarchy=存储层次.txt",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/Polyhedral-compilation/index.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tile.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/index.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/tag-profiler~NVIDIA-Nsight Compute.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/tag-profiler~.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/Operator-Level-Optimization/未命名.md",
-    "docs/dl-compiler/pipeline/analysis/shape-propagation/shape-propagation.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/constant-folding&constant-propagation.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/constant-folding&constant-propagation/index.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/computational-graph-simplification/operator-fusion.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/scheduling-and-execution/index.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/index.md",
+    "docs/tag- compiler~representation=IR.md",
+    "docs/tag- compiler~representation+transformation+decision 1.md",
+    "docs/tag- compiler~representation+transformation+decision.md",
+    "docs/tag- compiler~transformation=optimization+lowering.md",
+    "docs/未命名.md",
+    "docs/dl-compiler/correctness-tolerance-precision/tolerance.md",
+    "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=absorption=大数吃小数.txt",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-quantization=量化~INT8~inference=推理部署.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-loss-scaling.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-error-avalanche=cascading-error=误差雪崩~Tensor-Core~FP32.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-TF32=TensorFloat-32~NVIDIA-Ampere.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-NVIDIA-Tensor-Core~TF32.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-GEMM.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-BF16=Brain-Float-16.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization.md",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization",
+    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-quantization=量化~INT8~inference=推理部署.md",
+    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Numerical-analysis/Numerical-errors-analysis/index.md",
+    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/Subtraction/index.md",
+    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/index.md",
+    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/zhihu-Lynn-浮点数计算精度问题详解/index.md",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-量化~INT8~inference=推理部署.md",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-TF32=TensorFloat-32~NVIDIA-Ampere.md",
+    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/Addition/loss-of-significance/loss-of-significance.md",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=absorption=大数吃小数.txt",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数~Kahan.txt",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数~对阶_副本.txt",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数~对阶.txt",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数.txt",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance",
+    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数.txt",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",

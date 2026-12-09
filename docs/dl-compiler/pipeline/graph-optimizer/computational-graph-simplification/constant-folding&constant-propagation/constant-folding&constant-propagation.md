@@ -147,7 +147,7 @@ $W'$ 与 $b'$ 只依赖常量（$W, b, \gamma, \beta, \mu, \sigma^2, \epsilon$�
 
 **例 2：布局变换 (layout transformation)**
 
-TVM 的 `AlterOpLayout` 想让卷积使用 `NCHW16c` / `OIHW16i16o` 这类分块布局 (blocked layout)，做法是在权重前插入 `layout_transform` 节点。OpenVINO、oneDNN 的权重重排 (weight reorder)、PyTorch Inductor 的权重预打包 (weight prepacking) 原理相同。插入的这些节点全是常量子图。
+TVM 的 `AlterOpLayout` 想让卷积使用 `NCHW16c` / `OIHW16i16o` 这类分块布局 (blocked layout)，做法是在权重前插入 `layout_transform` 节点。OpenVINO、oneDNN 的权重重排 (weight reorder)、PyTorch Inductor 的权重预打包 (weight prepacking) 原理相同。插入的这些节点全是**常量子图**。
 
 **例 3：重参数化 (re-parameterization)**
 
