@@ -13,12 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "index.md",
+                "file": "dl-compiler/future/future.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "future"
+            }
+          },
+          {
+            "id": "0de2ecdc9a4e836a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "dl-compiler/impls/Halide/decouple-algorithms-from-schedules.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "decouple-algorithms-from-schedules"
             }
           }
         ]
@@ -159,7 +173,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "index.md",
+                "file": "dl-compiler/future/future.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -187,44 +201,45 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "e6d597cd72b4f7c4",
+  "active": "37796b877fa77914",
   "lastOpenFiles": [
-    "dl-compiler/pipeline/operator-optimizer/index.md",
-    "index.md",
-    "dl-compiler/pipeline/operator-optimizer/tile/tile.md",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization/layout-optimization.md",
-    "dl-compiler/pipeline/operator-optimizer/tile/tag-tile=分块.md",
-    "tag- compiler~representation+transformation+decision.md",
-    "tag- compiler~representation=IR.md",
-    "tag- compiler~transformation=optimization+lowering.md",
-    "dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/index.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=absorption=大数吃小数.txt",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-quantization=量化~INT8~inference=推理部署.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-loss-scaling.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-error-avalanche=cascading-error=误差雪崩~Tensor-Core~FP32.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-TF32=TensorFloat-32~NVIDIA-Ampere.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-NVIDIA-Tensor-Core~TF32.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-GEMM.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-BF16=Brain-Float-16.md",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization",
-    "dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision",
-    "dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-quantization=量化~INT8~inference=推理部署.md",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization/tag-channel~RGB~3.md",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization/NCHW-NHWC-OIHW-HWIO.md",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization/mkdocs.yml",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization/tag-layout-optimization=布局优化~layout-analysis=布局分析~layout-transformation=布局变换.md",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization/tag-.txt",
-    "dl-compiler/pipeline/memory-optimization/layout-optimization",
-    "dl-compiler/pipeline/memory-optimization/未命名文件夹",
-    "dl-compiler/operator/tag-operator=算子~深度学习基础计算单元.txt",
-    "dl-compiler/operator/index.md",
-    "dl-compiler/operator/mkdocs.yml",
-    "dl-compiler/operator",
-    "dl-compiler/pipeline/memory-optimization/tensor-lifetime-analysis/tag-layout-optimization=布局优化~layout-analysis=布局分析~layout-transformation=布局变换.md",
-    "tag-layout-optimization=布局优化~layout-analysis=布局分析~layout-transformation=布局变换.md",
-    "tag-layout-optimization=布局优化-layout-analysis=布局分析~layout-transformation=布局变换.md",
+    "dl-compiler/future/dynamic-as-firest-class-citizen.md",
+    "dl-compiler/future/未命名.md",
+    "dl-compiler/future/tag-gather~block-table=按块表做间接寻址.md",
+    "dl-compiler/future/tag-gather~block-table.md",
+    "dl-compiler/future/tag-train-VS-inference.md",
+    "dl-compiler/future/tag- train-VS-inference.md",
+    "dl-compiler/future/tag-RLHF=reinforcement-learning-from-human-feedback=强化学习人类反馈.md",
+    "dl-compiler/future/tag-RLHF=reinforcement-learning-from-human-feedback=.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~sharding-annotation=切分标注.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~DP=数据并行 1.md",
+    "dl-compiler/future/tag-overlap-computation&communication.md",
+    "dl-compiler/future/tag-MoE.md",
+    "dl-compiler/future/distributed-IR.md",
+    "dl-compiler/future/tag-end2end.md",
+    "dl-compiler/future/tag-device-mesh=设备网格.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~TP=张量并行.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~SPMD=single-program-multiple-data=单程序多数据.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~PP=流水线并行.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~MPMD-multiple-program-multiple-data=多程序多数据.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~EP=专家并行.md",
+    "dl-compiler/future/tag-distributed&parallel~sharding=切分~DP=数据并行.md",
+    "dl-compiler/future/tag-distributed&parallel~shard=切分~DP=数据并行.md",
+    "dl-compiler/future/tag-distributed&parallel~shard=切分~EP=专家并行.md",
+    "dl-compiler/future/tag-distributed&parallel~shard=切分~DP=数据并行 1.md",
+    "dl-compiler/future/tag-distributed&parallel~shard=切分~PP=流水线并行.md",
+    "dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
+    "dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
+    "dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
+    "tag-IR=intermediate-representation=中间表示~graph-IR.txt",
+    "compiler/middle-end/analysis/escape-analysis",
+    "compiler/books&courses/龙书/12-Interprocedural-Analysis/tag-AA=alias-analysis=别名分析~pointer-alias-analysis=指针别名分析.txt",
+    "dl-compiler/future",
+    "tag-Halide~compute+schedule.txt",
+    "tag-CAS=computer-algebra-system~symbolic-computation-programming~deep-learning~computation-graph~Theano.txt",
+    "tag-CAS=computer-algebra-system~symbolic-computation-programming~deep-learning~computation-graph.txt",
+    "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",
@@ -233,7 +248,6 @@
     "dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-2-TVM.jpeg",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/Microsoft-Project-Brainwave.jpeg",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/LLVM-IR.jpeg",
-    "dl-compiler/books&papers/新智元-深度学习的IR之争/Intel-NGraph.jpeg",
-    "dl-compiler/books/新智元-深度学习的IR之争/programming-language-IR.png"
+    "dl-compiler/books&papers/新智元-深度学习的IR之争/Intel-NGraph.jpeg"
   ]
 }

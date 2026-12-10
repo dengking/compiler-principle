@@ -90,17 +90,17 @@ tips: 关于深度学习编译器的"**一致**"，参见 [[dl-compiler/correctn
 
 **第一阶段：证明高级语言可行（1950 年代）。** 1957 年，John Backus 领导的团队发布 FORTRAN I 编译器。当时的普遍看法是，编译器生成的代码必然远慢于手写汇编。FORTRAN 团队把大量精力放在优化上，证明了高级语言可以生成足够高效的代码。从一开始，**优化就是编译器存在的理由**。
 
-**第二阶段：理论体系建立（1960–1980 年代）。** 形式语言与自动机理论为词法和语法分析奠定了基础，LEX、YACC 等工具让前端构造变得机械化。Kildall 在 1973 年提出了数据流分析的统一框架，Allen、Cocke 等人系统研究了控制流分析和循环优化，Chaitin 在 1980 年代初提出了基于图着色的寄存器分配。Aho、Sethi、Ullman 的《编译原理》（"龙书"）将这一时期的成果系统化。
+**第二阶段：理论体系建立（1960–1980 年代）。** 形式语言与自动机理论为词法和语法分析奠定了基础，LEX、YACC 等工具让前端构造变得机械化。[[compiler/middle-end/analysis/data-flow-analysis/data-flow-analysis|Kildall 在 1973 年提出了数据流分析的统一框架]]，Allen、Cocke 等人系统研究了[[compiler/middle-end/analysis/control-flow-analysis/control-flow-analysis|控制流分析]]和[[compiler/middle-end/optimization/loop-optimization/loop-optimization|循环优化]]，Chaitin 在 1980 年代初提出了基于图着色的寄存器分配。Aho、Sethi、Ullman 的[[compiler/books&courses/龙书/dragon-book|《编译原理》（"龙书"）]]将这一时期的成果系统化。
 
-**第三阶段：中间表示与工程化（1980–2000 年代）。** IBM 的研究者提出静态单赋值形式（SSA），Cytron 等人在 1991 年给出了高效构造算法，SSA 很快成为优化编译器的标准 IR。GCC 于 1987 年发布，成为自由软件世界的基础设施。为了利用向量机和并行机，依赖分析与循环变换理论（Allen 与 Kennedy 等人的工作）以及多面体模型（Feautrier 等人的工作）相继发展。
+**第三阶段：中间表示与工程化（1980–2000 年代）。** IBM 的研究者提出静态单赋值形式（SSA），Cytron 等人在 1991 年给出了高效构造算法，SSA 很快成为优化编译器的标准 IR。GCC 于 1987 年发布，成为自由软件世界的基础设施。为了利用向量机和并行机，[[compiler/middle-end/optimization/loop-optimization/data-dependence-analysis&loop-transformations/data-dependence-analysis&loop-transformations|依赖分析与循环变换理论（Allen 与 Kennedy 等人的工作）]] 以及 [[dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/polyhedral-model|多面体模型（Feautrier 等人的工作）]]相继发展。
 
-**第四阶段：模块化与动态编译（2000 年代至今）。** 2000 年，Chris Lattner 在 UIUC 启动 LLVM 项目。LLVM 以清晰的 IR、模块化的 Pass 和可复用的库式架构，改变了编译器的开发方式：新语言只需实现前端，新硬件只需实现后端。同一时期，Java HotSpot（1999）、JavaScript V8（2008）等 JIT 编译器让"运行时编译"成为主流技术，推测优化、反优化等技术走向成熟。
+**第四阶段：模块化与动态编译（2000 年代至今）。** 2000 年，Chris Lattner 在 UIUC 启动 [[compiler/impls/LLVM/LLVM|LLVM 项目]]。LLVM 以清晰的 IR、模块化的 Pass 和可复用的库式架构，改变了编译器的开发方式：新语言只需实现前端，新硬件只需实现后端。同一时期，Java HotSpot（1999）、JavaScript V8（2008）等 JIT 编译器让"运行时编译"成为主流技术，推测优化、反优化等技术走向成熟。
 
 这一路线的主线是：**在对程序了解有限的前提下，通过分析尽可能多地获取信息，并在可证明安全的范围内进行优化。**
 
 ### 1.2.2　深度学习编译器：从"算子库"到"编译栈"
 
-**前史：高性能计算中的自动调优与领域专用语言。** 深度学习编译器的许多思想并非凭空出现。ATLAS（1998）通过在目标机器上实测不同参数来自动生成高效的 BLAS 库，FFTW（1998）用类似思路生成 FFT 代码，SPIRAL 等系统为信号处理生成程序。这些工作表明：**对于规整的数值计算，搜索可以胜过手工启发式规则。**
+**前史：高性能计算中的自动调优与领域专用语言。** 深度学习编译器的许多思想并非凭空出现。ATLAS（1998）通过在目标机器上实测不同参数来自动生成高效的 BLAS 库，FFTW（1998）用类似思路生成 FFT 代码，SPIRAL 等系统为信号处理生成程序。这些工作表明：**对于规整的数值计算，搜索可以胜过手工启发式规则**。
 
 **第一阶段：计算图与手写算子库（2007–2016）。** Theano（约 2008 年起）已经把数学表达式构造成符号计算图，并对其进行优化和代码生成，可以看作深度学习编译器的雏形。随后，Caffe、TensorFlow（2015）、PyTorch（2016）等框架兴起。这一时期的主流做法是：框架负责构建计算图，每个算子调用厂商手写的高性能库，例如 NVIDIA 的 cuBLAS 和 cuDNN（2014）、Intel 的 MKL-DNN（后来的 oneDNN）。
 
@@ -110,11 +110,12 @@ tips: 关于深度学习编译器的"**一致**"，参见 [[dl-compiler/correctn
 - **访存瓶颈**：算子逐个调用，中间结果反复读写显存。
 - **新硬件难以接入**：每出现一款新的 AI 芯片，都要重写全套算子库。
 
-**第二阶段：编译思想的引入（2012–2019）。** Halide（2012 年首次发表，2013 年的 PLDI 论文最为知名）提出把**算法（算什么）与调度（怎么算）分离**，最初用于图像处理，后来深刻影响了几乎所有张量编译器。2017 年，Google 公开 XLA，把 TensorFlow 计算图编译为融合后的代码，并成为 TPU 的主要编译路径。2018 年，TVM 发表于 OSDI，提出了从图到算子的端到端编译栈，并用机器学习代价模型指导自动调优。同一时期还出现了 Facebook 的 Glow、Tensor Comprehensions，Intel 的 nGraph 等系统。NVIDIA 的 TensorRT 则从推理优化器的角度切入，结合图优化、精度校准和算子库。
+**第二阶段：编译思想的引入（2012–2019）。** [[dl-compiler/impls/Halide/Halide|Halide]]（2012 年首次发表，2013 年的 PLDI 论文最为知名）提出把 **[[dl-compiler/impls/Halide/decouple-algorithms-from-schedules|算法（算什么）与调度（怎么算）分离]]**，最初用于图像处理，后来深刻影响了几乎所有张量编译器。2017 年，Google 公开 XLA，把 TensorFlow 计算图编译为融合后的代码，并成为 TPU 的主要编译路径。2018 年，TVM 发表于 OSDI，提出了从图到算子的端到端编译栈，并用机器学习代价模型指导自动调优。同一时期还出现了 Facebook 的 Glow、Tensor Comprehensions，Intel 的 nGraph 等系统。NVIDIA 的 [TensorRT](https://developer.nvidia.com/tensorrt) 则从推理优化器的角度切入，结合图优化、精度校准和算子库。
 
 **第三阶段：基础设施化与普及（2019 年至今）。** 2019 年，Google 推出 MLIR，提出多层次、可扩展的 IR 基础设施，后来成为 LLVM 项目的一部分，并被 IREE、Triton、OpenXLA 以及许多芯片厂商的编译栈采用。同年，Triton 以"块级编程"的方式降低了编写高性能 GPU 核函数的门槛。2020 年，Ansor 把自动调度推向更大的搜索空间。2023 年，PyTorch 2.0 发布 `torch.compile`，其中 TorchDynamo 负责从 Python 字节码中捕获计算图，TorchInductor 负责生成以 Triton 为主的代码，深度学习编译从此进入了大量普通开发者的日常工作。
 
-**第四阶段：大模型时代的系统级编译（进行中）。** 随着大语言模型的出现，编译器需要处理更长的序列、动态变化的形状、KV Cache、低比特量化、跨数千张加速卡的分布式切分（例如 GSPMD、Alpa 等工作）。编译器的优化对象正在从单个算子、单张计算图，扩展到整个训练和推理系统。
+**第四阶段：大模型时代的系统级编译（进行中）。** 随着大语言模型的出现，编译器需要处理更长的序列、动态变化的形状、KV Cache、低比特量化、跨数千张加速卡的分布式切分（例如 [GSPMD](https://research.google/blog/general-and-scalable-parallelization-for-neural-networks/)、Alpa 等工作）。编译器的优化对象正在从单个算子、单张计算图，扩展到整个训练和推理系统。
+参见: [[future]] 
 
 这一路线的主线是：**利用领域知识获得关于程序的完整信息，再用搜索和自动化来处理硬件多样性带来的巨大优化空间。**
 

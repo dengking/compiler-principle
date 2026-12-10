@@ -13,7 +13,7 @@ semantic-analysis
 
 - [[compiler/impls/parser-generator/ANTLR/index|ANTLR]]: 学习前端的非常好的工具
 
-- [[compiler/impls/LLVM/index|LLVM]] 
+- [[compiler/impls/LLVM/LLVM|LLVM]] 
 
 
 ## syntax VS semantic

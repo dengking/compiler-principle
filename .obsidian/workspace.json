@@ -11,13 +11,32 @@
             "id": "0644f45564660ffc",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "docs/compilers.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "compilers"
+            }
+          },
+          {
+            "id": "ba4429c2941f74e8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/dl-compiler/future/future.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "future"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -95,6 +114,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "docs/dl-compiler/future/future.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,6 +133,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "docs/dl-compiler/future/future.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -155,6 +176,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "docs/dl-compiler/future/future.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -181,44 +203,45 @@
       "bases:新建数据库": false
     }
   },
-  "active": "0644f45564660ffc",
+  "active": "ba4429c2941f74e8",
   "lastOpenFiles": [
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/tag-tile=分块.md",
-    "docs/dl-compiler/pipeline/operator-optimizer/tile/未命名.md",
-    "docs/tag- compiler~representation=IR.md",
-    "docs/tag- compiler~representation+transformation+decision 1.md",
-    "docs/tag- compiler~representation+transformation+decision.md",
-    "docs/tag- compiler~transformation=optimization+lowering.md",
-    "docs/未命名.md",
-    "docs/dl-compiler/correctness-tolerance-precision/tolerance.md",
-    "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=absorption=大数吃小数.txt",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-quantization=量化~INT8~inference=推理部署.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-loss-scaling.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-error-avalanche=cascading-error=误差雪崩~Tensor-Core~FP32.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-TF32=TensorFloat-32~NVIDIA-Ampere.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-NVIDIA-Tensor-Core~TF32.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-GEMM.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-BF16=Brain-Float-16.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization.md",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization",
-    "docs/dl-compiler/pipeline/graph-optimizer/precision-and-quantization/mixed-precision",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-quantization=量化~INT8~inference=推理部署.md",
-    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Numerical-analysis/Numerical-errors-analysis/index.md",
-    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/Subtraction/index.md",
-    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/index.md",
-    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/zhihu-Lynn-浮点数计算精度问题详解/index.md",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-量化~INT8~inference=推理部署.md",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-TF32=TensorFloat-32~NVIDIA-Ampere.md",
-    "file:/Users/dengkai/Documents/GitHub/math/docs/Computational-science/Computer-number-format/Real-number/Floating-point-number/Floating-point-imprecision/Addition/loss-of-significance/loss-of-significance.md",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=absorption=大数吃小数.txt",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数~Kahan.txt",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数~对阶_副本.txt",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数~对阶.txt",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数.txt",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/loss-of-significance",
-    "docs/dl-compiler/pipeline/mixed-precision/FP16-BF16-input+FP32-accumulation+TF32-truncation+INT8-quantization/tag-{error=误差}~error-propagation~{floating-point-imprecision}~{floating-point-round-off-error=truncation-error}=舍入误差~swamping=loss-of-significance=大数吃小数.txt",
+    "docs/dl-compiler/future/dynamic-as-firest-class-citizen.md",
+    "docs/dl-compiler/future/future.md",
+    "docs/dl-compiler/future/distributed-IR.md",
+    "docs/compilers.md",
+    "docs/dl-compiler/future/compile-state.md",
+    "docs/dl-compiler/future/tag-gather~block-table=按块表做间接寻址.md",
+    "docs/dl-compiler/future/tag-train-VS-inference.md",
+    "docs/dl-compiler/future/tag-RLHF=reinforcement-learning-from-human-feedback=强化学习人类反馈.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~sharding-annotation=切分标注.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~DP=数据并行 1.md",
+    "docs/dl-compiler/future/tag-overlap-computation&communication.md",
+    "docs/dl-compiler/future/tag-MoE.md",
+    "docs/dl-compiler/future/tag-end2end.md",
+    "docs/dl-compiler/future/tag-device-mesh=设备网格.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~EP=专家并行.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~MPMD-multiple-program-multiple-data=多程序多数据.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~PP=流水线并行.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~SPMD=single-program-multiple-data=单程序多数据.md",
+    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~TP=张量并行.md",
+    "docs/dl-compiler/future/tag-dl-compiler~computation+state+time.md",
+    "docs/dl-compiler/future/tag-inference-engine~scheduler.md",
+    "docs/dl-compiler/future/tag-transformer&attention~KV-cache~paged-attention.md",
+    "docs/dl-compiler/future/tag-PagedAttention.md",
+    "docs/dl-compiler/future/shape-parameterized-execution-template.md",
+    "docs/dl-compiler/future/tag-shape-parameterized-execution-template=形状参数化的执行模板.md",
+    "docs/dl-compiler/future/tag-Shape-Parameterized Execution Template.md",
+    "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
+    "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR.txt",
+    "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
+    "docs/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
+    "docs/compiler/middle-end/analysis/escape-analysis",
+    "docs/compiler/middle-end/analysis/未命名",
+    "docs/compiler/books&courses/龙书/12-Interprocedural-Analysis/tag-AA=alias-analysis=别名分析~pointer-alias-analysis=指针别名分析.txt",
+    "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
+    "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示.txt",
+    "docs/dl-compiler/future",
+    "docs/compiler/back-end/code-generation/compiler-back-end.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA-GPU-backend.jpeg",

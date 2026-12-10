@@ -64,7 +64,7 @@ LLVM在O0编译时使用名为FastISel的指令选择PASS, 在O2编译时使用�
 
 ## crvf2019 [一种面向RISC-V的编译原理 教学方案探索](https://crvf2019.github.io/pdf/09.pdf)
 
-![](compiler/back-end/Code-generation/compiler-back-end.png)
+![](compiler/back-end/code-generation/compiler-back-end.png)
 
 ## LLVM TableGen
 

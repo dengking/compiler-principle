@@ -1,6 +1,16 @@
-# Data-flow-analysis
-数据流分析
+# Data-flow-analysis(数据流分析)
 
+Gary Kildall 于 **1973 年**在首届 ACM 编程语言原理研讨会（POPL '73）上发表了开创性论文《_A Unified Approach to Global Program Optimization_》（全局程序优化的统一方法），首次提出了**数据流分析（Data-Flow Analysis）的统一代数框架**。
+
+核心贡献与意义
+
+- **格论（Lattice Theory）建模**：将程序中抽象的程序状态（数据流信息）形式化为一个**半格（Semilattice）**，并用格上的交汇（Meet, $\land$）或并（Join, $\lor$ ）操作统一描述控制流汇合时的信息合并。
+
+- **传递函数（Transfer Functions）**：用格上的单调映射来表示基本块或语句对数据流信息的转换。
+
+- **迭代求解与收敛性**：提出了通用的迭代工作表算法（Worklist Algorithm），并证明了当格满足有限高度（Finite Height）且传递函数满足单调性（Monotonicity）时，算法必然终止并收敛到最大不动点（MFP）；若进一步满足分配律（Distributivity），则该解与理想化的全路径合并解（MOP）完全一致。
+
+这一框架将此前分散的各类编译器优化（如到达定值、活跃变量分析、可用表达式等）统一到了同一套数学模型与通用求解器之下，奠定了现代静态程序分析与编译器后端优化的理论基石。
 ## wikipedia [Data-flow analysis](https://en.wikipedia.org/wiki/Data-flow_analysis)
 
 **Data-flow analysis** is a technique for gathering information about the possible set of values calculated at various points in a [computer program](https://en.wikipedia.org/wiki/Computer_program "Computer program"). It forms the foundation for a wide variety of compiler optimizations and program verification techniques. A program's [control-flow graph](https://en.wikipedia.org/wiki/Control-flow_graph "Control-flow graph") (CFG) is used to determine those parts of a program to which a particular value assigned to a variable might propagate(程序的**控制流图（CFG）** 用于判定：变量被赋予的某个特定值，可能会传播到程序的哪些代码片段). The information gathered is often used by [compilers](https://en.wikipedia.org/wiki/Compiler "Compiler") when [optimizing](https://en.wikipedia.org/wiki/Optimizing_compiler "Optimizing compiler") a program. A canonical example of a data-flow analysis is [reaching definitions](https://en.wikipedia.org/wiki/Reaching_definitions "Reaching definitions"). Other commonly used **data-flow analyses** include:
