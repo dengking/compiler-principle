@@ -27,12 +27,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/dl-compiler/future/future.md",
+                "file": "docs/compilers.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "future"
+              "title": "compilers"
+            }
+          },
+          {
+            "id": "da620db5253a0f83",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "correctness-tolerance-precision"
             }
           }
         ],
@@ -114,7 +128,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/dl-compiler/future/future.md",
+                "file": "docs/compilers.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -133,7 +147,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/dl-compiler/future/future.md",
+                "file": "docs/compilers.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -176,7 +190,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/dl-compiler/future/future.md",
+                "file": "docs/compilers.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -205,10 +219,20 @@
   },
   "active": "ba4429c2941f74e8",
   "lastOpenFiles": [
-    "docs/dl-compiler/future/dynamic-as-firest-class-citizen.md",
-    "docs/dl-compiler/future/future.md",
-    "docs/dl-compiler/future/distributed-IR.md",
+    "docs/tag-投机解码.md",
     "docs/compilers.md",
+    "docs/tag-shape~dynamic~guard+recompile=守卫加重新编译=JIT-推测优化加反优化.md",
+    "docs/tag-shape~bucketing=形状分桶.md",
+    "docs/tag-shape~symbolic=符号形状.md",
+    "docs/dl-compiler/future/future.md",
+    "docs/tag-AOT-VS-JIT.md",
+    "docs/tag-以计算换内存的.md",
+    "docs/tag-e-graph=等价图.md",
+    "docs/tag-TASO=tensor-algebra-super-optimizer=图替换超级优化器.md",
+    "docs/tag-FlashAttention.md",
+    "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
+    "docs/dl-compiler/future/dynamic-as-firest-class-citizen.md",
+    "docs/dl-compiler/future/distributed-IR.md",
     "docs/dl-compiler/future/compile-state.md",
     "docs/dl-compiler/future/tag-gather~block-table=按块表做间接寻址.md",
     "docs/dl-compiler/future/tag-train-VS-inference.md",
@@ -221,16 +245,6 @@
     "docs/dl-compiler/future/tag-device-mesh=设备网格.md",
     "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~EP=专家并行.md",
     "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~MPMD-multiple-program-multiple-data=多程序多数据.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~PP=流水线并行.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~SPMD=single-program-multiple-data=单程序多数据.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~TP=张量并行.md",
-    "docs/dl-compiler/future/tag-dl-compiler~computation+state+time.md",
-    "docs/dl-compiler/future/tag-inference-engine~scheduler.md",
-    "docs/dl-compiler/future/tag-transformer&attention~KV-cache~paged-attention.md",
-    "docs/dl-compiler/future/tag-PagedAttention.md",
-    "docs/dl-compiler/future/shape-parameterized-execution-template.md",
-    "docs/dl-compiler/future/tag-shape-parameterized-execution-template=形状参数化的执行模板.md",
-    "docs/dl-compiler/future/tag-Shape-Parameterized Execution Template.md",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
