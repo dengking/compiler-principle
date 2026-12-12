@@ -4,53 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "b76ab43fec2cfbbb",
+        "id": "3b0fa83399f5a4f1",
         "type": "tabs",
         "children": [
           {
-            "id": "0644f45564660ffc",
+            "id": "e3550cab9f7ebad3",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compilers.md",
+                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "compilers"
-            }
-          },
-          {
-            "id": "ba4429c2941f74e8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "docs/compilers.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "compilers"
-            }
-          },
-          {
-            "id": "da620db5253a0f83",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "correctness-tolerance-precision"
+              "title": "data-flow-analysis-II"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -128,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compilers.md",
+                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -147,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compilers.md",
+                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -190,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compilers.md",
+                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -217,34 +188,36 @@
       "bases:新建数据库": false
     }
   },
-  "active": "ba4429c2941f74e8",
+  "active": "e3550cab9f7ebad3",
   "lastOpenFiles": [
-    "docs/tag-投机解码.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/data-flow-analysis-I.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/halt-problem.png",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-halting-problem=停机问题.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-reaching-definition-analysis~bit-vector.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-program-point-of-IR~input-state+output-state~data-flow-value-fact.md",
+    "docs/dl-compiler/future/tag-overlap-computation&communication=通信与计算协同.md",
+    "docs/dl-compiler/future/future.md",
+    "docs/dl-compiler/future/tag-data-dependent-control-flow=数据依赖的控制流.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-reaching-definition-analysis.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-confluence=汇聚.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-control-flow~3-basic-type=sequential(顺序)+merge(汇聚)+diverge(分叉).md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-may-analysis~over-approximation~all~may-be-true~soundness~不放过任何一条路径.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-must-analysis~under-approximation~all~must-be-true.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-safe-approximation.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-tradeoff~牺牲completeness-达到soundness.md",
+    "docs/compiler/middle-end/analysis/data-flow-analysis/data-flow-analysis.md",
+    "docs/compiler/middle-end/analysis/data-flow-analysis/tag-program-slicing=程序切片.md",
+    "docs/compiler/middle-end/analysis/control-flow-analysis/tag-definite-assignment=明确赋值.md",
+    "docs/compiler/middle-end/analysis/data-flow-analysis/tag-污点分析.md",
+    "docs/compiler/3-layers-of-a-language-specification/tag-definite-assignment=明确赋值.md",
+    "docs/compiler/middle-end/analysis/control-flow-analysis/tag-LICM=loop-invariant-code-motion=循环不变代码外提.md",
     "docs/compilers.md",
+    "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
+    "docs/tag-投机解码.md",
     "docs/tag-shape~dynamic~guard+recompile=守卫加重新编译=JIT-推测优化加反优化.md",
     "docs/tag-shape~bucketing=形状分桶.md",
-    "docs/tag-shape~symbolic=符号形状.md",
-    "docs/dl-compiler/future/future.md",
-    "docs/tag-AOT-VS-JIT.md",
-    "docs/tag-以计算换内存的.md",
-    "docs/tag-e-graph=等价图.md",
-    "docs/tag-TASO=tensor-algebra-super-optimizer=图替换超级优化器.md",
-    "docs/tag-FlashAttention.md",
-    "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
-    "docs/dl-compiler/future/dynamic-as-firest-class-citizen.md",
-    "docs/dl-compiler/future/distributed-IR.md",
-    "docs/dl-compiler/future/compile-state.md",
-    "docs/dl-compiler/future/tag-gather~block-table=按块表做间接寻址.md",
-    "docs/dl-compiler/future/tag-train-VS-inference.md",
-    "docs/dl-compiler/future/tag-RLHF=reinforcement-learning-from-human-feedback=强化学习人类反馈.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~sharding-annotation=切分标注.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~DP=数据并行 1.md",
-    "docs/dl-compiler/future/tag-overlap-computation&communication.md",
-    "docs/dl-compiler/future/tag-MoE.md",
-    "docs/dl-compiler/future/tag-end2end.md",
-    "docs/dl-compiler/future/tag-device-mesh=设备网格.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~EP=专家并行.md",
-    "docs/dl-compiler/future/tag-distributed&parallel~sharding=切分~MPMD-multiple-program-multiple-data=多程序多数据.md",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
@@ -254,7 +227,6 @@
     "docs/compiler/books&courses/龙书/12-Interprocedural-Analysis/tag-AA=alias-analysis=别名分析~pointer-alias-analysis=指针别名分析.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示.txt",
-    "docs/dl-compiler/future",
     "docs/compiler/back-end/code-generation/compiler-back-end.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
@@ -263,7 +235,6 @@
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-IR.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/NNVM-2-TVM.jpeg",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/Microsoft-Project-Brainwave.jpeg",
-    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/LLVM-IR.jpeg",
-    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/Intel-NGraph.jpeg"
+    "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/LLVM-IR.jpeg"
   ]
 }
