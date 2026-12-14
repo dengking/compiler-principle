@@ -94,7 +94,7 @@ tips: 关于深度学习编译器的"语义契约"，参见:
 
 **第一阶段：证明高级语言可行（1950 年代）。** 1957 年，John Backus 领导的团队发布 FORTRAN I 编译器。当时的普遍看法是，编译器生成的代码必然远慢于手写汇编。FORTRAN 团队把大量精力放在优化上，证明了高级语言可以生成足够高效的代码。从一开始，**优化就是编译器存在的理由**。
 
-**第二阶段：理论体系建立（1960–1980 年代）。** 形式语言与自动机理论为词法和语法分析奠定了基础，LEX、YACC 等工具让前端构造变得机械化。[[compiler/middle-end/analysis/data-flow-analysis/data-flow-analysis|Kildall 在 1973 年提出了数据流分析的统一框架]]，Allen、Cocke 等人系统研究了[[compiler/middle-end/analysis/control-flow-analysis/control-flow-analysis|控制流分析]]和[[compiler/middle-end/optimization/loop-optimization/loop-optimization|循环优化]]，Chaitin 在 1980 年代初提出了基于图着色的寄存器分配。Aho、Sethi、Ullman 的[[compiler/books&courses/龙书/dragon-book|《编译原理》（"龙书"）]]将这一时期的成果系统化。
+**第二阶段：理论体系建立（1960–1980 年代）。** 形式语言与自动机理论为词法和语法分析奠定了基础，LEX、YACC 等工具让前端构造变得机械化。[[data-flow-analysis|Kildall 在 1973 年提出了数据流分析的统一框架]]，Allen、Cocke 等人系统研究了[[control-flow-analysis|控制流分析]]和[[compiler/middle-end/optimization/loop-optimization/loop-optimization|循环优化]]，Chaitin 在 1980 年代初提出了基于图着色的寄存器分配。Aho、Sethi、Ullman 的[[compiler/books&courses/龙书/dragon-book|《编译原理》（"龙书"）]]将这一时期的成果系统化。
 
 **第三阶段：中间表示与工程化（1980–2000 年代）。** IBM 的研究者提出静态单赋值形式（SSA），Cytron 等人在 1991 年给出了高效构造算法，SSA 很快成为优化编译器的标准 IR。GCC 于 1987 年发布，成为自由软件世界的基础设施。为了利用向量机和并行机，[[compiler/middle-end/optimization/loop-optimization/data-dependence-analysis&loop-transformations/data-dependence-analysis&loop-transformations|依赖分析与循环变换理论（Allen 与 Kennedy 等人的工作）]] 以及 [[dl-compiler/pipeline/operator-optimizer/tile/polyhedral-model/polyhedral-model|多面体模型（Feautrier 等人的工作）]]相继发展。
 

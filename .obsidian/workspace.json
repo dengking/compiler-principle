@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "data-flow-analysis-II"
+              "title": "static-analysis"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,8 +190,16 @@
   },
   "active": "e3550cab9f7ebad3",
   "lastOpenFiles": [
-    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/data-flow-analysis-I.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation&lattices&fixpoints/index.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation&lattices&fixpoints/fixed-points-and-fixed-point-semantics.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/tag-available-expression-analysis.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/data-flow-analysis-II.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/tag-live-variable-analysis~backward.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/tag-live-variable-analysis~bit-vector.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/tag-live-variable-analysis~def-use.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/tag-live-variable-analysis~register-allocation.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II/tag-bit-vector.md",
+    "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/data-flow-analysis-I.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-II",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/halt-problem.png",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-halting-problem=停机问题.md",
@@ -207,22 +215,14 @@
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-must-analysis~under-approximation~all~must-be-true.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-safe-approximation.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-tradeoff~牺牲completeness-达到soundness.md",
-    "docs/compiler/middle-end/analysis/data-flow-analysis/data-flow-analysis.md",
-    "docs/compiler/middle-end/analysis/data-flow-analysis/tag-program-slicing=程序切片.md",
-    "docs/compiler/middle-end/analysis/control-flow-analysis/tag-definite-assignment=明确赋值.md",
-    "docs/compiler/middle-end/analysis/data-flow-analysis/tag-污点分析.md",
-    "docs/compiler/3-layers-of-a-language-specification/tag-definite-assignment=明确赋值.md",
-    "docs/compiler/middle-end/analysis/control-flow-analysis/tag-LICM=loop-invariant-code-motion=循环不变代码外提.md",
-    "docs/compilers.md",
-    "docs/dl-compiler/correctness-tolerance-precision/correctness-tolerance-precision.md",
-    "docs/tag-投机解码.md",
-    "docs/tag-shape~dynamic~guard+recompile=守卫加重新编译=JIT-推测优化加反优化.md",
-    "docs/tag-shape~bucketing=形状分桶.md",
+    "docs/compiler/middle-end/static-analysis/data-flow-analysis/data-flow-analysis.md",
+    "docs/compiler/middle-end/static-analysis/data-flow-analysis/tag-program-slicing=程序切片.md",
+    "docs/compiler/middle-end/static-analysis/control-flow-analysis/tag-definite-assignment=明确赋值.md",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
     "docs/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
-    "docs/compiler/middle-end/analysis/escape-analysis",
+    "docs/compiler/middle-end/static-analysis/escape-analysis",
     "docs/compiler/middle-end/analysis/未命名",
     "docs/compiler/books&courses/龙书/12-Interprocedural-Analysis/tag-AA=alias-analysis=别名分析~pointer-alias-analysis=指针别名分析.txt",
     "docs/dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR.txt",

@@ -55,7 +55,7 @@ KV cache 不连续之后，attention 核就不能再假设“第 i 个 token 的
 
 ### 2.2 未来五年会看到什么
 
-**（a）IR 里出现显式的“资源”和“生命周期”概念。** 现在的图 IR 里，一个张量的生命就是一条边。未来会需要能表达“这块内存跨请求存活”、“这份数据被 N 个消费者共享读”、“这个缓冲区在条件分支下可能不被释放”。这在经典编译器里对应的是[[compiler/middle-end/analysis/alias-analysis/alias-analysis|别名分析]]、[[compiler/middle-end/analysis/escape-analysis/escape-analysis|逃逸分析]]、区域推断（region inference）——都是成熟技术，只是从没被引入张量 IR。
+**（a）IR 里出现显式的“资源”和“生命周期”概念。** 现在的图 IR 里，一个张量的生命就是一条边。未来会需要能表达“这块内存跨请求存活”、“这份数据被 N 个消费者共享读”、“这个缓冲区在条件分支下可能不被释放”。这在经典编译器里对应的是[[alias-analysis|别名分析]]、[[escape-analysis|逃逸分析]]、区域推断（region inference）——都是成熟技术，只是从没被引入张量 IR。
 
 **（b）编译器输出不再只是核，而是“核 + 执行计划 + 内存布局契约”。** 类似 CUDA Graph 捕获，但更彻底：编译器要能产出一个[[dl-compiler/future/shape-parameterized-execution-template|可被运行时反复实例化、形状参数化的执行模板]]，而不是一堆独立的 kernel launch。
 
