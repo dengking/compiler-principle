@@ -4,35 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "7b1cf87fe2222a2f",
+        "id": "f8e66094b5893d77",
         "type": "tabs",
         "children": [
           {
-            "id": "e6d597cd72b4f7c4",
+            "id": "67ca72def3ae94bc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "dl-compiler/future/future.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "future"
-            }
-          },
-          {
-            "id": "0de2ecdc9a4e836a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "dl-compiler/impls/Halide/decouple-algorithms-from-schedules.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "decouple-algorithms-from-schedules"
+              "title": "新标签页"
             }
           }
         ]
@@ -173,7 +155,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "dl-compiler/future/future.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -201,8 +182,13 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "37796b877fa77914",
+  "active": "67ca72def3ae94bc",
   "lastOpenFiles": [
+    "compiler/middle-end/static-analysis/data-flow-analysis/data-flow-abstraction.md",
+    "compiler/middle-end/static-analysis/data-flow-analysis/data-flow-equation.md",
+    "dl-compiler/impls/Halide/decouple-algorithms-from-schedules.md",
+    "compiler/books&courses/龙书/9-Machine-Independent-Optimizations/9.2-Introduction-to-Data-Flow-Analysis/data-flow-equation.md",
+    "compiler/books&courses/龙书/9-Machine-Independent-Optimizations/9.2-Introduction-to-Data-Flow-Analysis/data-flow-abstraction.md",
     "tag-投机解码.md",
     "未命名.md",
     "tag-shape~dynamic~guard+recompile=守卫加重新编译=JIT-推测优化加反优化.md",
@@ -224,11 +210,6 @@
     "dl-compiler/future/未命名.md",
     "dl-compiler/future/tag-gather~block-table=按块表做间接寻址.md",
     "dl-compiler/future/tag-gather~block-table.md",
-    "dl-compiler/future/tag-train-VS-inference.md",
-    "dl-compiler/future/tag- train-VS-inference.md",
-    "dl-compiler/future/tag-RLHF=reinforcement-learning-from-human-feedback=强化学习人类反馈.md",
-    "dl-compiler/future/tag-RLHF=reinforcement-learning-from-human-feedback=.md",
-    "dl-compiler/future/tag-distributed&parallel~sharding=切分~sharding-annotation=切分标注.md",
     "dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
     "dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
     "dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
