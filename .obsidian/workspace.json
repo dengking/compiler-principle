@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
+                "file": "docs/compiler/silver-bullet/silver-bullet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tag-IFDS=inter-procedural-finite-distributive-subset"
+              "title": "silver-bullet"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "IFDS",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,8 +79,7 @@
               "title": "书签"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -100,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
+                "file": "docs/compiler/silver-bullet/silver-bullet.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
+                "file": "docs/compiler/silver-bullet/silver-bullet.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -162,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
+                "file": "docs/compiler/silver-bullet/silver-bullet.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -189,8 +188,24 @@
       "bases:新建数据库": false
     }
   },
-  "active": "deb51bd51650e268",
+  "active": "e3550cab9f7ebad3",
   "lastOpenFiles": [
+    "docs/compiler/middle-end/middle-end.md",
+    "docs/compiler/silver-bullet/tag-reverse-pre-order=逆后序.md",
+    "docs/compiler/silver-bullet/tag-reverse-pre-order=逆后.md",
+    "docs/compiler/silver-bullet/tag- reverse-pre-order.md",
+    "docs/compiler/silver-bullet/未命名.md",
+    "docs/compiler/silver-bullet/tag-Bourdoncle's-iteration-strategy=Bourdoncle 迭代策略.md",
+    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse-topological-order.txt",
+    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse topological order.txt",
+    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=str.textClipping",
+    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse topological order=逆拓扑序.txt",
+    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量.txt",
+    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~LCA=lowest-common-ancestor=最近公共祖先.txt",
+    "docs/compiler/silver-bullet/tag-CPS=continuation-passing-style=续延传递风格=连续传递风格.md",
+    "docs/compiler/silver-bullet/tag-Tarjan.md",
+    "docs/compiler/middle-end/static-analysis/static-analysis.md",
+    "docs/compiler/middle-end/static-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
     "docs/compiler/silver-bullet/tag.txt",
     "docs/compiler/silver-bullet/tag-无环=acyclic-dependency-principle-break-cycle=破环~SSA=static single-assignment-form~phi-function.txt",
     "docs/compiler/silver-bullet/tag-万能锤~backend-optimization.txt",
@@ -199,15 +214,8 @@
     "docs/compiler/silver-bullet/tag-safe-approximation~controlled-approximation=受控近似.md",
     "docs/compiler/silver-bullet/tag-preorder=预序.md",
     "docs/compiler/silver-bullet/tag-partial-order=偏序.md",
-    "docs/compiler/silver-bullet/tag-morphism=态射~catamorphism=解构态射=余态射~FP-fold=折叠.txt",
-    "docs/compiler/silver-bullet/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~NFA-to-DFA~powerset-subset-construction-algorithm=子集构造~worklist=工作表~可达子集集合的最小不动点.txt",
-    "docs/compiler/silver-bullet/tag-dominance~dominator-analysis=支配.txt",
     "docs/compiler/silver-bullet/tag-data-flow-analysis.md",
     "docs/compiler/silver-bullet/tag-cost-model=代价模型.md",
-    "docs/compiler/silver-bullet/tag-computation-on-structure~recursive-structure.txt",
-    "docs/compiler/silver-bullet/tag-complexity~undecidable=不可判定.txt",
-    "docs/compiler/silver-bullet/tag-complexity~NP-hardness-hard.txt",
-    "docs/compiler/silver-bullet/tag-complexity~NP-completeness-complete.txt",
     "docs/compiler/silver-bullet/tag-bidirectional-typing=双向定型.md",
     "docs/compiler/silver-bullet/tag-abstract-interpretation=抽象解释.md",
     "docs/compiler/silver-bullet/tag-SCC=strongly-connected-component=强连通分量.md",
@@ -216,17 +224,8 @@
     "docs/compiler/silver-bullet/tag-HM=Hindley–Milner-type-system~parametric-polymorphism.md",
     "docs/compiler/silver-bullet/tag-F-algebra.md",
     "docs/compiler/silver-bullet/tag-ADT=algebraic-data-type=代数数据类型~GADT=generalized-algebraic-data-type=广义代数数据类型.md",
-    "docs/compiler/silver-bullet/index.md",
+    "docs/compiler/silver-bullet/silver-bullet.md",
     "docs/silver-bullet/tag-well-foundedness=良基性.md",
-    "docs/silver-bullet/tag-safe-approximation~controlled-approximation=受控近似.md",
-    "docs/silver-bullet/tag-preorder=预序.md",
-    "docs/silver-bullet/tag-partial-order=偏序.md",
-    "docs/silver-bullet/tag-data-flow-analysis.md",
-    "docs/silver-bullet/tag-cost-model=代价模型.md",
-    "docs/silver-bullet/tag-bidirectional-typing=双向定型.md",
-    "docs/silver-bullet/tag-abstract-interpretation=抽象解释.md",
-    "docs/silver-bullet/tag-SCC=strongly-connected-component=强连通分量.md",
-    "docs/silver-bullet/tag-IFDS=inter-procedural-finite-distributive-subset.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/halt-problem.png",
     "docs/compiler/back-end/code-generation/compiler-back-end.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",

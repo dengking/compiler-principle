@@ -12,7 +12,7 @@
 | compiler组成部分 | 章节                             |
 | ------------ | ------------------------------ |
 | 前端           | [[compiler/front-end/index\|front-end]] |
-| 中端           | [[compiler/middle-end/index\|index]]    |
+| 中端           | [[compiler/middle-end/middle-end\|index]]    |
 | 后端           | [[compiler/back-end/index\|index]]      |
 - [[compiler/books&courses/龙书/1-Introduction/1.1-Language-Processors/index|dragon-book#1.1-Language-Processors]] 
 

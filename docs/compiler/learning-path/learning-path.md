@@ -13,7 +13,7 @@
 | 课程与比赛 | §8 |
 | 分阶段学习路线 | §9 |
 
-本仓库对应章节：[前端](compiler/front-end/index.md)、[中端](compiler/middle-end/index.md)、[后端](compiler/back-end/index.md)。
+本仓库对应章节：[前端](compiler/front-end/index.md)、[中端](compiler/middle-end/middle-end.md)、[后端](compiler/back-end/index.md)。
 
 ---
 

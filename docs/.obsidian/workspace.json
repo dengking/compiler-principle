@@ -13,12 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "compiler/compiler.md",
+                "file": "compiler/silver-bullet/silver-bullet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "compiler"
+              "title": "silver-bullet"
+            }
+          },
+          {
+            "id": "c4034ce3efab9a42",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "compiler/books&courses/龙书/compilers-principles/Index/index.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "index"
             }
           }
         ]
@@ -55,7 +69,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "line:(IFDS)",
+                "query": "file:And",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,7 +93,8 @@
               "title": "书签"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -159,7 +174,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "compiler/compiler.md",
+                "file": "compiler/silver-bullet/silver-bullet.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -187,8 +202,22 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "37796b877fa77914",
+  "active": "67ca72def3ae94bc",
   "lastOpenFiles": [
+    "compiler/books&courses/龙书/compilers-principles/Index/index.md",
+    "compiler/middle-end/middle-end.md",
+    "compiler/silver-bullet/silver-bullet.md",
+    "compiler/silver-bullet/tag-reverse-pre-order=逆后序.md",
+    "compiler/silver-bullet/tag-Bourdoncle's-iteration-strategy=Bourdoncle 迭代策略.md",
+    "compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse-topological-order.txt",
+    "compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse topological order.txt",
+    "compiler/silver-bullet/tag-Tarjan-algorithm~SCC=str.textClipping",
+    "compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse topological order=逆拓扑序.txt",
+    "compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量.txt",
+    "compiler/silver-bullet/tag-Tarjan-algorithm~LCA=lowest-common-ancestor=最近公共祖先.txt",
+    "compiler/silver-bullet/tag-CPS=continuation-passing-style=续延传递风格=连续传递风格.md",
+    "compiler/silver-bullet/tag-Tarjan.md",
+    "compiler/compiler.md",
     "compiler/learning-path/instruction-selection.md",
     "compiler/silver-bullet/index.md",
     "tag-投机解码.md",
@@ -207,24 +236,10 @@
     "compiler/silver-bullet/tag-partial-order=偏序.md",
     "compiler/silver-bullet/tag-well-foundedness=良基性.md",
     "未命名.md",
-    "compiler/silver-bullet/tag-SDD=syntax-directed-definition~inherited-attribute.txt",
-    "compiler/books&courses/龙书/5-Syntax-Directed-Translation/5.1-Syntax-Directed-Definitions/tag-SDD=syntax-directed-definition~inherited-attribute.txt",
-    "compiler/books&courses/龙书/5-Syntax-Directed-Translation/5.1-Syntax-Directed-Definitions/tag-SDD=syntax-directed-definition~inherited-attribut.txt",
-    "compiler/silver-bullet/tag-SDD=syntax-directed-definition~synthesized-attribute.txt",
-    "compiler/books&courses/龙书/5-Syntax-Directed-Translation/5.3-Applications-of-Syntax-Directed-Translation/tag-SDD=syntax-directed-definition~synthesized-attribute.txt",
-    "compiler/silver-bullet/tag-{SDD=syntax-directed-definition}-VS-attribute-grammar-VS-{SDT=syntax-directed-translation-scheme}.txt",
     "compiler/silver-bullet/tag-F-algebra.md",
     "compiler/silver-bullet/tag-SCC=strongly-connected-component=强连通分量.md",
     "compiler/silver-bullet/tag-abstract-interpretation=抽象解释.md",
     "compiler/silver-bullet/tag-data-flow-analysis.md",
-    "compiler/silver-bullet/tag-cost-model=代价模型.md",
-    "compiler/silver-bullet/tag-safe-approximation~controlled-approximation=受控近似.md",
-    "compiler/back-end/silver-bullet/backend-optimization-silver-bullet.md",
-    "compiler/back-end/silver-bullet/编译器领域的其他万能锤/index.md",
-    "compiler/back-end/silver-bullet/编译器领域的其他万能锤/tag-IFDS=inter-procedural-finite-distributive-subset.md",
-    "compiler/middle-end/static-analysis/data-flow-analysis/data-flow-abstraction.md",
-    "compiler/front-end/lexical-analysis/NFA->DFA/NFA->DFA.md",
-    "compiler/front-end/lexical-analysis/NFA->DFA/tag-IFDS=inter-procedural-finite-distributive-subset.md",
     "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
