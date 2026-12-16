@@ -11,10 +11,14 @@
             "id": "67ca72def3ae94bc",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "compiler/back-end/silver-bullet/index.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "index"
             }
           }
         ]
@@ -51,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "line:(IFDS)",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -155,6 +159,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "compiler/back-end/silver-bullet/index.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -184,7 +189,30 @@
   },
   "active": "67ca72def3ae94bc",
   "lastOpenFiles": [
+    "compiler/back-end/silver-bullet/tag-SCC=strongly-connected-component=强连通分量.md",
+    "compiler/back-end/silver-bullet/index.md",
+    "compiler/back-end/silver-bullet/tag-abstract-interpretation=抽象解释.md",
+    "compiler/back-end/silver-bullet/tag-data-flow-analysis.md",
+    "compiler/back-end/silver-bullet/pairs3.json",
+    "compiler/back-end/silver-bullet/pairs2.json",
+    "compiler/back-end/silver-bullet/annot.py",
+    "compiler/back-end/silver-bullet/pairs.json",
+    "compiler/back-end/silver-bullet/terms.json",
+    "compiler/back-end/silver-bullet/tag-complexity~undecidable=不可判定.txt",
+    "compiler/back-end/silver-bullet/tag-complexity~NP-hardness-hard_副本.txt",
+    "compiler/back-end/silver-bullet/tag-complexity~NP-completeness-complete.txt",
+    "compiler/back-end/silver-bullet/tag-complexity~NP-hardness-hard.txt",
+    "compiler/books&courses/龙书/8-Code-generation/8.1-Issues-in-the-Design-of-a-Code-Generator/tag-complexity~NP-completeness-complete.txt",
+    "compiler/back-end/silver-bullet/tag-cost-model=代价模型.md",
+    "compiler/back-end/silver-bullet/tag-safe-approximation~controlled-approximation=受控近似.md",
+    "compiler/back-end/silver-bullet/backend-optimization-silver-bullet.md",
+    "compiler/back-end/silver-bullet/编译器领域的其他万能锤/index.md",
+    "compiler/back-end/silver-bullet/编译器领域的其他万能锤/tag-IFDS=inter-procedural-finite-distributive-subset.md",
     "compiler/middle-end/static-analysis/data-flow-analysis/data-flow-abstraction.md",
+    "compiler/front-end/lexical-analysis/NFA->DFA/NFA->DFA.md",
+    "compiler/front-end/lexical-analysis/NFA->DFA/tag-IFDS=inter-procedural-finite-distributive-subset.md",
+    "compiler/middle-end/static-analysis/static-analysis.md",
+    "compiler/middle-end/static-analysis/data-flow-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
     "compiler/middle-end/static-analysis/data-flow-analysis/data-flow-equation.md",
     "dl-compiler/impls/Halide/decouple-algorithms-from-schedules.md",
     "compiler/books&courses/龙书/9-Machine-Independent-Optimizations/9.2-Introduction-to-Data-Flow-Analysis/data-flow-equation.md",
@@ -197,29 +225,6 @@
     "tag-shape~symbolic=符号形状.md",
     "tag-shape~bucketing=形状分桶 1.md",
     "tag-shape~bucketing=形状分桶.md",
-    "tag-shape~guard 1.md",
-    "tag-shape~guard.md",
-    "tag-guard.md",
-    "tag-AOT-VS-JIT.md",
-    "tag-以计算换内存的.md",
-    "tag-e-graph=等价图.md",
-    "tag-TASO=tensor-algebra-super-optimizer=图替换超级优化器.md",
-    "tag-TASO=tensor-algebra-super-optimizer.md",
-    "tag-FlashAttention.md",
-    "dl-compiler/future/dynamic-as-firest-class-citizen.md",
-    "dl-compiler/future/未命名.md",
-    "dl-compiler/future/tag-gather~block-table=按块表做间接寻址.md",
-    "dl-compiler/future/tag-gather~block-table.md",
-    "dl-compiler/future/tag-IR=intermediate-representation=中间表示~distributed-IR=分布式IR~切分+重计算+通信+流水排布.txt",
-    "dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR.txt",
-    "dl-compiler/future/tag-IR=intermediate-representation=中间表示~graph-IR_副本.txt",
-    "tag-IR=intermediate-representation=中间表示~graph-IR.txt",
-    "compiler/middle-end/analysis/escape-analysis",
-    "compiler/books&courses/龙书/12-Interprocedural-Analysis/tag-AA=alias-analysis=别名分析~pointer-alias-analysis=指针别名分析.txt",
-    "dl-compiler/future",
-    "tag-Halide~compute+schedule.txt",
-    "tag-CAS=computer-algebra-system~symbolic-computation-programming~deep-learning~computation-graph~Theano.txt",
-    "tag-CAS=computer-algebra-system~symbolic-computation-programming~deep-learning~computation-graph.txt",
     "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
