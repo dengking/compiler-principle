@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compiler/silver-bullet/silver-bullet.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "silver-bullet"
+              "title": "static-analysis"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compiler/silver-bullet/silver-bullet.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compiler/silver-bullet/silver-bullet.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compiler/silver-bullet/silver-bullet.md",
+                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,6 +190,16 @@
   },
   "active": "e3550cab9f7ebad3",
   "lastOpenFiles": [
+    "docs/compiler/middle-end/static-analysis/tag-统一模型.md",
+    "docs/compiler/middle-end/static-analysis/static-analysis.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation/abstract-interpretation.md",
+    "未命名.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation/tag-safe-approximation.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation/tag-order-preserving-propagation=保序传递.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation/tag-abstract-interpretation=抽象解释.md",
+    "docs/compiler/middle-end/static-analysis/lattices&fixpoints/index.md",
+    "docs/compiler/middle-end/static-analysis/abstract-interpretation",
+    "docs/compiler/silver-bullet/silver-bullet.md",
     "docs/compiler/silver-bullet/tag-ACC=升链条件.md",
     "docs/compiler/silver-bullet/未命名.md",
     "docs/compiler/silver-bullet/tag-abstract-interpretation=抽象解释_副本.md",
@@ -213,19 +223,9 @@
     "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量.txt",
     "docs/compiler/silver-bullet/tag-Tarjan-algorithm~LCA=lowest-common-ancestor=最近公共祖先.txt",
     "docs/compiler/silver-bullet/tag-CPS=continuation-passing-style=续延传递风格=连续传递风格.md",
-    "docs/compiler/silver-bullet/tag-Tarjan.md",
-    "docs/compiler/middle-end/static-analysis/static-analysis.md",
-    "docs/compiler/middle-end/static-analysis/tag-IFDS=inter-procedural-finite-distributive-subset.md",
     "docs/compiler/silver-bullet/tag.txt",
     "docs/compiler/silver-bullet/tag-无环=acyclic-dependency-principle-break-cycle=破环~SSA=static single-assignment-form~phi-function.txt",
     "docs/compiler/silver-bullet/tag-万能锤~backend-optimization.txt",
-    "docs/compiler/silver-bullet/tag-{SDD=syntax-directed-definition}-VS-attribute-grammar-VS-{SDT=syntax-directed-translation-scheme}.txt",
-    "docs/compiler/silver-bullet/tag-well-foundedness=良基性.md",
-    "docs/compiler/silver-bullet/tag-safe-approximation~controlled-approximation=受控近似.md",
-    "docs/compiler/silver-bullet/tag-preorder=预序.md",
-    "docs/compiler/silver-bullet/tag-partial-order=偏序.md",
-    "docs/compiler/silver-bullet/tag-data-flow-analysis.md",
-    "docs/compiler/silver-bullet/tag-cost-model=代价模型.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/halt-problem.png",
     "docs/compiler/back-end/code-generation/compiler-back-end.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
