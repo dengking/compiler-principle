@@ -13,12 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
+                "file": "docs/compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "static-analysis"
+              "title": "interprocedural-analysis"
+            }
+          },
+          {
+            "id": "6280135a430c08bf",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "interprocedural-analysis"
             }
           }
         ]
@@ -55,7 +69,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "line:(IFDS)",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -99,7 +113,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
+                "file": "docs/compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +132,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
+                "file": "docs/compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +175,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compiler/middle-end/static-analysis/static-analysis.md",
+                "file": "docs/compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,42 +204,42 @@
   },
   "active": "e3550cab9f7ebad3",
   "lastOpenFiles": [
-    "docs/compiler/middle-end/static-analysis/tag-统一模型.md",
-    "docs/compiler/middle-end/static-analysis/static-analysis.md",
-    "docs/compiler/middle-end/static-analysis/abstract-interpretation/abstract-interpretation.md",
-    "未命名.md",
-    "docs/compiler/middle-end/static-analysis/abstract-interpretation/tag-safe-approximation.md",
-    "docs/compiler/middle-end/static-analysis/abstract-interpretation/tag-order-preserving-propagation=保序传递.md",
-    "docs/compiler/middle-end/static-analysis/abstract-interpretation/tag-abstract-interpretation=抽象解释.md",
-    "docs/compiler/middle-end/static-analysis/lattices&fixpoints/index.md",
-    "docs/compiler/middle-end/static-analysis/abstract-interpretation",
-    "docs/compiler/silver-bullet/silver-bullet.md",
-    "docs/compiler/silver-bullet/tag-ACC=升链条件.md",
-    "docs/compiler/silver-bullet/未命名.md",
-    "docs/compiler/silver-bullet/tag-abstract-interpretation=抽象解释_副本.md",
-    "docs/compiler/silver-bullet/tag-pointer-analysis~Andersen~baseline=标准基线~cycle-collapsing=elimination=环折叠.md",
-    "docs/compiler/silver-bullet/tag-escape-analysis=逃逸分析.md",
-    "docs/compiler/silver-bullet/tag-interval-analysis=区间分析.md",
-    "docs/compiler/silver-bullet/tag-等价性~unification=合一.md",
-    "docs/compiler/silver-bullet/tag-等价性~.md",
-    "docs/compiler/silver-bullet/tag-pointer-analysis~Andersen~baseline=标准基线~cycle-collapsing=环折叠.md",
-    "docs/compiler/silver-bullet/tag-pointer-analysis~Andersen~baseline=标准基线.md",
-    "docs/compiler/middle-end/static-analysis/tag-pointer-analysis~Andersen~baseline=标准基线.md",
     "docs/compiler/middle-end/middle-end.md",
-    "docs/compiler/silver-bullet/tag-reverse-pre-order=逆后序.md",
-    "docs/compiler/silver-bullet/tag-reverse-pre-order=逆后.md",
-    "docs/compiler/silver-bullet/tag- reverse-pre-order.md",
-    "docs/compiler/silver-bullet/tag-Bourdoncle's-iteration-strategy=Bourdoncle 迭代策略.md",
-    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse-topological-order.txt",
-    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse topological order.txt",
-    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=str.textClipping",
-    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量~reverse topological order=逆拓扑序.txt",
-    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~SCC=strongly-connected-component=强连通分量.txt",
-    "docs/compiler/silver-bullet/tag-Tarjan-algorithm~LCA=lowest-common-ancestor=最近公共祖先.txt",
-    "docs/compiler/silver-bullet/tag-CPS=continuation-passing-style=续延传递风格=连续传递风格.md",
-    "docs/compiler/silver-bullet/tag.txt",
-    "docs/compiler/silver-bullet/tag-无环=acyclic-dependency-principle-break-cycle=破环~SSA=static single-assignment-form~phi-function.txt",
-    "docs/compiler/silver-bullet/tag-万能锤~backend-optimization.txt",
+    "docs/compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
+    "docs/compiler/middle-end/unification/unification-equivalence-lattice-least-fixed-point.md",
+    "docs/compiler/middle-end/unification/unification-equivalence-lattice-.md",
+    "docs/compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~unification=合一~equivalence-lattice=等价格.txt",
+    "docs/compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~equivalence-lattice=等价格.txt",
+    "docs/compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~.txt",
+    "docs/compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~NFA-to-DFA~powerset-subset-construction-algorithm=子集构造~worklist=工作表~可达子集集合的最小不动点.txt",
+    "docs/compiler/middle-end/unification/tag-unification=合一.md",
+    "docs/compiler/middle-end/unification/unification.md",
+    "docs/compiler/middle-end/unification/tag-.txt",
+    "docs/compiler/middle-end/unification/mkdocs.yml",
+    "docs/compiler/middle-end/unification",
+    "docs/compiler/middle-end/未命名",
+    "docs/compiler/silver-bullet/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset~RHS=Reps–Horwitz–Sagiv~hypergraph-reachability=超图可达性.txt",
+    "docs/compiler/silver-bullet/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset~RHS=Reps–Horwitz–Sagiv.txt",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/tag-memoization=记忆化.md",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/未命名.md",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/tag-CFL=context-free language-reachability=上下文无关语言可达性.md",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/tag-CFL=context-free language-reachability=.md",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/tag-PDS=pushdown-system=下推系统.md",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/IFDS.md",
+    "docs/compiler/middle-end/interprocedural-analysis/IFDS/index.md",
+    "docs/compiler/middle-end/interprocedural-analysis/tag-WPO=whole-program-optimization.md",
+    "docs/compiler/middle-end/interprocedural-analysis/未命名.md",
+    "docs/compiler/middle-end/interprocedural-analysis/tag-LTO=link-time-optimization.md",
+    "docs/compiler/middle-end/interprocedural-analysis/index.md",
+    "docs/compiler/middle-end/tag-correctness=正确性.md",
+    "docs/compiler/middle-end/未命名.md",
+    "docs/compiler/middle-end/tag-security-hardening=安全加固.md",
+    "docs/compiler/middle-end/equality-saturation/tag-phase-ordering=阶段排序.md",
+    "docs/compiler/middle-end/equality-saturation/tag-phase-ordering.md",
+    "docs/compiler/middle-end/equality-saturation/未命名.md",
+    "docs/compiler/silver-bullet/tag-equality=等价.md",
+    "docs/compiler/silver-bullet/tag-equality.md",
+    "docs/compiler/silver-bullet/未命名.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/halt-problem.png",
     "docs/compiler/back-end/code-generation/compiler-back-end.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",

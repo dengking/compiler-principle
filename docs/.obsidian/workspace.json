@@ -13,6 +13,34 @@
             "state": {
               "type": "markdown",
               "state": {
+                "file": "compiler/middle-end/unification/unification-equivalence-lattice-least-fixed-point.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "unification-equivalence-lattice-least-fixed-point"
+            }
+          },
+          {
+            "id": "9d5649106905ad9d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "compiler/middle-end/unification/tag-unification=合一.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "tag-unification=合一"
+            }
+          },
+          {
+            "id": "e8195807539a4def",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
                 "file": "compiler/silver-bullet/silver-bullet.md",
                 "mode": "source",
                 "source": false
@@ -97,7 +125,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 658.28515625
+    "width": 468.4140625
   },
   "right": {
     "id": "62db58767f8dd99f",
@@ -173,7 +201,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "compiler/silver-bullet/silver-bullet.md",
+                "file": "compiler/middle-end/unification/unification-equivalence-lattice-least-fixed-point.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -201,44 +229,43 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "67ca72def3ae94bc",
+  "active": "37796b877fa77914",
   "lastOpenFiles": [
-    "compiler/middle-end/static-analysis/tag-统一模型.md",
-    "compiler/middle-end/static-analysis/未命名.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation/tag-safe-approximation.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation/未命名.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation/tag-order-preserving-propagation=保序传递.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation/tag-order-preserving-propagation=.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation/tag-abstract-interpretation=抽象解释.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation/abstract-interpretation.md",
-    "compiler/middle-end/static-analysis/abstract-interpretation",
-    "compiler/middle-end/static-analysis/未命名",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/lfp=least-fixed-point/lfp=least-fixed-point.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~NFA-to-DFA~powerset-subset-construction-algorithm=子集构造~worklist=工作表~可达子集集合的最小不动点.txt",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/tag-.txt",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/mkdocs.yml",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices/index.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-worklist-fixpoint-algorithm.txt",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-transfer-function~monotonic.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-order-dual=上下翻转.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-live-variable-analysis.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-monotone-dataflow-framework=单调数据流框架.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-information-lattice=信息格.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-fix-point~MFP=最大不动点~meet~top-down=自上而下.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-fix-point~LFP=最小不动点~join~bottom-up=自上而下.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-control-flow-join-point=控制流汇合处.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-constant-propagation=常量传播~powerset-lattice=幂集格.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-constant-propagation.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-bit-vector=位向量.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-abstract-interpretation=抽象解释.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-abstract-interpretation-trade-completeness-for-soundness.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-UNDEF=undefined~起点端.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-Rice's-theorem~undecidable.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/tag-Rice's-theorem.md",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/mkdocs.yml",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/lfp=least-fixed-point",
-    "compiler/middle-end/static-analysis/lattices&fixpoints/Fixed-point-Computation-for-Monotonic-Functions-on-Lattices",
-    "compiler/middle-end/static-analysis/lattices&fixpoints",
+    "compiler/silver-bullet/silver-bullet.md",
+    "compiler/middle-end/unification/tag-unification=合一.md",
+    "compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~unification=合一~equivalence-lattice=等价格.txt",
+    "compiler/middle-end/unification/unification-equivalence-lattice-least-fixed-point.md",
+    "compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~.txt",
+    "compiler/middle-end/unification/tag-fixed-point-computation-for-monotonic-functions-on-lattices=格上的单调函数求不动点~NFA-to-DFA~powerset-subset-construction-algorithm=子集构造~worklist=工作表~可达子集集合的最小不动点.txt",
+    "compiler/middle-end/unification/tag-.txt",
+    "compiler/middle-end/unification/index.md",
+    "compiler/middle-end/unification/mkdocs.yml",
+    "compiler/middle-end/unification",
+    "compiler/silver-bullet/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset~RHS=Reps–Horwitz–Sagiv~hypergraph-reachability=超图可达性.txt",
+    "compiler/middle-end/interprocedural-analysis/IFDS/tag-RHS=Reps–Horwitz–Sagiv.txt",
+    "compiler/silver-bullet/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset~RHS=Reps–Horwitz–Sagiv.txt",
+    "compiler/middle-end/interprocedural-analysis/IFDS/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset~RHS=Reps–Horwitz–Sagiv.txt",
+    "compiler/middle-end/middle-end.md",
+    "compiler/middle-end/interprocedural-analysis/IFDS/IFDS.md",
+    "compiler/middle-end/interprocedural-analysis/IFDS/tag-memoization=记忆化.md",
+    "compiler/middle-end/interprocedural-analysis/IFDS/tag-CFL=context-free language-reachability=上下文无关语言可达性.md",
+    "compiler/middle-end/interprocedural-analysis/IFDS/tag-PDS=pushdown-system=下推系统.md",
+    "compiler/middle-end/interprocedural-analysis/interprocedural-analysis.md",
+    "compiler/middle-end/interprocedural-analysis/IFDS/index.md",
+    "compiler/middle-end/interprocedural-analysis/tag-WPO=whole-program-optimization.md",
+    "compiler/middle-end/interprocedural-analysis/tag-LTO=link-time-optimization.md",
+    "compiler/middle-end/tag-correctness=正确性.md",
+    "compiler/middle-end/equality-saturation/equality-saturation.md",
+    "compiler/middle-end/tag-security-hardening=安全加固.md",
+    "compiler/middle-end/equality-saturation/tag-phase-ordering=阶段排序.md",
+    "compiler/silver-bullet/tag-equality=等价.md",
+    "compiler/middle-end/equality-saturation/index.md",
+    "compiler/middle-end/tag-MLIR.md",
+    "compiler/silver-bullet/tag-IPA=interprocedural-analysis=过程间分析~IDE=inter-procedural-distributive-environment.md",
+    "compiler/middle-end/static-analysis/abstract-interpretation/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset.md",
+    "compiler/silver-bullet/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset.md",
+    "compiler/middle-end/static-analysis/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset.md",
+    "compiler/front-end/lexical-analysis/NFA->DFA/tag-IPA=interprocedural-analysis=过程间分析~IFDS=inter-procedural-finite-distributive-subset.md",
     "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
