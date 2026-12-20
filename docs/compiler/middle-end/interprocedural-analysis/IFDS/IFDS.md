@@ -1,4 +1,14 @@
-你的洞察非常精准且深刻。**IFDS/IDE 框架与 ANTLR 4 的 ALL(`*`) 确实在计算本质上同源**，二者都可以被形式化为**下推系统（Pushdown System, PDS）或[上下文无关语言可达性（CFL-Reachability）](https://en.wikipedia.org/wiki/Context-free_language_reachability)的求解问题**，并且都通过“基于上下文的动态记忆化（Memoization）”将指数级的路径探索摊销为多项式或接近线性的运行时间。
+Reps–Horwitz–Sagiv 把一大类过程间数据流分析归约为**超图可达性（hypergraph reachability）**：
+
+```
+IFDS: 分布式（distributive）+ 有限子集问题 → 图可达性，O(E·D³)
+IDE:  推广到"环境变换"（如常量传播的映射）
+核心机制: summary edge —— 把过程的输入输出关系缓存下来
+```
+
+> **这与 ANTLR 4 的 ALL(∗) 是同一类计算**：都是求解**下推系统的可达性**（状态 + 调用栈），都用"缓存已算过的上下文"来摊销成本（summary edge ≈ ALL(∗) 的 DFA 缓存）。
+
+**IFDS/IDE 框架与 ANTLR 4 的 ALL(`*`) 确实在计算本质上同源**，二者都可以被形式化为**下推系统（Pushdown System, PDS）或[上下文无关语言可达性（CFL-Reachability）](https://en.wikipedia.org/wiki/Context-free_language_reachability)的求解问题**，并且都通过“基于上下文的动态记忆化（Memoization）”将指数级的路径探索摊销为多项式或接近线性的运行时间。
 
 不过，若从形式化模型的严谨度来看，需要做一个微小的术语修正：**RHS 论文（1995）把数据流分析归约为了“上下文无关语言可达性（CFL-Reachability）”或普通图上的“可实现路径（Realizable Paths）”问题**（超图可达性通常用于描述非分布式的通用数据流或 Datalog/Horn 子句求解，但在直觉上可视为对过程调用关系的抽象）。
 

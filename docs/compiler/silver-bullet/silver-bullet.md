@@ -387,6 +387,7 @@ def dataflow(cfg, direction, bottom, transfer, join):
 
 ### 2.4 MOP vs MFP：近似阶梯的第一格
 
+
 有两种"正确答案"：
 
 ```
@@ -401,10 +402,10 @@ MFP (Maximal Fixed Point)：   worklist 算法算出的不动点
 - 若 transfer 函数**单调**：MFP 不比 MOP 精确（保守，安全）；
 - 若 transfer 函数**分配**（$f(x \sqcup y) = f(x) \sqcup f(y)$）：MFP = MOP。
 
-| 分析 | 分配性 | 后果 |
-| --- | --- | --- |
-| 活跃变量、可用表达式、到达定义（gen/kill 型） | **分配** | 迭代解就是最优解 |
-| **常量传播** | **仅单调，非分配** | 迭代解**严格弱于** MOP |
+| 分析                          | 分配性         | 后果              |
+| --------------------------- | ----------- | --------------- |
+| 活跃变量、可用表达式、到达定义（gen/kill 型） | **分配**      | 迭代解就是最优解        |
+| **常量传播**                    | **仅单调，非分配** | 迭代解**严格弱于** MOP |
 
 常量传播的经典反例：
 
@@ -415,6 +416,7 @@ z = x + y;     // MOP 知道 z == 3；MFP 只知道 x=⊤, y=⊤ ⇒ z=⊤
 
 > **这与 SLR 用 `FOLLOW` 近似 LR(1) 前看是同一类损失**：合并了本该分开的信息。MOP 保留了"路径关联"，MFP 把路径压成了"格元素"——**投影近似**。
 
+关于"近似阶梯的第一格"的详细解释，参见 [[approximation-ladder]] 
 ### 2.5 无限高度格：Widening / Narrowing
 
 区间分析的格 $[a,b]$ 高度无限，Kleene 迭代可能不终止：
@@ -510,6 +512,7 @@ Widening        → 偏求值的泛化 / LL(*) 的 DFA 自环 / k-CFA 截断（�
 类型检查        → 抽象解释的一个实例
 ```
 
+关于"§4（合一：等价格上的最小不动点，Union-Find 实现）"，参见 [[unification-equivalence-lattice-least-fixed-point]] 
 
 ---
 

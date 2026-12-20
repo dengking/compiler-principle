@@ -11,7 +11,7 @@
 | 函数合并（MergeFunctions） | 合并完全相同的函数，减小体积 |
 | GlobalDCE（全局死代码消除） | 删除未使用的函数和全局变量 |
 
-## wikipedia [Interprocedural optimization](https://en.wikipedia.org/wiki/Interprocedural_optimization)
+### wikipedia [Interprocedural optimization](https://en.wikipedia.org/wiki/Interprocedural_optimization)
 
 
 For languages that compile on a file-by-file basis, effective IPO across [translation units](https://en.wikipedia.org/wiki/Translation_unit_\(programming\) "Translation unit (programming)") (module files) requires knowledge of the "entry points" of the program so that a **whole program optimization** (**WPO**) can be run. In many cases, this is implemented as a **link-time optimization** (**LTO**) pass, because the whole program is visible to the linker.
