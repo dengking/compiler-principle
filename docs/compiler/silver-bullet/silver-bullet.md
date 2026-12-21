@@ -649,6 +649,8 @@ def unify(a, b, subst, uf):
 
 **注意 `uf.union` 出现在递归之前。** 同样的技巧还出现在 §6 的 e-graph rebuilding、§7 的 hash-consing、以及 Braun 等人惰性 SSA 构造中"先写入占位 φ 节点、再递归填充操作数"的做法里。共同点是：**先承诺假设，再验证，以此处理环**——逻辑上对应**协归纳（coinduction，§23.4）**。
 
+关于上面这段话的理解，参见 [[induction&coinduction]]
+
 **约束求解**是合一的推广：不只解等式 $t_1 = t_2$，还解包含约束 $t_1 \subseteq t_2$、子类型约束（subtyping constraint） $t_1 <: t_2$、谓词约束（predicate constraint） $C(t_1,\dots,t_n)$（类型类 / trait）。
 
 ### 4.2 钉子表

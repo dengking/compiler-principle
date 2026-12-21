@@ -1000,7 +1000,7 @@ MLIR 让每一层都能做最适合该层的优化：张量层做算子融合（
 
 ### 2. 等式饱和（Equality Saturation）与 e-graph
 
-参见 [[compiler/middle-end/equality-saturation/equality-saturation|equality-saturation]]
+参见 [[equality-saturation|equality-saturation]]
 
 ### 3. 机器学习引导的决策
 
