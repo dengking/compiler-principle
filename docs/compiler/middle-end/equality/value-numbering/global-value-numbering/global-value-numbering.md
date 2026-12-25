@@ -102,3 +102,16 @@ GVN（全局值编号）是基于SSA/图IR的全局冗余消除算法，通过�
 ## wikipedia [Value numbering](https://en.wikipedia.org/wiki/Value_numbering)
 
 **Value numbering** is a technique of determining when two [computations](https://en.wikipedia.org/wiki/Computations "Computations") in a program are equivalent and eliminating one of them with a semantics-preserving [optimization](https://en.wikipedia.org/wiki/Compiler_optimization "Compiler optimization").
+
+## 素材: GVN&hash-consing
+
+大方向对，不过可以再说精确一点：CSE/GVN 实际上是对**表达式**做 hash-consing，并非对“值”本身做 hash-consing。典型做法是维护一个“结构化的项 → 编号”表，把 `op(v1, v2, …)` 作为 key，其中 `v1, v2` 已经是操作数各自的值编号。查表命中，就复用已有编号，并把这个表达式替换成编号对应的那个已计算的值。值编号（value number）就是 hash-consing 之后的 intern ID，相当于给表达式 DAG 的每个节点发一个规范名。
+
+几点补充：
+
+- **局部 CSE**：只在单个基本块内做，用一个表；表达式一旦离开作用域就被丢弃。
+- **支配边界上的 CSE**：按支配树做作用域化的表；支配边界（dominator tree）覆盖的子树里都有效，本质上是带作用域的 hash-consing。
+- **GVN**：在支配边界的基础上，对全函数做等价类划分（congruence closure），并且能处理 φ 节点；还要迭代到不动点，因为 φ 会引入“先有鸡还是先有蛋”的循环依赖。经典的 pessimistic GVN 用 worklist 反复合并等价类；乐观 GVN（如 Click 的算法）则先假设所有节点等价，再拆分。
+- **需要额外处理的麻烦**：交换律（`a+b` 和 `b+a` 要归一化）、代数恒等式、内存操作（load 依赖于 store 的别名信息，因此要引入“内存版本”作为 key 的一部分），以及异常和副作用导致的可重排性限制。
+
+所以一句话：CSE/GVN = 在某种作用域和等价理论下的、带内存版本与 φ 的 hash-consing。你这条笔记本身没问题，只是“对值”改成“对（已归一化的）表达式项”会更准确。

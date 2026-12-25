@@ -717,7 +717,7 @@ Steensgaard vs Andersen = 又一次"近似阶梯"
 
 ---
 
-## 5. 合并与精化：等价类的两个方向
+## 5. 合并与精化：等价类(equivalence class)的两个方向
 
 判断"这两个东西是同一个"，然后合并。这个动作在后端出现的次数几乎和不动点一样多。而它有**两个方向**，恰好构成一对完美的对偶。
 
@@ -928,26 +928,28 @@ class HashCons:
 
 1. **相等判定从 $O(n)$ 降到 $O(1)$**；
 2. **表示从树变成 DAG**：共享子结构后，指数大小的项可能只占多项式空间；
+	1. tips: 树的大小是指数化的
 3. **记忆化的天然键**：可以直接用指针做缓存表的 key。
+	1. 参见 [[compiler/middle-end/equality/hash-consing&memoization/hash-consing&memoization|hash-consing&memoization]]
 
 ### 7.2 钉子表
 
-| 应用 | 被唯一化的对象 | 收益 |
-| --- | --- | --- |
-| **字符串驻留 / 符号表** | 标识符 | 名字比较 $O(1)$ |
-| **类型内部化**（LLVM `Type`、rustc `Ty<'tcx>`、GHC） | 类型 | **类型相等 $O(1)$**，对泛型密集代码至关重要 |
-| **常量池 / `ConstantExpr`** | 常量 | 去重 + $O(1)$ 比较 |
-| **CSE / GVN** | 值 | 本质上就是对值做 hash-consing |
-| **BDD / ZDD** | 判定图节点 | 布尔函数的规范形式；$O(1)$ 判定等价 |
-| **E-graph** | e-node（在 e-class 意义下唯一化） | `rebuild` 就是在维护 hash-cons 不变式 |
-| **DFA 状态去重**（子集构造中的 `if T not in index`） | NFA 状态子集 | **这就是 hash-consing** |
-| **LR 项目集去重** | 项目集 | 同上 |
-| **GSS / SPPF** | 栈节点 / 解析森林节点 | 把指数多的栈或树压成 DAG |
-| **Packrat 备忘表** | (规则, 位置) | 线性时间的 PEG 解析 |
-| **动态规划（dynamic programming）表** | 子问题 | §16 的所有 DP |
-| **增量编译**（Salsa / rustc） | 查询结果 | §17 |
-| **AST 去重 / 代码克隆检测** | 子树 | 后缀自动机也是一种最小 DFA |
-| **ICF**（相同代码折叠，lld / gold） | 函数体 | 减小二进制体积 |
+| 应用                                              | 被唯一化的对象                  | 收益                            | 参考                                                                                                                      |
+| ----------------------------------------------- | ------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **字符串驻留（String Interning） / 符号表（Symbol Table）** | 标识符                      | 名字比较 $O(1)$                   | [[compiler/middle-end/equality/hash-consing&memoization/string-interning&symbol-table\|string-interning&symbol-table]]  |
+| **类型内部化**（LLVM `Type`、rustc `Ty<'tcx>`、GHC）     | 类型                       | **类型相等 $O(1)$**，对泛型密集代码至关重要   | [[compiler/middle-end/equality/hash-consing&memoization/type-interning\|type-interning]]                                |
+| **常量池 / `ConstantExpr`**                        | 常量                       | 去重 + $O(1)$ 比较                | [[compiler/middle-end/equality/hash-consing&memoization/constant-pool&ConstantExpr\|constant-pool&ConstantExpr]]]       |
+| **CSE / GVN**                                   | 值                        | 本质上就是对值做 hash-consing         | [[compiler/middle-end/equality/value-numbering/global-value-numbering/global-value-numbering\|global-value-numbering]]] |
+| **BDD / ZDD**                                   | 判定图节点                    | 布尔函数的规范形式；$O(1)$ 判定等价         |                                                                                                                         |
+| **E-graph**                                     | e-node（在 e-class 意义下唯一化） | `rebuild` 就是在维护 hash-cons 不变式 |                                                                                                                         |
+| **DFA 状态去重**（子集构造中的 `if T not in index`）        | NFA 状态子集                 | **这就是 hash-consing**          |                                                                                                                         |
+| **LR 项目集去重**                                    | 项目集                      | 同上                            |                                                                                                                         |
+| **GSS / SPPF**                                  | 栈节点 / 解析森林节点             | 把指数多的栈或树压成 DAG                |                                                                                                                         |
+| **Packrat 备忘表**                                 | (规则, 位置)                 | 线性时间的 PEG 解析                  |                                                                                                                         |
+| **动态规划（dynamic programming）表**                  | 子问题                      | §16 的所有 DP                    |                                                                                                                         |
+| **增量编译**（Salsa / rustc）                         | 查询结果                     | §17                           |                                                                                                                         |
+| **AST 去重 / 代码克隆检测**                             | 子树                       | 后缀自动机也是一种最小 DFA               |                                                                                                                         |
+| **ICF**（相同代码折叠，lld / gold）                      | 函数体                      | 减小二进制体积                       |                                                                                                                         |
 
 ### 7.3 洞察一：子集构造里的"状态去重"就是 hash-consing
 

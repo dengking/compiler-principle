@@ -158,6 +158,64 @@ TensorFlow、PyTorch 等框架需要把计算图编译到各种后端，过程�
 
 ---
 
-## 一句话总结
+## 如何成为mlir专家
 
 LLVM IR 解决的是"如何把多种语言高效编译到多种 CPU"的问题，它是一种低层的通用 IR。MLIR 解决的是"如何低成本地构建多层次、可扩展、面向领域和异构硬件的编译器"的问题。它通过 Dialect、Region 和渐进式下降，在合适的抽象层保留并利用高层语义，最后再交给 LLVM IR 完成代码生成。
+
+
+“专家”在 MLIR 里并不指背下 API，而是指能做到四件事：**能修改核心 IR 且不破坏抽象、能设计新 dialect/interface 并被别人采用、能定位 pass pipeline 的性能与正确性问题、能在社区评审里给出有依据的意见**。下面按这个标准给路径。
+
+### 一、从“会用”跨到“懂设计”
+
+专家要知道 **“为什么这样设计”** 这一层，来源只有三个：
+
+1. **`docs/Rationale*.md` 系列**——MLIR 几乎每个关键决策都有对应的 rationale 文档（多级 IR、SSA、region、pattern、conversion、type system）。这些是理解设计取舍的唯一第一手材料。
+2. **RFC 与 Discourse 讨论**——`llvm.discourse.group` 的 MLIR 分类里，从 `DialectConversion` 重设计、`One-Shot Bufferize`、`Transform dialect`、`properties` 替代 attributes、`DataLayout` 接口化，每一次都是设计课。按主题搜索历史讨论串，比读代码更能理解“为什么不是另一种做法”。
+3. **LLVM Dev Meeting / EuroLLVM 的 MLIR talk**——尤其是 bufferization、Linalg 结构化抽象、transform 调度、多线程这几条主线。
+
+### 二、必须吃透的深层子系统
+
+按“被问到的概率 × 踩坑代价”排序：
+
+- **SSA 与 region 语义**：dominance、`IsolatedFromAbove`、`RegionKindInterface`、block 参数与 successor、`verify()` 与 `fold()`/`canonicalize()` 的交互边界（fold 不能改 IR 结构、canonicalize 可以）。这是改核心 IR 的前提。
+- **Symbol 与模块结构**：`SymbolTable`、visibility、`SymbolUserOpInterface`、module 嵌套与 `builtin.module`。
+- **接口体系**：`InferTypeOpInterface`、`DataLayoutInterfaces`、`LoopLikeInterface`、`BufferizableOpInterface`、`DestinationStyleOpInterface`、`TilingInterface`。专家和熟手的差距基本就在这——**能不能判断该用 trait、interface 还是 pattern**。
+- **Bufferization**：One-Shot Bufferize 的分析框架（alias analysis、`BufferizationAliasInfo`、`AnalysisState`、conflict 处理、`bufferize` 的 in-place 语义）。这是 MLIR 里最复杂的分析之一，吃透它基本就跨过专家的门槛。
+- **Linalg 的结构化抽象**：`LinalgOp` 的 indexing maps、iterator types、tiling/fusion/fusion-by-`TilingInterface`、`tileUsingSCF`、`transform.structured` 的调度模型。
+- **Affine 与 Presburger**：`FlatAffineValueConstraints`、`presburger` 库、`affine` dialect 的 dependence analysis。做循环优化绕不开。
+- **Transform dialect 与 PDLL**：把“优化决策”与“实现”分离的新范式；PDLL 是 pattern 的声明式 DSL。
+- **Pass 基础设施的内部机制**：`PassManager` 的嵌套与 `AnalysisManager` 失效、`PassInstrumentation`、parallel pass manager、`MLIRContext` 的多线程与 `DialectRegistry` 延迟加载。
+- **降级链路**：`Vector`/`MemRef`/`SCF` → `LLVM` dialect 的完整 conversion，以及 `mlir-cpu-runner` / `ExecutionEngine` 的 JIT 路径。
+- **C API 与 Python 绑定**：`mlir-c` 的稳定性边界、`MLIRPython` 的 dialect 注册机制。做工具链和框架集成必用。
+
+### 三、产出驱动：专家是“做”出来的
+
+按难度递增的五个里程碑，每完成一个都会明显提升一个层级：
+
+1. **给上游修 bug / 补测试**。从 `good first issue` 和 `mlir` label 入手，重点学 **review 风格**：MLIR 的 PR 评审会追问抽象是否合理、是否该用 interface、是否破坏下游。被 review 十次比自己写一万行有用。
+2. **写一个真实可用的 dialect**，带 ODS、assembly format、verifier、type/attr、canonicalizer、interface 实现，并且能被 `mlir-opt` 加载。这是 ODS 与接口体系的考试。
+3. **写一条端到端 lowering pipeline**：从某个高层方言降到 `LLVM`/`SPIRV`，中间经过 `Linalg`/`MemRef`/`Vector`，并能跑通 `mlir-cpu-runner`。这会逼你面对 legality、type conversion、unrealized cast 的全部细节。
+4. **做一个性能或正确性诊断案例**：例如定位一个 bufferization 的额外 copy、一个 tiling 后未 fuse 的瓶颈、一个 canonicalizer 死循环或 pass 顺序导致的性能回退。能讲清 root cause 才算懂。
+5. **提出并推动一个 RFC**，哪怕很小（一个新 interface、一个新 trait、一个 pattern 基础设施改进）。走到这一步，你在社区眼里就是专家了。
+
+### 四、方法论上的几个关键习惯
+
+- **每周跟 `llvm-project` 的 MLIR 提交**。用 `git log --oneline -- mlir/` 扫一遍，只精读涉及 IR 核心、pattern、conversion、bufferization 的 commit；MLIR 的 commit message 质量很高，是持续学习的主要信息来源。
+- **读测试而不是读实现**。`test/` 里的 FileCheck 用例是行为的规范定义；`unittests/IR/` 是核心数据结构的最小示例。
+- **在源码里找“为什么”**。遇到奇怪限制时，先 `git blame`，再查 Discourse，最后才看代码——绝大多数设计都有书面理由。
+- **建立自己的问题清单**。比如“为什么 `canonicalize` 不做 legality 检查”、“为什么 `ConversionPatternRewriter` 不能原地修改”、“`fold` 与 `canonicalize` 的返回语义差别”。能自问自答这些，就说明已经掌握较深。
+- **把 MLIR 当平台而不是库**。专家关心的不是“这个 op 怎么用”，而是“这个抽象能否让下一层的人写得更少”。
+
+### 五、需要避开的“伪专家”特征
+
+- 会写 pattern 但说不清 greedy 与 conversion 的边界，也不知道 `GreedyRewriteConfig` 的遍历策略。
+- 能加 op 但不知道何时该加 trait、何时该加 interface、何时该加 canonicalizer。
+- 会跑 pass 但不知道 `AnalysisManager` 的失效规则、`getDependentDialects` 的作用。
+- 只会用 `mlir-opt` 调现成 pass，没做过 bufferization / tiling 的调度设计。
+- 从不看 RFC 和 review，只跟着教程写代码——这样能熟练，但不会成为专家。
+
+### 六、给你的具体起点
+
+如果你已经有基础，我建议的下一步是**选一个真实痛点做完整闭环**：比如给一个现有 dialect 加 `BufferizableOpInterface` 实现，或者把某个 op 从 `Linalg` 一路降到 `LLVM` 并跑通 JIT。做完这一件事，你对 IR、pattern、conversion、bufferization 的理解会一次性打通，比再看十篇文档都有效。
+
+告诉我你现在的实际水平（比如“能写 pass 但没碰过 bufferization”）和方向（编译器后端 / 框架接入 / 加速器），我可以把上面某个里程碑拆成按周的具体任务清单。
