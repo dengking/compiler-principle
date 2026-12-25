@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/compiler/middle-end/equality/congruence/congruence.md",
+                "file": "docs/compiler/silver-bullet/silver-bullet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "congruence"
+              "title": "silver-bullet"
             }
           },
           {
@@ -63,7 +63,8 @@
               "title": "interprocedural-analysis"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -141,7 +142,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/compiler/middle-end/equality/congruence/congruence.md",
+                "file": "docs/compiler/silver-bullet/induction&coinduction/induction&coinduction.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -160,7 +161,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/compiler/middle-end/equality/congruence/congruence.md",
+                "file": "docs/compiler/silver-bullet/induction&coinduction/induction&coinduction.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -203,7 +204,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/compiler/middle-end/equality/congruence/congruence.md",
+                "file": "docs/compiler/silver-bullet/induction&coinduction/induction&coinduction.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -230,10 +231,35 @@
       "bases:新建数据库": false
     }
   },
-  "active": "e3550cab9f7ebad3",
+  "active": "d8afb02ac5455417",
   "lastOpenFiles": [
+    "docs/dl-compiler/impls/MLIR/tag-mlir-operator.md",
+    "docs/dl-compiler/impls/MLIR/未命名.md",
+    "docs/dl-compiler/impls/MLIR/mlir.md",
+    "docs/dl-compiler/dl-compiler.md",
+    "file:/Users/dengkai/Desktop/dag132949/lcp斑马线新增缺失.md",
     "docs/compiler/silver-bullet/silver-bullet.md",
+    "docs/compiler/middle-end/equality/unification/unification-equivalence-lattice-least-fixed-point.md",
+    "docs/compiler/silver-bullet/induction&coinduction/induction&coinduction.md",
     "docs/compiler/middle-end/equality/congruence/congruence.md",
+    "docs/compiler/silver-bullet/tag-定义点（def）严格支配所有使用点（use）.md",
+    "docs/compiler/silver-bullet/未命名.md",
+    "docs/compiler/silver-bullet/tag-interference-graph=干扰图.txt",
+    "docs/compiler/silver-bullet/tag-dominance-frontier=支配边界.md",
+    "docs/compiler/silver-bullet/hash-consing/tag-equality~structural-equality=结构相等.md",
+    "docs/compiler/silver-bullet/hash-consing/tag-equality~.md",
+    "docs/compiler/silver-bullet/hash-consing/未命名.md",
+    "docs/compiler/silver-bullet/hash-consing/tag-hash-consing=.txt",
+    "docs/compiler/silver-bullet/hash-consing/hash-consing.md",
+    "docs/compiler/silver-bullet/hash-consing/tag-.txt",
+    "docs/compiler/silver-bullet/hash-consing/index.md",
+    "docs/compiler/silver-bullet/hash-consing/mkdocs.yml",
+    "docs/compiler/silver-bullet/hash-consing",
+    "docs/compiler/silver-bullet/未命名",
+    "docs/compiler/silver-bullet/tag-hash-consing=哈希构造=哈希合并.md",
+    "docs/compiler/silver-bullet/tag-hash-consing=.md",
+    "docs/compiler/silver-bullet/constraint&solver/tag-product-lattice=积格.md",
+    "docs/compiler/middle-end/equality/congruence/tag-congruence=同余.txt",
     "docs/compiler/silver-bullet/tag-congruence-closure=同余闭包.md",
     "docs/compiler/silver-bullet/constraint&solver/constraint&solver.md",
     "docs/compiler/middle-end/equality/congruence/tag-.txt",
@@ -242,32 +268,7 @@
     "docs/compiler/middle-end/equality/congruence",
     "docs/compiler/silver-bullet/constraint&solver/未命名.md",
     "docs/compiler/silver-bullet/constraint&solver/tag-congruence=同余.md",
-    "docs/compiler/silver-bullet/constraint&solver/tag-solver=求解器.txt.sb-eb32f684-VFP4Qr",
-    "docs/compiler/silver-bullet/constraint&solver/tag-solver=求解器.txt",
-    "docs/compiler/silver-bullet/constraint&solver/tag-.txt",
-    "docs/compiler/silver-bullet/constraint&solver/mkdocs.yml",
     "docs/compiler/silver-bullet/constraint&solver/index.md",
-    "docs/compiler/silver-bullet/constraint&solver",
-    "docs/compiler/silver-bullet/approximation-ladder/approximation-ladder.md",
-    "docs/compiler/silver-bullet/induction&coinduction/induction&coinduction.md",
-    "docs/compiler/silver-bullet/tag-reduction=归约.md",
-    "docs/compiler/silver-bullet/tag-SMT=satisfiability-modulo-theories=可满足性模理论.md",
-    "docs/compiler/silver-bullet/control-flow-as-data/control-flow-as-data.md",
-    "docs/compiler/silver-bullet/control-flow-as-data/tag-control-flow-as-data=控制流即数据~CPS=continuation-passing-style=续延传递风格.md",
-    "docs/compiler/silver-bullet/control-flow-as-data/tag-control-flow-as-data=控制流即数据~CFG~SSA.md",
-    "docs/compiler/silver-bullet/tag-control-flow-as-data=控制流即数据.md",
-    "docs/compiler/silver-bullet/control-flow-as-data/tag-control-flow-as-data=控制流即数据.txt",
-    "docs/compiler/silver-bullet/control-flow-as-data/tag-.txt",
-    "docs/compiler/silver-bullet/control-flow-as-data/index.md",
-    "docs/compiler/silver-bullet/tag-CPS=continuation-passing-style=续延传递风格.md",
-    "docs/compiler/silver-bullet/tag-chordal-graph=弦图.md",
-    "file:/Users/dengkai/Downloads/2.4 MOP vs MFP：近似阶梯的第一格___有两种_正确答案_：__```_MOP (Me....md",
-    "docs/compiler/silver-bullet/tag-superoptimization=超优化.md",
-    "docs/compiler/silver-bullet/tag-GVN=global-value-numbering=全局值编号~hash-based.md",
-    "docs/compiler/silver-bullet/approximation-ladder/tag-approximation-ladder=近似阶梯~trade-off-precision=精度-for-feasibility=主动放弃精度换取可行性可终止 ~projection-approximation=投影近似.md",
-    "docs/compiler/silver-bullet/approximation-ladder/tag-approximation-ladder=近似阶梯~trade-off-precision=精度-for-feasibility=主动放弃精度换取可行性可终止.md",
-    "tag-approximation-ladder=近似阶梯~trade-off-precision=精度-for-feasibility=主动放弃精度换取可行性可终止.md",
-    "docs/compiler/silver-bullet/approximation-ladder/tag-MFP=maximal-fixed-point=最大不动点.md",
     "docs/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/halt-problem.png",
     "docs/compiler/back-end/code-generation/compiler-back-end.png",
     "docs/dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
