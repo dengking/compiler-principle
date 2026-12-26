@@ -2628,30 +2628,30 @@ for (int i = 0; i < n; i++) {
 
 这是全文的核心收获。**编译器从字符流到机器码，反复使用的算法骨架其实只有两个：不动点迭代，和划分精化。**
 
-| # | 母题 | 前端形态 | 后端形态 |
-| --- | --- | --- | --- |
-| 1 | **worklist 不动点迭代** | 子集构造 NFA→DFA；LR(0) 项目集规范族 | 全部数据流分析；SSA 构造；指向分析；重写到不动点；同余闭包 |
-| 2 | **闭包计算** | ε-闭包、`CLOSURE(I)` | 支配边界 $DF^+$、传递闭包、CFL-可达性、同余闭包 |
-| 3 | **划分精化（最大不动点）** | **Hopcroft DFA 最小化** | **AWZ 乐观 GVN**（论文明说改编自 Hopcroft）、SCCP 从 $\top$ 起 |
-| 4 | **Union-Find 合并（最小不动点）** | —— | 悲观 GVN、类型合一、e-graph 底层 |
-| 5 | **"集合"作为抽象值** | DFA 状态 = NFA 状态子集；LR 项目集 | 抽象域元素 = 具体值集合（Galois 连接的 $\alpha$）；Typestate = DFA 状态集 |
-| 6 | **投影近似（笛卡尔积压扁）** | 线性近似前看（$T^k \to k$ 个集合）；SLR 用全局 FOLLOW | **MFP vs MOP**（路径关联丢失）；上下文 / 流 / 域不敏感分析 |
-| 7 | **有界化 / 加速收敛** | 限制前看深度 $k$；LL(∗) 用 DFA 自环抽象 `b*` | **Widening $\nabla$**（区间跳到 $\pm\infty$）；`k`-CFA 截断；有界循环展开；偏求值的泛化 |
-| 8 | **改变表示落入易解类** | **活前缀是正则语言** ⇒ DFA + 显式栈 | **SSA 干扰图是弦图** ⇒ 贪心最优着色；**多面体模型** ⇒ ILP 可解 |
-| 9 | **统一多个 ad-hoc 机制** | **Lexing = Parsing = Tree Parsing** | **多面体模型统一所有循环变换**为仿射矩阵选择 |
-| 10 | **规范化 / 取代表元** | DFA 最小化取等价类代表 | InstCombine 规范化；GVN 取值代表元；LoopSimplify；ANF / CPS |
-| 11 | **惰性 + 记忆化** | ANTLR 4 lazy DFA；RE2 lazy DFA | **Braun 按需 SSA 构造**；按需支配树；`LazyValueInfo`；IFDS summary edge |
-| 12 | **两级策略：近似 → 失败则精确** | 近似前看 → 全前看；**SLL → LL** | CHA → PIC；快速别名测试 → 精确指向分析；**Tier-1 → Tier-N JIT** |
-| 13 | **推迟决策到运行期** | **ALL(∗)**：解析期做文法分析 | **JIT / 投机 / PGO / deopt** |
-| 14 | **拒绝提前承诺 + 共享打包** | **GLR / GLL + SPPF / GSS** | **Equality Saturation + E-graph** |
-| 15 | **贪心承诺的病理** | PEG 有序选择（`a / ab` 陷阱） | **phase ordering**、陷入局部最优 |
-| 16 | **积格 / 联合求解 > 顺序组合** | 谓词解析（语法 × 语义联合决策） | **SCCP**（常量 × 可达性联合不动点） |
-| 17 | **主动不确定化** | GLR / GLL 直接模拟 PDA；Thompson NFA 模拟 | **iburg 运行时 DP**（同一个例子！）；LLVM `MatcherTable` 解释 |
-| 18 | **表压缩（table compression） / 编码** | flex 等价字符类、`next/check/default` | Yacc 表压缩；TableGen `MatcherTable`；`SparseBitVector`；BDD 表示指向集 |
-| 19 | **CFG 机制的复用** | 解析上下文无关语言 | **CFL-可达性**做过程间分析（Dyck 语言匹配调用 / 返回） |
-| 20 | **树上 DP 求最优** | 树文法匹配 | **BURS 指令选择**（树上最优覆盖）；e-graph 提取 |
-| 21 | **最坏指数但实践线性** | ALL(∗) 最坏 $O(n^4)$，实践近线性 | 指向分析、区间分析最坏指数，实践可用 |
-| 22 | **理论边界迫使换路** | $\mathrm{DPDA} \subsetneq \mathrm{PDA}$ ⇒ 必须显式栈；Büchi 不可子集构造 ⇒ Safra | **Rice 定理** ⇒ 必须保守近似；**NP-hard** ⇒ 必须启发式 |
+| #   | 母题                              | 前端形态                                                                 | 后端形态                                                             |
+| --- | ------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 1   | **worklist 不动点迭代**              | 子集构造 NFA→DFA；LR(0) 项目集规范族                                            | 全部数据流分析；SSA 构造；指向分析；重写到不动点；同余闭包                                  |
+| 2   | **闭包计算**                        | ε-闭包、`CLOSURE(I)`                                                    | 支配边界 $DF^+$、传递闭包、CFL-可达性、同余闭包                                    |
+| 3   | **划分精化（最大不动点）**                 | **Hopcroft DFA 最小化**                                                 | **AWZ 乐观 GVN**（论文明说改编自 Hopcroft）、SCCP 从 $\top$ 起                 |
+| 4   | **Union-Find 合并（最小不动点）**        | ——                                                                   | 悲观 GVN、类型合一、e-graph 底层                                           |
+| 5   | **"集合"作为抽象值**                   | DFA 状态 = NFA 状态子集；LR 项目集                                             | 抽象域元素 = 具体值集合（Galois 连接的 $\alpha$）；Typestate = DFA 状态集           |
+| 6   | **投影近似（笛卡尔积压扁）**                | 线性近似前看（$T^k \to k$ 个集合）；SLR 用全局 FOLLOW                               | **MFP vs MOP**（路径关联丢失）；上下文 / 流 / 域不敏感分析                          |
+| 7   | **有界化 / 加速收敛**                  | 限制前看深度 $k$；LL(∗) 用 DFA 自环抽象 `b*`                                     | **Widening $\nabla$**（区间跳到 $\pm\infty$）；`k`-CFA 截断；有界循环展开；偏求值的泛化 |
+| 8   | **改变表示落入易解类**                   | **活前缀是正则语言** ⇒ DFA + 显式栈                                             | **SSA 干扰图是弦图** ⇒ 贪心最优着色；**多面体模型** ⇒ ILP 可解                       |
+| 9   | **统一多个 ad-hoc 机制**              | **Lexing = Parsing = Tree Parsing**                                  | **多面体模型统一所有循环变换**为仿射矩阵选择                                         |
+| 10  | **规范化 / 取代表元**                  | DFA 最小化取等价类代表                                                        | InstCombine 规范化；GVN 取值代表元；LoopSimplify；ANF / CPS                 |
+| 11  | **惰性 + 记忆化**                    | ANTLR 4 lazy DFA；RE2 lazy DFA                                        | **Braun 按需 SSA 构造**；按需支配树；`LazyValueInfo`；IFDS summary edge      |
+| 12  | **两级策略：近似 → 失败则精确**             | 近似前看 → 全前看；**SLL → LL**                                              | CHA → PIC；快速别名测试 → 精确指向分析；**Tier-1 → Tier-N JIT**                |
+| 13  | **推迟决策到运行期**                    | **ALL(∗)**：解析期做文法分析                                                  | **JIT / 投机 / PGO / deopt**                                       |
+| 14  | **拒绝提前承诺 + 共享打包**               | **GLR / GLL + SPPF / GSS**                                           | **Equality Saturation + E-graph**                                |
+| 15  | **贪心承诺的病理**                     | PEG 有序选择（`a / ab` 陷阱）                                                | **phase ordering**、陷入局部最优                                        |
+| 16  | **积格 / 联合求解 > 顺序组合**            | 谓词解析（语法 × 语义联合决策）                                                    | **SCCP**（常量 × 可达性联合不动点）                                          |
+| 17  | **主动不确定化**                      | GLR / GLL 直接模拟 PDA；Thompson NFA 模拟                                   | **iburg 运行时 DP**（同一个例子！）；LLVM `MatcherTable` 解释                  |
+| 18  | **表压缩（table compression） / 编码** | flex 等价字符类、`next/check/default`                                      | Yacc 表压缩；TableGen `MatcherTable`；`SparseBitVector`；BDD 表示指向集     |
+| 19  | **CFG 机制的复用**                   | 解析上下文无关语言                                                            | **CFL-可达性**做过程间分析（Dyck 语言匹配调用 / 返回）                              |
+| 20  | **树上 DP 求最优**                   | 树文法匹配                                                                | **BURS 指令选择**（树上最优覆盖）；e-graph 提取                                 |
+| 21  | **最坏指数但实践线性**                   | ALL(∗) 最坏 $O(n^4)$，实践近线性                                             | 指向分析、区间分析最坏指数，实践可用                                               |
+| 22  | **理论边界迫使换路**                    | $\mathrm{DPDA} \subsetneq \mathrm{PDA}$ ⇒ 必须显式栈；Büchi 不可子集构造 ⇒ Safra | **Rice 定理** ⇒ 必须保守近似；**NP-hard** ⇒ 必须启发式                         |
 
 > **如果只记三行，记第 3、8、13 行**：
 >
