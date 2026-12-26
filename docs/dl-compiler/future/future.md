@@ -63,7 +63,7 @@ KV cache 不连续之后，attention 核就不能再假设“第 i 个 token 的
 
 **（d）把调度策略本身当程序来编译。** 淘汰策略、batching 策略、抢占策略，现在是引擎里的手写启发式。未来会被抽象成“在给定代价模型下求解的决策问题”，由编译器生成或验证——因为只有编译器同时知道核的成本和内存的约束。
 
-参见: [[distributed-IR]] 
+参见: [[dl-compiler/future/distributed/distributed-IR]] 
 
 ---
 

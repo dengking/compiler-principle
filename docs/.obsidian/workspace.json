@@ -36,21 +36,35 @@
             }
           },
           {
+            "id": "1cb266b326f72cfd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "compiler/silver-bullet/silver-bullet.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "silver-bullet"
+            }
+          },
+          {
             "id": "f538d4efad295a8b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "compiler/middle-end/equality/hash-consing&memoization/hash-consing&memoization.md",
+                "file": "compiler/silver-bullet/silver-bullet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "hash-consing&memoization"
+              "title": "silver-bullet"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -112,7 +126,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 314.26171875
+    "width": 486.83203125
   },
   "right": {
     "id": "62db58767f8dd99f",
@@ -188,7 +202,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "dl-compiler/学习路径/万能锤/万能锤.md",
+                "file": "compiler/silver-bullet/silver-bullet.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -202,7 +216,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 451.11328125
+    "width": 209.23828125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -216,11 +230,34 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "927f297358801c56",
+  "active": "1cb266b326f72cfd",
   "lastOpenFiles": [
-    "dl-compiler/学习路径/万能锤/mkdocs.yml",
     "dl-compiler/学习路径/万能锤/万能锤.md",
+    "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization=特化~compile-time=static.md",
+    "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization=特化~compile-time=static~static-shape.md",
     "compiler/silver-bullet/silver-bullet.md",
+    "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static.md",
+    "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static~static-shape.md",
+    "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static.md",
+    "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~static=compile-time.md",
+    "compiler/silver-bullet/tag-minimum-cut=最小割.md",
+    "dl-compiler/学习路径/万能锤/tag-AD=autodiff={automatic=algorithmic-differentiation}=自动微分.txt",
+    "compiler/middle-end/equality/hash-consing&memoization/hash-consing&memoization.md",
+    "dl-compiler/学习路径/万能锤/tag-boundary-conversion-insertion=边界转换插入.md",
+    "dl-compiler/future/future.md",
+    "dl-compiler/future/distributed/distributed-IR.md",
+    "dl-compiler/future/distributed/tag-distributed&parallel~sharding=切分~TP=张量并行.md",
+    "dl-compiler/future/distributed/collective-communication.md",
+    "dl-compiler/future/distributed/tag-distributed&parallel~HPC=high-performance-computing=高性能计算~collective-communication=集合通信~broadcast.md",
+    "dl-compiler/future/distributed/tag-distributed&parallel~HPC=high-performance-computing=高性能计算~collective-communication=集合通信~all-reduce.md",
+    "dl-compiler/future/distributed/tag-distributed&parallel~HPC=high-performance-computing=高性能计算~collective-communication=集合通信~all-gather.md",
+    "dl-compiler/future/distributed/tag-distributed&parallel~sharding=切分~DP=数据并行.md",
+    "dl-compiler/学习路径/万能锤/tag-HPC=high-performance-computing=高性能计算.txt",
+    "dl-compiler/学习路径/万能锤/tag-collective-communication-algebra=集合通信代数.md",
+    "dl-compiler/future/distributed",
+    "dl-compiler/学习路径/万能锤/tag-modulo-scheduling=模调度.md",
+    "dl-compiler/学习路径/万能锤/tag-annotation-propagation=标注传播.md",
+    "dl-compiler/学习路径/万能锤/mkdocs.yml",
     "compiler/silver-bullet/tag-incremental-compilation=增量编译.md",
     "compiler/middle-end/equality/e-graph/e-graph.md",
     "compiler/middle-end/equality/e-graph",
@@ -228,31 +265,9 @@
     "compiler/middle-end/BDD&ZDD",
     "compiler/middle-end/equality/value-numbering/global-value-numbering/global-value-numbering.md",
     "compiler/middle-end/equality/value-numbering",
-    "compiler/middle-end/equality/hash-consing&memoization/constant-pool&ConstantExpr.md",
-    "compiler/middle-end/equality/hash-consing&memoization/string-interning&symbol-table.md",
-    "compiler/middle-end/equality/hash-consing&memoization/type-interning.md",
-    "compiler/middle-end/tag-value-number-method=值编号法~GVN=global-value-numbering=全局值编号.md",
-    "compiler/middle-end/tag-value-number-method=值编号法~GVN=global-value-mumbering=全局值编号.md",
-    "compiler/silver-bullet/tag-value-number-method=值编号法~GVN=global-value-numbering=全局值编号.md",
-    "compiler/silver-bullet/tag-value-number-method=值编号法~GVN=global-value-numbering=全局值编号~hash-based.md",
-    "compiler/silver-bullet/tag-GVN=global-value-numbering=全局值编号.md",
-    "compiler/silver-bullet/tag-string-interning=字符串驻留.md",
-    "compiler/silver-bullet/tag-silver-bullet~判据三~解释力.md",
-    "compiler/middle-end/equality/hash-consing&memoization/hash-consing&memoization.md",
     "compiler/middle-end/equality/hash-consing&memoization/tag-equality=等价~表示等价=representational-equivalence=canonical-representation~hash-consing=哈希构造=哈希合并=interning=驻留=uniquing=唯一化~压缩.txt",
     "compiler/middle-end/equality/hash-consing&memoization/tag-equality=等价~表示等价=representational-equivalence=canonical-representation~hash-consing=哈希构造=哈希合并=interning=驻留=uniquing=唯一化~unique-table.txt",
     "compiler/middle-end/equality/hash-consing&memoization/tag-equality=等价~表示等价=representational-equivalence=canonical-representation~hash-consing=哈希构造=哈希合并=interning=驻留=uniquing=唯一化~structural-equality=结构相等~pointer-physical-equality=物理指针相等.txt",
-    "compiler/middle-end/equality/hash-consing&memoization/tag-e-graph=equality-graph=等价图.md",
-    "tag-e-graph=equality-graph=等价图.md",
-    "compiler/middle-end/tag-e-graph=equality-graph=等价图.md",
-    "compiler/middle-end/equality/hash-consing&memoization/tag-BDD=binary-decision-diagram=二元决策图.md",
-    "compiler/silver-bullet/tag-equality=等价~表示等价=representational-equivalence=canonical-representation~hash-consing.md",
-    "compiler/silver-bullet/tag-equality=等价~表示等价=representational-equivalence=canonical-representation~e-classes=equivalence-classes.md",
-    "compiler/silver-bullet/tag-equality=等价~表示等价=representational-equivalence=canonical-representation~equality-saturation.md",
-    "compiler/middle-end/equality/hash-consing/tag-equality~structural-equality=结构相等.md",
-    "dl-compiler/impls/MLIR/code",
-    "compiler/silver-bullet/tag-interference-graph=干扰图.txt",
-    "compiler/silver-bullet/hash-consing/tag-.txt",
     "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
