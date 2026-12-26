@@ -4,8 +4,7 @@
 
 wikipedia [Polytope model](https://en.wikipedia.org/wiki/Polytope_model)
 
-
-
+SCoP: Static Control Part
 
 # 学习深度学习编译器中的多面体模型：资源整合与学习路径
 
@@ -25,9 +24,7 @@ wikipedia [Polytope model](https://en.wikipedia.org/wiki/Polytope_model)
 
 ## 1. 入门与数学基础：建立直觉
 
-**三份总纲，按这个顺序读：**
-
-- **《A Practical Introduction to the Polyhedral Model》**（常见署名 Tomofumi Yuki，出自 INRIA 这一系的讲义传统，常与 Albert Cohen 组的工作一起被引用）。这是最友好的第一份材料，迭代域、调度、访问关系三个概念讲得清楚，配合几何图示理解最快。
+**总纲，按这个顺序读：**
 - **Verdoolaege《Presburger Formulas and Polyhedral Compilation》**。作者就是 isl 的作者，从 Presburger 公式、多面体运算、依赖、调度、代码生成一路讲到 isl，是唯一一份“能照着算”的完整教程。如果只读一份，读这份。
 - **Cohen 在 MPRI、École Polytechnique 的编译课程讲义**。重点是 SCoP 的判定边界：哪些写法能进多面体、哪些一出界就整块退回通用路径。这决定了你以后判断“这个算子能不能进多面体”的直觉。
 
@@ -116,3 +113,57 @@ wikipedia [Polytope model](https://en.wikipedia.org/wiki/Polytope_model)
 - **熟悉 TVM**：重点读 Tiramisu 和 TC，把“搜索”和“证明”两种调度范式对照清楚；用 islpy 补数学。
 - **偏学术研究**：Verdoolaege 教程 + Feautrier 两篇 + Pouchet 的迭代优化 + IMPACT 近三年的论文，比读十篇综述更有效。
 - **偏工程落地**：Grosser 论文 + PPCG + Tiramisu + AKG 源码 + PolyBench 复现实验，数学部分只补调度合法性判定和整数点计数。
+
+
+## Polyhedral compilation & convex optimization
+
+Polyhedral compilation 是整数线性规划（ILP）和 Presburger 算术在循环嵌套上的工程化应用。其中的凸优化内容集中表现为线性规划（LP）对偶与凸几何，而不是梯度法；真正难求解的部分则超出了凸优化框架，属于离散优化或 NP-hard 问题。
+
+## 1. 共同语言：整数多面体
+
+SCoP 的迭代域写作 $D = \{x \in \mathbb{Z}^d \mid Ax \le b\}$，其中 $b$ 还可能是符号参数；访存关系、依赖多面体也使用同类对象。这里的“polyhedral”与优化中的“polyhedral convex set”是同一个词、同一个数学对象：有限条线性不等式张成的凸集，只是编译社区关注其中的整数点，优化社区关注连续点和极点。由此出现了以下几种做法：
+
+- Hermite / Minkowski–Weyl 对偶（H-表示 ↔ V-表示）、锥的对偶；
+- Fourier–Motzkin 消元就是凸投影，Omega test 的 real shadow 就是它；
+- 顶点与射线枚举（double description）用于寻找极值依赖。
+
+## 2. 凸优化真正起作用的地方：对偶与 Farkas
+
+合法性判定可以用 Farkas 引理处理（该引理等价于 LP 强对偶，也等价于 Hahn–Banach 分离）。仿射调度 $\Theta$ 合法，当且仅当 $\Theta$ 在依赖集合上字典序非负；这句话本身就是一组线性不等式，其可行域是一个多面体锥。一维情形更清楚：
+
+$$\{c \mid c \cdot d > 0,\ \forall d \in \text{Dep}\} = \operatorname{int}\big(\operatorname{cone}(\text{Dep})\big)^{*}$$
+
+即“合法调度集 = 依赖锥的对偶锥的内部”。因此，依赖分析（判定可行性）和调度（求最优变换）就构成一对原问题与对偶问题。Feautrier 的仿射调度（1992）把最小延迟写成 LP，其**对偶解正是最长依赖链、临界路径的长度**；因此最优并行度的下界和证明证书都来自强对偶。文献中 Farkas 引理高频出现，是因为它等于 LP 对偶的陈述形式。
+
+## 3. 参数化 LP：值函数是凸的分片线性函数
+
+循环边界带符号参数时，问题变成参数化 ILP；Feautrier 的 PIP 正是为此设计的。关键事实是：LP 的值函数
+
+$$v(b) = \min\{c^\top x : Ax \ge b\} = \max\{y^\top b : A^\top y \le c,\ y \ge 0\}$$
+
+是 $b$ 的支撑函数（逐点取上确界的线性函数族），因此是**凸分片线性**函数；最优解在参数空间的多面体“腔室”（chamber complex）内是仿射的。PIP 用对偶单纯形沿参数分腔推进，再用 Gomory/Chvátal 切割修正整数性，输出一棵决策树（quast）。编译器中广泛使用的 `isl` 调度器和代码生成器内部就是这套东西。也就是说，参数化凸分析提供了数据结构：分片仿射解，以及凸腔室分解。
+
+## 4. 凸松弛与整数精确性之间的张力
+
+这是二者关系最清楚的写照。Omega test 分两步：**real shadow** 是去掉整数性后的行投影，也就是凸松弛，判定结果不精确；**dark shadow** 才直接回答整数解问题。两者之间的夹缝就是整性间隙区域，需要用 case splitting 修补。PIP 侧的补救是切割平面：反复应用 Chvátal–Gomory 闭包，把松弛多面体逼近整数包（integer hull）。凸优化在这里是**工具和松弛手段**；需要达到的精确目标是整数包，而整数包一般不是多面体，只有取凸包之后才是多面体。
+
+## 5. 计数属于凸几何，不属于凸优化
+
+依赖距离的基数、数组 footprint、数据搬运量、代码体积这些分析量都需要“计算多面体里的整数点个数”。Barvinok 算法（固定维数多项式时间）、Brion 定理、Ehrhart 拟多项式都来自凸几何与代数几何；它们和凸优化共享同一套多面体工具链（锥分解、生成函数、极点求和），但并不求解最大化问题。Lenstra 的固定维数整数规划算法同样是凸几何（基约化 + 椭球）路线的产物。维数小才可行，这恰好符合循环嵌套的实际情况。
+
+## 6. 非凸的部分：不要过度解读“凸优化”
+
+需要继续扩大规模的问题立刻离开凸的领地：
+
+- 资源受限调度（PE 个数、寄存器、共享内存）和最优分块（tiling）合法性通常 NP-hard：先松开成 MILP/LP 求下界，再靠 branch-and-bound 或启发式搜索，LP 只提供界与剪枝；
+- 条件分支、非仿射下标 → 多面体并集，凸包上近似会引入假依赖（保守但合法），这是纯粹的凸松弛式的精度损失；
+- Pareto 前沿（延迟 vs. 面积 vs. 能耗）是离散非凸集合；
+- 优化目标（makespan、能耗、代价模型）通常不是凸函数；现代 autoscheduler（Halide、TVM 一类）更多使用学习到的代价模型 + 搜索，而不是凸优化求解器。真正还在用凸/整规划内核的是 Pluto、Polly 这类调度器（LP + ILP，经 `isl`/GLPK/Gurobi）以及各种 MILP 形式化的内存分配与 buffer 优化。
+
+## 7. 反方向
+
+这套工具也回流到优化与验证：`isl`、PPL、Barvinok 被用于格点计数、参数化 ILP、终止性/排名函数的综合（其证书也是 Farkas 式 LP 对偶对象），以及不变集计算。二者是双向的。
+
+## 边界
+
+如果“convex optimization”指 Boyd 意义上的光滑凸优化（次梯度、内点法、ADMM），那 polyhedral compilation 里几乎见不到它；核心是 LP 对偶、凸几何，以及整数性带来的非凸性和松弛，使它更靠近 integer/discrete optimization 而非 convex optimization。离散凸分析的 M-/L-凸理论是“整性 + 凸性”的正确离散类比，但与编译器主流实践还有距离。
