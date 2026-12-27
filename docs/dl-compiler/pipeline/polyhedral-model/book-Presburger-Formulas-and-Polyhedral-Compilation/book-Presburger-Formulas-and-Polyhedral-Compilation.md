@@ -83,9 +83,42 @@ A polyhedral model is an abstraction of a piece of code that is used in various 
 The instance set is the set of all "dynamic execution instances", i.e., the set of operations that are performed by the abstracted piece of code.
 
 **Dependence Relation**
-The dependence relation is a binary relation between elements of the instance set where one of the instances depends on the other in some way. Several types of dependence relations can be considered and the exact nature of the dependence of one instance on the other depends on the type of the dependence relation. Typically, though, the dependence relation expresses that one instance needs to be executed before the other.
+The **dependence relation** is a binary relation between elements of the **instance set** where one of the instances depends on the other in some way. Several types of dependence relations can be considered and the exact nature of the dependence of one instance on the other depends on the type of the dependence relation. Typically, though, the dependence relation expresses that one instance needs to be executed before the other.
 
 **Schedule**
 A schedule $S$ defines a strict partial order $<_S$, i.e., an irreflexive and transitive relation, on the elements of the instance set that specifies the order in which they are or should be executed.
 
 While some polyhedral compilation techniques only use a polyhedral model for *analysis* purposes, others also use it to *transform* the program fragment under consideration. These transformations are expressed through modifications of the schedule. The resulting schedules need to satisfy the following property.
+
+**Definition 5.1 (Valid Schedule).** Let $D$ be a **dependence relation** that expresses that the first instance needs to be executed before the second and let $S$ be a **schedule**. The **schedule** $S$ is said to be a valid schedule with respect to $D$, or, equivalently, to respect the dependences in $D$, if
+$$
+D \subseteq (<_S). \tag{5.1}
+$$
+In order to accommodate dependences of instances on themselves, this condition may also be relaxed to
+$$
+\big(D \setminus 1_{\operatorname{dom} D}\big) \subseteq (<_S). \tag{5.2}
+$$
+
+## 6.1 Dependence Analysis
+Recall from Section 5.4 Dependence Relations that there is a dependence between two statement instances if they both (may) access the same memory element, at least one of which by writing to the memory element, and the first is executed before the second in the input program.
+
+Computing **dependence relations** from the **access relations** and the **schedule** is fairly easy. Let us consider the read-after-write(先写后读) dependence relation as an example. Let $W$ refer to the may-write access relation and let $R$ refer to the may-read access relation. The first step is to compute the pairs of statement instances, one performing a write and one performing a read, that may access the same data element. This relation can be obtained by composing the **may-write access relation** with the inverse of the **may-read access relation**, i.e.,
+$$
+R^{-1} \circ W. \tag{6.1}
+$$
+
+Finally, only those pairs of statement instances should be retained where the first instance is executed before the second. That is, the pair needs to be a member of the order relation defined by the input schedule $S$. In other words, (6.1) needs to be intersected with this order relation, i.e.,
+$$
+(R^{-1} \circ W) \cap <_S. \tag{6.2}
+$$
+
+The write-after-read dependence relation and the write-after-write dependence relation can be similarly computed as
+$$
+(W^{-1} \circ R) \cap <_S \tag{6.3}
+$$
+and
+$$
+(W^{-1} \circ W) \cap <_S. \tag{6.4}
+$$
+
+A direct evaluation of the above expressions for the dependence relations requires the execution order relation $<_S$ to be computed from the schedule $S$ first. This order relation can be easily computed from a Presburger relation
