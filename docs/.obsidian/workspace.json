@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
+                "file": "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "bird's-eye-view-2"
+              "title": "bird's-eye-view-1"
             }
           }
         ],
@@ -112,7 +112,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 486.83203125
+    "width": 449.484375
   },
   "right": {
     "id": "62db58767f8dd99f",
@@ -188,7 +188,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
+                "file": "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-1.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -218,12 +218,19 @@
   },
   "active": "f538d4efad295a8b",
   "lastOpenFiles": [
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-hyperplane=超平面.txt",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-loop-fusion=循环融合.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-schedule-space=高维调度空间.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-access-relation=访问映射.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-data-space=数据空间.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-iteration-space=迭代空间.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构~bijection=双射=1V1-correspondence~nested-loops=嵌套循环&polyhedron=多面体~z-polyhedron.txt",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构~bijection=双射=1V1-correspondence~nested-loops=嵌套循环&polyhedron=多面体.txt",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag.md",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构~bijection=双射=1V1-correspondence.txt",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构.txt",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-nested-loops-polyhedron.md",
-    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-1.md",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-Presburger-formulas=普雷斯伯格.md",
     "dl-compiler/pipeline/polyhedral-model/bird's-eye-view.md",
@@ -243,17 +250,9 @@
     "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/index.md",
     "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/mkdocs.yml",
     "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/tag-.txt",
-    "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation",
-    "dl-compiler/pipeline/polyhedral-model/未命名文件夹",
     "dl-compiler/pipeline/polyhedral-model/tag-SCoP=static-control-part.md",
-    "dl-compiler/pipeline/polyhedral-model/tag-.txt",
     "compiler/silver-bullet/tag-ad-hoc=针对具体情况临时设计的、各搞一套的、缺乏统一框架的.md",
     "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization=特化~compile-time=static.md",
-    "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization=特化~compile-time=static~static-shape.md",
-    "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static.md",
-    "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static~static-shape.md",
-    "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static.md",
-    "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~static=compile-time.md",
     "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",
