@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/book-Presburger-Formulas-and-Polyhedral-Compilation.md",
+                "file": "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "book-Presburger-Formulas-and-Polyhedral-Compilation"
+              "title": "bird's-eye-view-2"
             }
           }
         ],
@@ -188,7 +188,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/book-Presburger-Formulas-and-Polyhedral-Compilation.md",
+                "file": "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -218,8 +218,19 @@
   },
   "active": "f538d4efad295a8b",
   "lastOpenFiles": [
-    "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/tag-schedule~partial-order~strict.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构~bijection=双射=1V1-correspondence~nested-loops=嵌套循环&polyhedron=多面体.txt",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构~bijection=双射=1V1-correspondence.txt",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-isomorphism=同构.txt",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-nested-loops-polyhedron.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-2.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/bird's-eye-view-1.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view/tag-Presburger-formulas=普雷斯伯格.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view.md",
+    "dl-compiler/pipeline/polyhedral-model/bird's-eye-view",
+    "dl-compiler/pipeline/polyhedral-model/tag-lattice-point=整数网格点.md",
     "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/book-Presburger-Formulas-and-Polyhedral-Compilation.md",
+    "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/tag-schedule~partial-order~strict.md",
     "dl-compiler/pipeline/polyhedral-model/polyhedral-model.md",
     "dl-compiler/pipeline/polyhedral-model/tag-ILP=整数线性规划.txt",
     "dl-compiler/pipeline/polyhedral-model/book-Presburger-Formulas-and-Polyhedral-Compilation/tag-ILP=整数线性规划.txt",
@@ -236,8 +247,6 @@
     "dl-compiler/pipeline/polyhedral-model/未命名文件夹",
     "dl-compiler/pipeline/polyhedral-model/tag-SCoP=static-control-part.md",
     "dl-compiler/pipeline/polyhedral-model/tag-.txt",
-    "dl-compiler/pipeline/polyhedral-model/mkdocs.yml",
-    "dl-compiler/pipeline/polyhedral-model",
     "compiler/silver-bullet/tag-ad-hoc=针对具体情况临时设计的、各搞一套的、缺乏统一框架的.md",
     "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization=特化~compile-time=static.md",
     "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization=特化~compile-time=static~static-shape.md",
@@ -245,15 +254,6 @@
     "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static~static-shape.md",
     "dl-compiler/学习路径/万能锤/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~compile-time=static.md",
     "compiler/silver-bullet/tag-Futamura-projection=二村投影~partial-evaluation=部分求值~specialization~static=compile-time.md",
-    "compiler/silver-bullet/tag-minimum-cut=最小割.md",
-    "dl-compiler/学习路径/万能锤/tag-AD=autodiff={automatic=algorithmic-differentiation}=自动微分.txt",
-    "compiler/middle-end/equality/hash-consing&memoization/hash-consing&memoization.md",
-    "dl-compiler/学习路径/万能锤/tag-boundary-conversion-insertion=边界转换插入.md",
-    "dl-compiler/future/future.md",
-    "dl-compiler/future/distributed/distributed-IR.md",
-    "dl-compiler/future/distributed/tag-distributed&parallel~sharding=切分~TP=张量并行.md",
-    "dl-compiler/future/distributed/collective-communication.md",
-    "dl-compiler/future/distributed/tag-distributed&parallel~HPC=high-performance-computing=高性能计算~collective-communication=集合通信~broadcast.md",
     "compiler/back-end/code-generation/compiler-back-end.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/programming-language-IR.png",
     "dl-compiler/books&papers/新智元-深度学习的IR之争/XLA.jpeg",

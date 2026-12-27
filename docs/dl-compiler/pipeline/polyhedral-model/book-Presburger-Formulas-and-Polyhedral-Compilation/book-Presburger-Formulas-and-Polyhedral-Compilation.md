@@ -107,12 +107,12 @@ $$
 R^{-1} \circ W. \tag{6.1}
 $$
 
-Finally, only those pairs of statement instances should be retained where the first instance is executed before the second. That is, the pair needs to be a member of the order relation defined by the input schedule $S$. In other words, (6.1) needs to be intersected with this order relation, i.e.,
+Finally, only those pairs of statement instances should be retained(保留) where the first instance is executed before the second. That is, the pair needs to be a member of the order relation defined by the input schedule $S$. In other words, (6.1) needs to be intersected with this order relation, i.e.,
 $$
 (R^{-1} \circ W) \cap <_S. \tag{6.2}
 $$
 
-The write-after-read dependence relation and the write-after-write dependence relation can be similarly computed as
+The write-after-read(先写后读) dependence relation and the write-after-write dependence relation can be similarly computed as
 $$
 (W^{-1} \circ R) \cap <_S \tag{6.3}
 $$
