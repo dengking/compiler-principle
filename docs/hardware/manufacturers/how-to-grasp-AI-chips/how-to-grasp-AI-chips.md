@@ -15,12 +15,12 @@
 
 任何 AI 芯片的微架构（microarchitecture）都可以拆成三个正交决策（orthogonal design decisions），再叠加一条贯穿线：
 
-| 轴 | 关键问题 | 代表选择 |
-|---|---|---|
-| 计算组织（compute organization） | 空间并行（多 lane）还是时间并行（深流水） | GPU SIMT（Single Instruction, Multiple Threads）/ TPU 脉动阵列（systolic array）/ VLIW DSP |
-| 数据流（dataflow） | 谁驻留、谁移动 | 权重驻留（WS, weight stationary）/ 输出驻留（OS, output stationary）/ 行驻留（RS, row stationary） |
-| 存储层次（memory hierarchy） | 复用（data reuse）发生在哪一级 | 寄存器堆 / 软件管理的片上暂存（scratchpad、SRAM、on-chip buffer）/ 硬件管理的 cache |
-| **贯穿线** | **算术强度（arithmetic intensity）与 roofline（屋顶线模型）** | 每搬 1 字节能换来多少 FLOP（floating-point operation，浮点运算） |
+| 轴                          | 关键问题                                            | 代表选择                                                                               |
+| -------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 计算组织（compute organization） | 空间并行（多 lane）还是时间并行（深流水）                         | GPU SIMT（Single Instruction, Multiple Threads）/ TPU 脉动阵列（systolic array）/ VLIW DSP |
+| 数据流（dataflow）              | 谁驻留、谁移动                                         | 权重驻留（WS, weight stationary）/ 输出驻留（OS, output stationary）/ 行驻留（RS, row stationary）  |
+| 存储层次（memory hierarchy）     | 复用（data reuse）发生在哪一级                            | 寄存器堆 / 软件管理的片上暂存（scratchpad、SRAM、on-chip buffer）/ 硬件管理的 cache                      |
+| **贯穿线**                    | **算术强度（arithmetic intensity）与 roofline（屋顶线模型）** | 每搬 1 字节能换来多少 FLOP（floating-point operation，浮点运算）                                   |
 
 贯穿线最重要，因为它是**唯一能约束微架构设计**的指标：
 
