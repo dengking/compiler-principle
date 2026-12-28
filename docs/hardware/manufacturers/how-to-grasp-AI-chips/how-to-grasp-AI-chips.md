@@ -1,5 +1,5 @@
 
-# 深入理解 AI 芯片：微架构、内存模型与底层指令集
+# 深入理解 AI 芯片：微架构(microarchitecture)、内存模型与底层指令集
 
 这三件事并非并列的三个科目，而是同一垂直剖面（vertical cross-section）上的三层。要做到真正深入，需要在同一个问题上反复往下切：写一个 GEMM（General Matrix Multiplication，通用矩阵乘）→ 看它在 SM（Streaming Multiprocessor，流式多处理器）上如何调度 → 看它如何访问 HBM（High Bandwidth Memory，高带宽内存）→ 再看编译出来的 PTX（Parallel Thread Execution，NVIDIA 虚拟指令集）与 SASS（Shader Assembly，NVIDIA 真实指令集）长什么样。
 
@@ -385,3 +385,63 @@ GPU 把每个问题都分了一半给硬件：cache 帮你决定复用，一致�
 3. **命令以什么粒度下达** → 看指令集（ISA）：warp 级矩阵指令、块级 DSL、整块张量搬运，三种粒度分别对应三套编译栈（compilation stack）。
 
 换到任何新架构，先把这三件事写成一页纸，再去读文档——顺序反过来，就只剩下背参数。
+
+## 深入理解 AI 芯片，除了 微架构(microarchitecture)、内存模型与底层指令集，还有哪些
+
+问得好。前面那三层其实都在回答同一个问题：**在单颗芯片内部，一个算子如何被正确地、高效地执行**。把视野往上、往下、往旁边各挪一步，还能补上六类同样关键的维度。
+
+## 一、往下：物理与实现层
+
+这三层是任何架构讨论的前提，也是"标称数字从哪来"的答案。
+
+- **工艺与器件（process & device）**：节点（如 N5/N4/N3）、FinFET 到 GAA 的演进、阈值电压与漏电、SRAM 位元面积随节点的缩放停滞（SRAM scaling 已明显慢于逻辑缩放）。这直接解释了为什么大型 AI 芯片的片上 SRAM 容量上不去，从而逼出 HBM 与显式搬运路线。
+- **封装与集成（packaging & integration）**：CoWoS/InFO、2.5D/3D 堆叠、chiplet 与 die-to-die 接口（UCIe、NV-HBI）。HBM 的位宽上限、单封装能塞几个堆叠、良率与成本的平衡，都是在封装层决定的。
+- **供电与热（power delivery & thermal）**：PDN、IR drop、DVFS 与时钟门控、TDP 与实际功耗墙、液冷冷板（cold plate）与热点（hot spot）。Hopper 级芯片能跑到近 700 W，性能曲线的拐点常常由散热而不是晶体管决定。
+- **时钟、复位与良率（clocking, reset, yield, binning）**：时钟域划分、冗余修复（repair/ECC on SRAM）、die 屏蔽与分档（binning），决定了市场上同一型号为什么有差异。
+
+## 二、往上：系统与互连层
+
+单芯片性能只解释集群性能的一部分。规模一大，通信就变成主要约束。
+
+- **芯片间互连（interconnect）**：NVLink / NVSwitch、InfiniBand / RoCE / Ultra Ethernet、昇腾 HCCS、寒武纪的板间互连。要能回答：拓扑（fat-tree / torus / rail-optimized）、带宽与延迟、是否支持内存语义（memory semantics）与原子操作。
+- **集合通信（collective communication）**：All-Reduce / All-Gather / Reduce-Scatter 的实现、ring / tree / NVLS 算法选择，以及与计算的重叠（overlap）。
+- **通信 roofline（communication roofline）**：把第一部分那张 roofline 扩展成"计算—访存—通信"三维，判断算子受哪一种约束。
+- **内存子系统作为整体**：不只是 HBM 带宽，还有容量、ECC、内存池化与 CXL、统一内存（unified memory）与页迁移代价。
+- **I/O 与主机边界**：PCIe 代际、P2P 直连、DMA 引擎挂载位置、host↔device 拷贝的隐性开销。初学者最常见的问题就是只算 kernel 时间不算传输时间。
+
+## 三、横向：数值与架构特性层
+
+这一层决定"能算多准、能算多省"。
+
+- **数值格式（numerical formats）**：FP32/TF32/BF16/FP16/FP8（E4M3 vs E5M2）、FP4、以及微缩放格式（MXFP4/MXFP6）、块浮点（block floating point）。要能说清每种格式的动态范围与尾数位如何影响收敛，而不只是看吞吐表。
+- **量化与反量化（quantization / dequantization）**：per-tensor 与 per-block 缩放的差别、量化误差如何传播、硬件里的缩放因子单元（scale factor unit）放在哪一级流水。
+- **稀疏性（sparsity）**：2:4 结构化稀疏、非结构化稀疏、动态稀疏、稀疏索引的压缩存储与解压开销，以及"稀疏率 vs 实际加速比"为什么常常打折。
+- **算子覆盖度（operator coverage）与柔性**：卷积阵列 vs 通用矩阵单元，对 attention、动态形状（dynamic shapes）、控制流、MoE 路由的支持程度。一个只有高 GEMM 算力的芯片可能在这些负载上完全失效。
+- **确定性（determinism）**：浮点累加顺序与归约顺序是否固定，这对可复现训练（reproducibility）是硬需求，而 SIMT 与脉动阵列在这一点上差别很大。
+
+## 四、软硬件协同层：编译与运行时
+
+前面那三层是硬件侧，但"实际性能"有一半在这里。
+
+- **编译栈（compilation stack）**：图优化、算子融合（operator fusion）、layout 推导、静态内存规划、自动分块（auto-tiling/auto-scheduling）、指令调度。XLA / TVM / MLIR / Triton / CUTLASS 属于这一层。
+- **运行时与驱动（runtime & driver）**：流（stream）/ 队列 / 事件模型、kernel launch 开销、任务图与依赖调度、多流并发。
+- **编程模型（programming model）**：SIMT、块级 DSL、显式搬运式 API、图级编程，及其"表达力 vs 可优化性"的权衡。
+- **算子库与生态（kernel library & ecosystem）**：cuDNN / CUTLASS / CANN 算子库的成熟度，往往比微架构差异更能决定实际可用性能。
+
+## 五、工程与部署层
+
+- **虚拟化与多租户（virtualization & multi-tenancy）**：MIG 式硬件切分、SR-IOV、时间片调度、显存隔离。多租户下的 QoS 与性能抖动是一等公民。
+- **可靠性、可用性、可维护性（RAS）**：ECC、行/列冗余、坏点屏蔽、线上错误的静默与上报。训练大模型时，一个不能容忍错误的加速器集群几乎不可用。
+- **功能安全（functional safety）**：车规 SoC 的 ISO 26262、锁步核对（lockstep）、端到端的确定性延迟。
+- **可观测性与性能模型（observability & perforformance model）**：硬件计数器粒度、profiling 工具、能否自建解析模型（analytic model）预测性能。这一条在第二、三部分已反复出现。
+- **成本与能效（TCO & energy efficiency）**：每瓦性能（performance per watt）、每模元性能、良率与封装成本、整机与机房级供电和散热。
+
+## 六、把维度组织成一句话
+
+如果第一部分的三层回答的是"**数据如何在片内流动、顺序如何被观察、命令如何下达**"，那么补上的维度回答的是另外三个问题：
+
+- **数字从哪来、能撑多久**？→ 工艺、封装、供电、散热；
+- **算出来的东西怎么送出去、规模怎么扩**？→ 互连、集合通信、主机边界；
+- **算得有多准、多省、对什么负载有效、在真实系统里有多可靠**？→ 数值格式、稀疏、算子覆盖度、编译栈、虚拟化与 RAS。
+
+一个成熟的判断顺序大致是：先读**存储层次图与互连拓扑**（确定物理边界），再读**指令集与同步原语清单**（确定可表达性），然后核对**数值格式与算子覆盖**（确定适用范围），最后用**集群通信模型与 TCO**（确定它值不值得大规模部署）。三条原有主线并不因此被替代，它们依然是最贴近硅片、也最容易被白皮书含糊过去的那一层。

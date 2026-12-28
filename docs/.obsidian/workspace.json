@@ -216,12 +216,12 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "37796b877fa77914",
+  "active": "466029684f8ba570",
   "lastOpenFiles": [
+    "hardware/manufacturers/manufacturers.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
     "hardware/manufacturers/how-to-grasp-AI-chips",
     "compilers/compilers.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
-    "hardware/manufacturers/manufacturers.md",
     "hardware/manufacturers/Intel/x86/Book-x86-disassembly/mkdocs.yml",
     "hardware/manufacturers/Intel/x86/Book-x86-disassembly/index.md",
     "hardware/manufacturers/Intel/x86/Book-x86-disassembly/X86_Disassembly.pdf",
@@ -239,7 +239,6 @@
     "hardware/manufacturers/Intel/x86/Book-x86-assembly/index.md",
     "hardware/manufacturers/Intel/x86/Book-x86-assembly/mkdocs.yml",
     "hardware/manufacturers/Intel/x86/Book-x86-assembly/X86_Assembly.pdf",
-    "hardware/manufacturers/Intel/x86/Atomicity-on-x86/tag-atomic-instruction-atomicity-on-x86.txt",
     "hardware/manufacturers/Intel/x86/Atomicity-on-x86/index.md",
     "hardware/manufacturers/Intel/draft/assembly-language/the-relation-between-pc-and-stack-pointer.md",
     "hardware/manufacturers/Intel/draft/assembly-language/opcode.md",
