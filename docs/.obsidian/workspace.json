@@ -41,7 +41,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/how-to-grasp-AI-chips.md",
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
                 "mode": "source",
                 "source": false
               },
@@ -188,7 +188,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "hardware/manufacturers/how-to-grasp-AI-chips.md",
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -216,10 +216,11 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "466029684f8ba570",
+  "active": "37796b877fa77914",
   "lastOpenFiles": [
+    "hardware/manufacturers/how-to-grasp-AI-chips",
     "compilers/compilers.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
     "hardware/manufacturers/manufacturers.md",
     "hardware/manufacturers/Intel/x86/Book-x86-disassembly/mkdocs.yml",
     "hardware/manufacturers/Intel/x86/Book-x86-disassembly/index.md",
@@ -255,7 +256,6 @@
     "hardware/manufacturers/ARM/ARM-Assembly-Basics.md",
     "hardware/manufacturers/Intel/index.md",
     "hardware/manufacturers/index.md",
-    "hardware/manufacturer/Intel/x86/Book-x86-assembly/index.md",
     "hardware/manufacturer/Intel/draft/assembly-language/20161223233131357.png",
     "hardware/manufacturer/Intel/Register/virginia-x86-registers.png",
     "hardware/Manufacturer/Intel/draft/assembly-language/20161223233131357.png",
