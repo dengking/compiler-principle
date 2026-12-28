@@ -47,7 +47,7 @@ for (int i = 0; i < 4; i++) {
 
 - **表达力够用**：绝大多数程序的循环边界（`i < N`）和数组下标（`A[2*i + j - 1]`）都是 **仿射（Affine）** 的（即变量的线性组合加常数），恰好能用 Presburger 公式完美表达。
 
-- **绝对可判定（Decidable）**：数学家 Mojżesz Presburger 在 1929 年证明，任何 Presburger 公式的真假都可以通过算法在有限时间内自动推导出来（常用算法如 Fourier-Motzkin 消元法、Omega Test）。这意味着编译器**永远不会卡死**。
+- **绝对可判定（Decidable）**：数学家 Mojżesz Presburger 在 1929 年证明，任何 Presburger 公式的真假都可以通过算法在有限时间内自动推导出来（常用算法如 [[dl-compiler/pipeline/polyhedral-model/bird's-eye-view/Fourier-Motzkin-elimination|Fourier-Motzkin 消元法]]、Omega Test）。这意味着编译器**永远不会卡死**。
 
 ---
 
@@ -148,7 +148,3 @@ $$D_{S}=\{S[i,j]\mid 0\le i<N\land 0\le j\le i\}$$
 **MLIR Affine 方言**如何结合多面体技术优化 AI 算子
 
 告诉我你最感兴趣的方向或你的技术背景，我可以为你定制更具体的讲解。
-```
-
-这个版本只做排版标准化，原文内容、公式、代码全部保留。
-如果你想要，我还可以输出一份**精简笔记版（适合放到 Obsidian）**。

@@ -167,3 +167,40 @@ $$v(b) = \min\{c^\top x : Ax \ge b\} = \max\{y^\top b : A^\top y \le c,\ y \ge 0
 ## 边界
 
 如果“convex optimization”指 Boyd 意义上的光滑凸优化（次梯度、内点法、ADMM），那 polyhedral compilation 里几乎见不到它；核心是 LP 对偶、凸几何，以及整数性带来的非凸性和松弛，使它更靠近 integer/discrete optimization 而非 convex optimization。离散凸分析的 M-/L-凸理论是“整性 + 凸性”的正确离散类比，但与编译器主流实践还有距离。
+
+
+# Albert Cohen
+
+**Albert Cohen** is a key figure in **polyhedral compilation**, ==best known for turning the polyhedral model from a specialized loop-theory framework into practical passes, scheduling representations, and design patterns for real-world compilers==. You can walk through the core concepts and compiler architecture directly in his [PLISS 2019 Polyhedral Compilation Slides](https://pliss2019.github.io/albert_cohen_slides.pdf). [1](https://acohen.gitlabpages.inria.fr/impact/impact2020/papers/IMPACT_2020_paper_10.pdf), [2](https://pliss2019.github.io/albert_cohen_slides.pdf), [3](https://inria.hal.science/inria-00551516/en/)
+
+Core Idea: Polyhedral Compilation as a Design Pattern
+
+At its heart, polyhedral compilation treats loop nests and array accesses as geometric integer sets and affine relations rather than ad-hoc syntax rewrites: [1](https://en.wikipedia.org/wiki/Frameworks_supporting_the_polyhedral_model), [2](https://pliss2019.github.io/albert_cohen_slides.pdf), [3](https://inria.hal.science/inria-00551516/en/)
+
+- **Iteration domains:** Represent statement instances as integer sets/relations (commonly manipulated with libraries like `isl`).
+
+- **Affine schedules:** Assign logical execution dates across time and space (parallelism, vectorization, memory hierarchy) while checking dependence validity (RAW, WAR, WAW) and invertibility.
+
+- **Analytical optimization:** Frame tiling, fusion/fission, stencil optimization, and locality tuning using structured mathematical objectives instead of blind pass ordering. [1](https://www.impact-workshop.org/impact2017/papers/impact-17-a-general-compilation-algorithm-to-parallelize-and-optimize-counted-loops-with-dynamic-data-dependences_slides.pdf), [2](https://acohen.gitlabpages.inria.fr/impact/impact2020/papers/IMPACT_2020_paper_10.pdf), [3](https://pliss2019.github.io/albert_cohen_slides.pdf), [4](https://inria.hal.science/inria-00551516/en/), [5](https://en.wikipedia.org/wiki/Frameworks_supporting_the_polyhedral_model)
+
+Major Research & Systems Contributions
+
+- **Production compiler integration (Graphite & Polly):** Helped pioneer bringing polyhedral passes into mainstream toolchains—most visibly **Graphite** in GCC—and informed broader adoption alongside **Polly** in LLVM and MLIR-era affine/tensor pipelines. Review early engineering trade-offs in the [Inria Graphite Lessons Learned Paper](https://inria.hal.science/inria-00551516/en/). [1](https://acohen.gitlabpages.inria.fr/impact/impact2020/papers/IMPACT_2020_paper_10.pdf), [2](https://pliss2019.github.io/albert_cohen_slides.pdf), [3](https://inria.hal.science/inria-00551516/en/)
+
+- **Schedule trees & transformation theory:** Co-authored foundational work on **schedule trees** and loop transformation convexity/pruning/optimization (such as POPL '11 and WOPCT/IMPACT lines of work) to make multi-statement scheduling more composable and maintainable. [1](https://lirias.kuleuven.be/retrieve/505849), [2](https://www.impact-workshop.org/impact2017/papers/impact-17-a-general-compilation-algorithm-to-parallelize-and-optimize-counted-loops-with-dynamic-data-dependences_slides.pdf)
+
+- **Scalability & syntax vs. semantics:** Investigated how to keep polyhedral compilation fast and lightweight on large programs, documented in the [Google Research Scalable Polyhedral Compilation Publication](https://research.google/pubs/scalable-polyhedral-compilation-syntax-vs-semantics-10-in-the-first-round/) and the [IMPACT 2020 Paper PDF](https://acohen.gitlabpages.inria.fr/impact/impact2020/papers/IMPACT_2020_paper_10.pdf). [1](https://research.google/pubs/scalable-polyhedral-compilation-syntax-vs-semantics-10-in-the-first-round/), [2](https://acohen.gitlabpages.inria.fr/impact/impact2020/papers/IMPACT_2020_paper_10.pdf)
+
+- **Beyond static affine loops:** Co-authored work with Jie Zhao extending polyhedral analysis and code generation to **counted loops with dynamic data-dependent bounds** (useful for sparser or more irregular kernels), detailed in the [ACM CC '18 Dynamic Loops Paper](https://dl.acm.org/doi/10.1145/3178372.3179509). [1](https://dl.acm.org/doi/10.1145/3178372.3179509), [2](https://www.impact-workshop.org/impact2017/papers/impact-17-a-general-compilation-algorithm-to-parallelize-and-optimize-counted-loops-with-dynamic-data-dependences_slides.pdf)
+
+Why It Still Matters in ML & HPC
+
+Modern tensor compilers and accelerators (XLA, Halide, TVM, MLIR dialects) still wrestle with multi-level tiling, layout constraints, and scheduling composability. Cohen's framing treats polyhedral tools as a reusable _compiler design pattern_—great for exact dependence reasoning and schedule composition—while pairing them with pragmatic IRs or heuristics when control flow or compile times outgrow pure static control parts. [1](https://www.youtube.com/watch?v=mt6pIpt5Wk0&t=53), [2](https://acohen.gitlabpages.inria.fr/impact/impact2020/papers/IMPACT_2020_paper_10.pdf), [3](https://pliss2019.github.io/albert_cohen_slides.pdf), [4](https://en.wikipedia.org/wiki/Frameworks_supporting_the_polyhedral_model)
+
+Watch this overview lecture to see the geometric tiling and compiler-design intuition behind polyhedral compilation:
+
+If you want to dig deeper, let me know your **main focus**:
+
+**Theory & math** (domains, schedules, dependence legality)**Compiler internals** (schedule trees, `isl`, MLIR/LLVM integration)**Paper breakdown** (Graphite, POPL '11, or dynamic-bound loops)
+
+
