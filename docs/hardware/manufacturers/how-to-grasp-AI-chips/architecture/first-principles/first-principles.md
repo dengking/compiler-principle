@@ -30,7 +30,9 @@
 
 这就是 roofline 模型的推导来源，不是画出来的经验图。它说明：**算力越强，对带宽的要求越苛刻**；而算术强度(AI)由负载(workload，下面会进行解释)决定，不由芯片决定。所以一颗芯片的真实性能上限，往往在它出厂之前就被**目标负载**的**算术强度**锁死了。
 
-参见: [[hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline|inequality2&roofline]] 
+参见: 
+- [[hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline|inequality2&roofline]] 
+- [[hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/workload&AI|workload&AI]] 
 
 
 ### 不等式三（通信下界）：复用的次数有数学上限
