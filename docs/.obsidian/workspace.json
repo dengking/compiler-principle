@@ -41,12 +41,40 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline.md",
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "inequality2&roofline"
+              "title": "workload&AI"
+            }
+          },
+          {
+            "id": "7aa9df51aaddd245",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:/Users/dengkai/Downloads/roofline_hardware_compression_complete_guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "roofline_hardware_compression_complete_guide"
+            }
+          },
+          {
+            "id": "a647708b98856f4d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "workload&AI"
             }
           },
           {
@@ -64,7 +92,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -202,7 +230,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline.md",
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -230,10 +258,14 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "466029684f8ba570",
+  "active": "a647708b98856f4d",
   "lastOpenFiles": [
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-HBM=high-bandwidth-memory=高带宽内存.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline.md",
+    "file:/Users/dengkai/Downloads/roofline_hardware_compression_complete_guide.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-workload=荷载.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-HBM=high-bandwidth-memory=高带宽内存.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
     "file:/Users/dengkai/Downloads/roofline_log_log_intuition.md",
     "file:/Users/dengkai/Downloads/roofline_kernel_point_intuition.md",
@@ -261,13 +293,9 @@
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-BW=bandwidth=带宽~perimeter-bound-resource=周长资源.md",
     "compilers/dl-compiler/pipeline/graph-optimizer/tag-memory-wall=访存墙~bandwidth-bottleneck=memory-bound~CPU>>memory-bandwidth=带宽.txt",
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~ridge=算术强度拐点.txt",
-    "file:/Users/dengkai/Downloads/accounting_vs_design_constraint.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/stationary.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~data-reuse=数据复用.txt",
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~kernel-fusion=operator-fusion=算子融合.txt",
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~quantization=量化.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-workload=负载.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-P=computing-power=算力~FLOPS~area-bound-resource=面积资源.md",
     "hardware/manufacturers/Intel/draft/assembly-language/20161223233131357.png",
     "hardware/manufacturers/Intel/Register/virginia-x86-registers.png",
     "hardware/manufacturer/Intel/draft/assembly-language/20161223233131357.png",
