@@ -13,6 +13,20 @@
             "state": {
               "type": "markdown",
               "state": {
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/tag-latency-hiding=延迟隐藏~GPU-TLP=thread-level parallelism=线程级并行+warp=线程束+zero-overhead-context-switch=零开销切换~多开线程轮流.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "tag-latency-hiding=延迟隐藏~GPU-TLP=thread-level parallelism=线程级并行+warp=线程束+zero-overhead-context-switch=零开销切换~多开线程轮流"
+            }
+          },
+          {
+            "id": "9874db8f59eb06f3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
                 "file": "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
                 "mode": "source",
                 "source": false
@@ -22,20 +36,21 @@
             }
           },
           {
-            "id": "9874db8f59eb06f3",
+            "id": "c164dd8eed2503f2",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/how-to-grasp-AI-chips/tag-dataflow=数据流~stationary=驻留.md",
+                "file": "compilers/dl-compiler/impls/KCert/KCert.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tag-dataflow=数据流~stationary=驻留"
+              "title": "KCert"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -173,7 +188,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
+                "file": "compilers/dl-compiler/impls/KCert/KCert.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -201,44 +216,44 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "a647708b98856f4d",
+  "active": "c164dd8eed2503f2",
   "lastOpenFiles": [
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/architecture.md",
+    "compilers/dl-compiler/impls/KCert/tag-形式化验证编译器-translation-validation~KCert.md",
+    "compilers/dl-compiler/impls/KCert/tag-形式化验证编译器-translation-validation~CompCert_副本.md",
+    "compilers/compiler/applications/EDA/tag-形式化验证编译器-translation-validation~SAT+SMT~LLVM-Alive2.txt",
+    "compilers/compiler/applications/EDA/tag-形式化验证编译器-translation-validation~CompCert.txt",
+    "compilers/dl-compiler/impls/KCert/tag-形式化验证编译器-translation-validation~CompCert.md",
+    "compilers/dl-compiler/impls/KCert/tag-translation-validation~CompCert.md",
+    "compilers/dl-compiler/impls/KCert/tag-silent-bugs=静默错误.md",
+    "compilers/dl-compiler/impls/KCert/KCert.md",
+    "compilers/dl-compiler/impls/KCert/tag-SMT=satisfiability-modulo-theories=可满足性模理论~solver.md",
+    "compilers/dl-compiler/impls/KCert/tag-SMT=satisfiability-modulo-theories=可满足性模理论.md",
+    "compilers/dl-compiler/impls/KCert/tag-execution-model~formal~GPU~Rocq~Coq.md",
+    "compilers/dl-compiler/impls/KCert/tag-numerical-accuracy.md",
+    "compilers/dl-compiler/impls/KCert/tag-CompCert.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
+    "compilers/dl-compiler/impls/KCert",
+    "hardware/manufacturers/how-to-grasp-AI-chips/latency-hiding.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/systolic-array/systolic-array.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/systolic-array",
+    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/stationary.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/tag-systolic-array=脉动阵列.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-latency-hiding=延迟隐藏~GPU-TLP=thread-level parallelism=线程级并行+warp=线程束+zero-overhead-context-switch=零开销切换~多开线程轮流.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/tag-stationary=驻留~WS=weight-stationary=权重驻留.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/tag-dataflow=数据流~stationary=驻留.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-scratchpad.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-OoO=out-of-order-execution=乱序执行.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-MLP=memory-level-parallelism=内存级并行.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-cache-coherence=cache一致性~MESI=modified+ exclusive+Shared+Invalid.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-Roofline-model=屋顶线模型.txt",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-P=computing-power=算力~peak=峰值.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-P=computing-power=算力~FLOPS~area-bound-resource=面积资源.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/tag-NVIDIA-GPU~IR~PTX=Parallel-Thread-Execution.txt",
     "hardware/manufacturers/how-to-grasp-AI-chips/tag-HBM=high-bandwidth-memory=高带宽显存.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-operator=算子~GEMM=general-matrix-multiply.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-spatial=空间架构.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-temporal=时间架构.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
-    "file:/Users/dengkai/Downloads/roofline_hardware_compression_complete_guide.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-workload=荷载.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-HBM=high-bandwidth-memory=高带宽内存.md",
-    "file:/Users/dengkai/Downloads/roofline_log_log_intuition.md",
-    "file:/Users/dengkai/Downloads/roofline_kernel_point_intuition.md",
-    "file:/Users/dengkai/Downloads/roofline_ridge_point_premises.md",
-    "compilers/dl-compiler/pipeline/model-compression/model-compression.md",
-    "compilers/dl-compiler/pipeline/model-compression/tag-model-compression=模型压缩技术~pruning=剪枝~semi-structured~2-4-sparse.md",
-    "compilers/dl-compiler/pipeline/model-compression/tag-model-compression=模型压缩技术~pruning=剪枝~semi-structured~2-4-**sparse**.md",
-    "compilers/dl-compiler/pipeline/model-compression/tag-model-compression=模型压缩技术~pruning=剪枝~semi-structured~2-4-.md",
-    "compilers/dl-compiler/pipeline/model-compression/tag-model-compression=模型压缩技术~pruning=剪枝~semi-structured~.md",
-    "compilers/dl-compiler/pipeline/model-compression/tag-model-compression=模型压缩技术~pruning=剪枝~structure.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-compute-wall=算力墙.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-BW=bandwidth=带宽~shoreline=beachfront=岸线.md",
     "compilers/dl-compiler/pipeline/model-compression/tag-memory-wall=访存墙.txt",
-    "compilers/dl-compiler/pipeline/model-compression/tag-compute-wall=算力墙.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-model-compression=模型压缩技术~pruning=剪枝~.md",
     "compilers/dl-compiler/pipeline/model-compression",
     "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-FMA=fused-multiply-add=乘加融合.txt",
-    "hardware/manufacturers/NVIDIA/GPU/SASS/tag-FMA=fused-multiply-add=乘加融合.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~stationary=驻留~SRAM.txt",
-    "compilers/dl-compiler/pipeline/graph-optimizer/tag-memory-wall=访存墙~bandwidth-bottleneck=memory-bound~CPU>>memory-bandwidth=带宽.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~ridge=算术强度拐点.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/tag-AI=arithmetic-intensity=算术强度~data-reuse=数据复用.txt",
     "hardware/manufacturers/Intel/draft/assembly-language/20161223233131357.png",
     "hardware/manufacturers/Intel/Register/virginia-x86-registers.png",
     "hardware/manufacturer/Intel/draft/assembly-language/20161223233131357.png",

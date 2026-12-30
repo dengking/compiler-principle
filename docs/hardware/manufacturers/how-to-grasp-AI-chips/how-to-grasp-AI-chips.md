@@ -36,7 +36,9 @@
 
 超标量（superscalar）、乱序执行（out-of-order execution, OoO）、寄存器重命名（register renaming）、分支预测（branch prediction）、cache 一致性（cache coherence，MESI：Modified / Exclusive / Shared / Invalid）、TLB（Translation Lookaside Buffer，地址转换后备缓冲器）、内存级并行（memory-level parallelism, MLP）、Dennard 缩放失效（end of Dennard scaling）。推荐 Hennessy & Patterson《Computer Architecture: A Quantitative Approach》第 6 版的附录与第 2 章，以及 Onur Mutlu 的体系结构课程录像。
 
-**关键**：深入理解延迟隐藏（latency hiding）这个概念——GPU 是靠线程级并行（thread-level parallelism）加 warp（线程束）的零开销切换（zero-overhead context switch）来隐藏延迟，而不是靠 OoO 和粗大的 cache。所有微架构细节都是对这一条原理的展开。
+**关键**：深入理解 **延迟隐藏（latency hiding）** 这个概念——GPU 是靠线程级并行（thread-level parallelism）加 warp（线程束）的零开销切换（zero-overhead context switch）来隐藏延迟，而不是靠 OoO 和粗大的 cache。所有微架构细节都是对这一条原理的展开。
+
+
 
 ### 2.2 GPU：读白皮书只能算翻过目录，读微基准论文才算入门
 
