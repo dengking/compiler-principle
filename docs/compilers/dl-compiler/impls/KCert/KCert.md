@@ -46,7 +46,7 @@ Ask AI Mode to remember things about you for more helpful responses
 
 **KCert**（2026 年 12 月刚发布的经过形式化验证的 MLIR-to-MLIR GPU 编译器）具有**极高的前沿科研价值和明确的 AI 基础设施落地前景**，因为它直击了当前“AI Agent 自动生成 GPU 算子（Kernel）”领域最大的痛点——**幻觉与静默错误（Silent Bugs）**。 [1](https://huggingface.co/papers/2612.18795), [2](https://zhuanlan.zhihu.com/p/2116037976450916708)
 
-过去形式化验证编译器（如 CompCert）因为开发周期长、性能优化受限，大多局限于航空航天等高安全领域；但 KCert 将形式化验证（Rocq）与大模型 Agent 搜索结合，走出了一条极具商业潜力的路线： [[1](https://www.cnblogs.com/digiproto/p/17275871.html), [2](https://huggingface.co/papers/2612.18795), [3](https://zhuanlan.zhihu.com/p/2116037976450916708)]
+过去形式化验证编译器（如 CompCert）因为开发周期长、性能优化受限，大多局限于航空航天等高安全领域；但 KCert 将形式化验证（Rocq）与大模型 Agent 搜索结合，走出了一条极具商业潜力的路线： [1](https://www.cnblogs.com/digiproto/p/17275871.html), [2](https://huggingface.co/papers/2612.18795), [3](https://zhuanlan.zhihu.com/p/2116037976450916708)
 
 一、 核心前景与破局点（为什么值得看好）
 
