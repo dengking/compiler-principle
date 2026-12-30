@@ -41,16 +41,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "compilers/dl-compiler/impls/KCert/KCert.md",
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/tag-systolic-array=脉动阵列~TPU.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "KCert"
+              "title": "tag-systolic-array=脉动阵列~TPU"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -84,7 +84,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:And",
+                "query": " line:(VLIW)",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -188,7 +188,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "compilers/dl-compiler/impls/KCert/KCert.md",
+                "file": "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -216,44 +216,44 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "c164dd8eed2503f2",
+  "active": "9874db8f59eb06f3",
   "lastOpenFiles": [
-    "compilers/dl-compiler/impls/KCert/tag-fused-epilogue=融合尾声.md",
-    "compilers/dl-compiler/impls/KCert/KCert.md",
-    "compilers/dl-compiler/impls/KCert/tag-out-of-bound-access-memory=越界访问内存.txt",
-    "compilers/dl-compiler/impls/KCert/tag-accuracy-numerical-collapse=精度崩溃.md",
-    "compilers/dl-compiler/impls/KCert/tag-race-condition=竞争条件.md",
-    "compilers/dl-compiler/impls/KCert/tag-execution-model~formal~GPU~Rocq~Coq-形式化验证.md",
-    "compilers/dl-compiler/impls/KCert/tag-形式化验证编译器-translation-validation~KCert.md",
-    "compilers/dl-compiler/impls/KCert/tag-形式化验证编译器-translation-validation~CompCert_副本.md",
-    "compilers/compiler/applications/EDA/tag-形式化验证编译器-translation-validation~SAT+SMT~LLVM-Alive2.txt",
-    "compilers/compiler/applications/EDA/tag-形式化验证编译器-translation-validation~CompCert.txt",
-    "compilers/dl-compiler/impls/KCert/tag-形式化验证编译器-translation-validation~CompCert.md",
-    "compilers/dl-compiler/impls/KCert/tag-translation-validation~CompCert.md",
-    "compilers/dl-compiler/impls/KCert/tag-silent-bugs=静默错误.md",
-    "compilers/dl-compiler/impls/KCert/tag-SMT=satisfiability-modulo-theories=可满足性模理论~solver.md",
-    "compilers/dl-compiler/impls/KCert/tag-SMT=satisfiability-modulo-theories=可满足性模理论.md",
-    "compilers/dl-compiler/impls/KCert/tag-numerical-accuracy.md",
-    "compilers/dl-compiler/impls/KCert/tag-CompCert.md",
+    "compilers/compiler/front-end/lexical-analysis/regex-engine/tag-isomorphism=同构~bijection=双射=1V1-correspondence.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-VLIW=very-long-instruction-word=超长指令字~DSP.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-VLIW=very-long-instruction-word=超长指令字~DSP=digital-signal-processor.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
-    "compilers/dl-compiler/impls/KCert",
-    "hardware/manufacturers/how-to-grasp-AI-chips/latency-hiding.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/systolic-array/systolic-array.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/systolic-array",
+    "hardware/manufacturers/how-to-grasp-AI-chips/未命名.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/tag-VLIW=very-long-instruction-word=超长指令字.md",
     "hardware/manufacturers/how-to-grasp-AI-chips/stationary/stationary.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/tag-systolic-array=脉动阵列.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-latency-hiding=延迟隐藏~GPU-TLP=thread-level parallelism=线程级并行+warp=线程束+zero-overhead-context-switch=零开销切换~多开线程轮流.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/stationary/tag-stationary=驻留~WS=weight-stationary=权重驻留.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/inequality2&roofline.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-dataflow=数据流~stationary=驻留.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-OoO=out-of-order-execution=乱序执行.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-MLP=memory-level-parallelism=内存级并行.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-Roofline-model=屋顶线模型.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-NVIDIA-GPU~IR~PTX=Parallel-Thread-Execution.txt",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-HBM=high-bandwidth-memory=高带宽显存.txt",
-    "compilers/dl-compiler/pipeline/model-compression/tag-memory-wall=访存墙.txt",
-    "compilers/dl-compiler/pipeline/model-compression",
+    "compilers/compiler/learning-path/learning-path.md",
+    "compilers/compiler/books&courses/龙书/compilers-principles/Index/index.md",
+    "compilers/dl-compiler/学习路径/万能锤/万能锤.md",
+    "compilers/dl-compiler/学习路径/万能锤/tag-VLIW=very-long-instruction-word=超长指令字.md",
+    "compilers/compiler/books&courses/龙书/10-Instruction-Level-Parallelism/tag-VLIW=very-long-instruction-word=超长指令字.md",
+    "compilers/compiler/books&courses/龙书/compilers-principles/10-Instruction-Level-Parallelism/10.1-Processor-Architectures.md",
+    "compilers/compiler/books&courses/龙书/1-Introduction/1.5-Applications-of-Compiler-Technology/tag-VLIW=very-long-instruction-word=超长指令字.md",
+    "compilers/compiler/books&courses/龙书/1-Introduction/1.5-Applications-of-Compiler-Technology/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.md",
+    "compilers/compiler/books&courses/龙书/compilers-principles/1-Introduction/1.5-Applications-of-Compiler-Technology.md",
+    "compilers/dl-compiler/impls/TVM/doc/Optimization/Vectorization/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
+    "compilers/compiler/middle-end/optimization/loop-optimization/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
+    "compilers/dl-compiler/impls/Halide/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.md",
+    "compilers/compiler/middle-end/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.md",
+    "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
+    "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~SIMD=single-instruction-multiple-data=单指令多数据.txt",
+    "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~SIMD=single-instruction-multiple-data.txt",
+    "compilers/compiler/back-end/code-generation/tag-computer-architecture-SIMD=single-instruction-multiple-data-vector-machine.txt",
+    "compilers/compiler/middle-end/optimization/loop-optimization/tag-vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
+    "compilers/compiler/middle-end/optimization/loop-optimization/tag-SIMD=single-instruction-multiple-data.txt",
+    "compilers/dl-compiler/impls/Halide/tag-vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.md",
+    "compilers/dl-compiler/impls/TVM/doc/Optimization/Vectorization/tag-vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
+    "compilers/compiler/books&courses/龙书/1-Introduction/1.5-Applications-of-Compiler-Technology/tag-systolic-array=脉动阵列.md",
+    "compilers/compiler/books&courses/龙书/1-Introduction/1.5-Applications-of-Compiler-Technology/tag-HPC=high-performance-computing=高性能计算~2factor=parallelism+memory-hierarchy.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-systolic-array=脉动阵列~TPU.md",
+    "hardware/manufacturers/how-to-grasp-AI-chips/tag-NVIDIA-GPU~machine-model~CUDA-programming-model~SIMT=single-instruction-multiple-threads.txt",
+    "hardware/manufacturers/how-to-grasp-AI-chips/latency-hiding.md",
+    "compilers/dl-compiler/impls/KCert/KCert.md",
+    "compilers/dl-compiler/impls/KCert/tag-fused-epilogue=融合尾声.md",
+    "compilers/dl-compiler/impls/KCert/tag-accuracy-numerical-collapse=精度崩溃.md",
     "hardware/manufacturers/Intel/draft/assembly-language/20161223233131357.png",
     "hardware/manufacturers/Intel/Register/virginia-x86-registers.png",
     "hardware/manufacturer/Intel/draft/assembly-language/20161223233131357.png",
