@@ -50,7 +50,7 @@ Ask AI Mode to remember things about you for more helpful responses
 
 一、 核心前景与破局点（为什么值得看好）
 
-- **解决 AI 写 CUDA/GPU 算子的“信任危机”**。目前让大模型直接写 CUDA 代码，很容易出现内存越界、竞争条件（Race Condition），或者在特定输入分布下才暴露的浮点精度崩溃。KCert 让 Agent 不再盲写底层代码，而是在**经过数学证明的 Pass 库**中进行组合搜索，保证生成的每个 Kernel 都是内存安全、无数据竞争且误差界可控的。
+- **解决 AI 写 CUDA/GPU 算子的“信任危机”**。目前让大模型直接写 CUDA 代码，很容易出现内存越界、竞争条件（Race Condition），或者在特定输入分布下才暴露的浮点精度崩溃(numerical collapse)。KCert 让 Agent 不再盲写底层代码，而是在**经过数学证明的 Pass 库**中进行组合搜索，保证生成的每个 Kernel 都是内存安全、无数据竞争且误差界可控的。
 
 - **算力与搜索成本的大幅下降**。由于提取出的验证器（Validator）在 CPU 上只需几毫秒就能排除错误调度，无需实际编译和上 GPU 跑测试，使得 Agent 优化算子的 LLM API 成本降低了 **30%–41%**，单任务搜索时间直接腰斩。
 
@@ -62,13 +62,13 @@ Ask AI Mode to remember things about you for more helpful responses
 
 - **信任边界依然存在**。KCert 证明的是 MLIR 层的变换正确性，但往下的 LLVM、NVIDIA 的 `ptxas` 编译器以及 GPU 硬件本身仍是“黑盒信任”的（研究中甚至测出部分 NVIDIA 近似指令的实际误差超出了官方文档范围）。
 
-- **生态与算子覆盖度尚在早期**。对于大型复杂网络（如开启 TF32 的整网模型），由于 Pass 库尚未覆盖所有复杂的 Tile 切分和融合尾声（Fused Epilogue），目前仍打不过英伟达手工极致调优的 cuBLAS/CUTLASS 库。
+- **生态与算子覆盖度尚在早期**。对于大型复杂网络（如开启 TF32 的整网模型），由于 Pass 库尚未覆盖所有复杂的 Tile 切分和**融合尾声（Fused Epilogue）**，目前仍打不过英伟达手工极致调优的 cuBLAS/CUTLASS 库。
 
 - **工程门槛极高**。编写新的 Verified Pass 需要同时精通 GPU 底层架构、MLIR 编译原理以及 Rocq（原 Coq）形式化证明，短期内很难指望普通算法或工程团队大规模自建生态。 [1](https://zhuanlan.zhihu.com/p/2116037976450916708)
 
 三、 总结
 
-如果说过去两年是 **“AI 辅助写代码”** 的阶段，那么 KCert 代表了 **“AI 探索性能上限 + 形式化方法兜底正确性”** 的下一代 AI 编译器方向。随着各大云厂商和芯片巨头都在推自研算子与自动调优 Agent，KCert 这种**“高可靠自动算子生成底座”**的思路，极有可能在未来 1–2 年内被头部算力基础设施团队吸收并工程化落地。 [1](https://zhuanlan.zhihu.com/p/2116037976450916708)
+如果说过去两年是 **“AI 辅助写代码”** 的阶段，那么 KCert 代表了 **“AI 探索性能上限 + 形式化方法兜底正确性”** 的下一代 AI 编译器方向。随着各大云厂商和芯片巨头都在推自研算子与自动调优 Agent，KCert 这种 **“高可靠自动算子生成底座”** 的思路，极有可能在未来 1–2 年内被头部算力基础设施团队吸收并工程化落地。 [1](https://zhuanlan.zhihu.com/p/2116037976450916708)
 
 你关注 KCert 主要是出于哪方面的考虑？例如：
 
