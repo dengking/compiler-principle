@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective–budget-bipartite-graph.md",
+                "file": "compilers/dl-compiler/trade-off-graph/tradeoff-graph.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "objective–budget-bipartite-graph"
+              "title": "tradeoff-graph"
             }
           },
           {
@@ -64,7 +64,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -202,7 +202,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective–budget-bipartite-graph.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-Dennard-scaling=缩放.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -230,13 +230,25 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "9874db8f59eb06f3",
+  "active": "e951312cbf1244b6",
   "lastOpenFiles": [
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/test.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective–budget-bipartite-graph.md",
+    "file:/Users/dengkai/Documents/GitHub/Parallel-computing/docs/Distributed-computing/Theory/CAP/蒙代尔不可能三角/index.md",
+    "compilers/dl-compiler/trade-off-graph/tradeoff-graph.md",
+    "compilers/dl-compiler/impls/Halide/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
+    "compilers/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
+    "compilers/dl-compiler/impls/Halide/tagtag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
+    "compilers/compiler/impls/parser-generator/ANTLR/antlr4-allstar/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止~ANTLR.md",
+    "compilers/compiler/silver-bullet/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止~ANTLR.md",
+    "compilers/compiler/silver-bullet/approximation-ladder/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止.md",
+    "compilers/compiler/silver-bullet/approximation-ladder/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止 ~projection-approximation=投影近似.md",
+    "compilers/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-tradeoff~牺牲completeness达到soundness.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget-bipartite-graph.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test2.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test3.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/latency-hiding.md",
-    "compilers/dl-compiler/trade-off-graph/tradeoff-graph.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-片上容量.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/architecture.md",
@@ -247,27 +259,15 @@
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-MAC=multiply-accumulate=乘累加=乘加单元-VS-ALU=arithmetic-logic-unit.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-MAC=multiply-accumulate=乘累加=乘加单元-VS-ALU.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-MAC=multiply-accumulate=乘累加=乘加单元.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-MAC=multiply-accumulate=乘累加=乘加单元.md",
-    "file:/Users/dengkai/WorkBuddy/2026-12-28-16-29-25/AI加速器设计的第一性原理（形象化版）.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
     "hardware/manufacturers/dl-chips",
-    "hardware/manufacturers/dl-chips/Google-TPU/TPU.md",
     "hardware/manufacturers/dl-chips/Google-TPU",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/peak-compute&peak-bandwidth&ridge-point.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-energy~Mark-Horowitz-computing's-energy-problem.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-NVIDIA-GPU~machine-model~CUDA-programming-model~SIMT=single-instruction-multiple-threads.txt",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-microarchitecture=微架构.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-memory-wall.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-DSA=domain-specific-architecture=领域专用架构.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-MAC=multiply-accumulate=乘累加.md",
     "compilers/dl-compiler/impls/TVM/doc/Optimization/Vectorization/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
     "compilers/compiler/middle-end/optimization/loop-optimization/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
     "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
     "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~SIMD=single-instruction-multiple-data=单指令多数据.txt",
-    "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~SIMD=single-instruction-multiple-data.txt",
     "hardware/manufacturers/Intel/draft/assembly-language/20161223233131357.png",
     "hardware/manufacturers/Intel/Register/virginia-x86-registers.png",
     "hardware/manufacturer/Intel/draft/assembly-language/20161223233131357.png",
