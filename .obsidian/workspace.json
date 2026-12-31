@@ -183,6 +183,7 @@
   },
   "active": "d8afb02ac5455417",
   "lastOpenFiles": [
+    "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-能效=energy-efficiency=power.md",
     "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-P=performance=computing-power=算力~FLOPS~peak=峰值.md",
     "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test4.md",
     "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/未命名.md",
@@ -209,7 +210,6 @@
     "docs/compilers/dl-compiler/tradeoff-graph",
     "docs/compilers/dl-compiler/trade-off-graph/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
     "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "docs/compilers/dl-compiler/impls/Halide/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
     "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge",
     "docs/hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/未命名",
     "docs/hardware/manufacturers/dl-chips/T-Head/真武-PPU/tag-PPU=parallel-processing-unit=并行处理器~inference.txt",
