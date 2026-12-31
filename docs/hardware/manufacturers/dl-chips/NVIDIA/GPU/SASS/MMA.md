@@ -269,4 +269,4 @@ CUDA C++ (WMMA/CUTLASS) → PTX (mma.sync / wgmma) → SASS (HMMA/IMMA/DMMA/...)
 
 ### 延伸阅读（仓库内）
 
-- [GPU 架构、计算特性与深度学习](../Architecture&Computation&DNN/index.md)
+- [GPU 架构、计算特性与深度学习](hardware/manufacturers/dl-chips/NVIDIA/GPU/Architecture&Computation&DNN/index.md)

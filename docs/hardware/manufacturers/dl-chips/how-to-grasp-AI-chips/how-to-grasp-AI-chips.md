@@ -28,7 +28,7 @@
 - 峰值带宽（peak bandwidth）= HBM 通道数 × 位宽 × 速率；
 - 二者之比就是这台机器的 ridge point（拐点算力比）。H100 SXM5 约 3.35 TB/s HBM3、约 989 TFLOPS BF16 稠密（dense），ridge point 约 300 FLOP/Byte。**任何想把利用率显著提上去的优化，第一步都是先把这个数算出来。**
 
-另一个约束是能量。经典数据（Horowitz，45 nm，0.9 V）给出：32 位整数加约 0.1 pJ；32 位 SRAM（Static Random-Access Memory，静态随机存取存储器）读约 5 pJ；32 位 DRAM（Dynamic Random-Access Memory，动态随机存取存储器）读约 640 pJ，是 SRAM 读的约 128 倍。这就是为什么所有 DSA（Domain-Specific Architecture，领域专用架构）都极力把数据复用做在寄存器或 SRAM 里，以及为什么脉动阵列的数据流设计（dataflow design）比"算得快"更重要。
+另一个约束是能量。经典数据（Horowitz，45 nm，0.9 V）给出：32 位整数加约 0.1 pJ；32 位 SRAM（Static Random-Access Memory，静态随机存取存储器）读约 5 pJ；32 位 DRAM（Dynamic Random-Access Memory，动态随机存取存储器）读约 640 pJ，是 SRAM 读的约 128 倍。这就是为什么所有 DSA（Domain-Specific Architecture，领域专用架构）都极力把数据复用做在寄存器或 SRAM 里，以及为什么脉动阵列的数据流设计（dataflow design）比"算得快"更重要。具体参见[[hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy|energy]] 。
 
 ## 二、微架构层：从 SIMT 到脉动阵列
 
@@ -36,7 +36,7 @@
 
 超标量（superscalar）、乱序执行（out-of-order execution, OoO）、寄存器重命名（register renaming）、分支预测（branch prediction）、cache 一致性（cache coherence，MESI：Modified / Exclusive / Shared / Invalid）、TLB（Translation Lookaside Buffer，地址转换后备缓冲器）、内存级并行（memory-level parallelism, MLP）、Dennard 缩放失效（end of Dennard scaling）。推荐 Hennessy & Patterson《Computer Architecture: A Quantitative Approach》第 6 版的附录与第 2 章，以及 Onur Mutlu 的体系结构课程录像。
 
-**关键**：深入理解 **延迟隐藏（latency hiding）** 这个概念——GPU 是靠线程级并行（thread-level parallelism）加 warp（线程束）的零开销切换（zero-overhead context switch）来隐藏延迟，而不是靠 OoO 和粗大的 cache。所有微架构细节都是对这一条原理的展开。
+**关键**：深入理解 **延迟隐藏（latency hiding）** 这个概念——GPU 是靠线程级并行（thread-level parallelism）加 warp（线程束）的零开销切换（zero-overhead context switch）来隐藏延迟，而不是靠 OoO 和粗大的 cache。所有微架构细节都是对这一条原理的展开。参见 [[hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/latency-hiding|latency-hiding]]。
 
 
 

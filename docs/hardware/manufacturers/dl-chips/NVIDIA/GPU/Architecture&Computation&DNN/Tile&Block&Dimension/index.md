@@ -381,7 +381,7 @@ graph TB
 - **TileLang** 进一步把 Warp/fragment tile、存储层次搬运、软件流水线也暴露出来，让你更贴近硬件多级 tile；
 - **Helion** 则反方向再抬高一层：你只声明 tile 迭代空间，连 tile size 都可以交给自动调优搜索，最终生成 Triton Kernel。
 
-> 各 DSL 的详细定位与选型，见 [GPU Kernel DSL 总览](../index.md)。
+> 各 DSL 的详细定位与选型，见 [GPU Kernel DSL 总览](hardware/manufacturers/dl-chips/NVIDIA/GPU/Architecture&Computation&DNN/index.md)。
 
 ---
 
@@ -418,7 +418,7 @@ Tile 要从三层理解，且必须【自底向上】：
 
 ### 延伸阅读
 
-- [GPU Kernel DSL 总览](../index.md)
+- [GPU Kernel DSL 总览](hardware/manufacturers/dl-chips/NVIDIA/GPU/Architecture&Computation&DNN/index.md)
 - [GPU 计算基础（存储层次、SIMT、Tensor Core）](../../../Hardware/GPU-computation/index.md)
 - [算子级优化](../../Optimization/Operator-Level-Optimization/index.md)
 - [指令级优化（mma / wgmma / cp.async / TMA）](../../Optimization/Instruction-Optimization/index.md)
