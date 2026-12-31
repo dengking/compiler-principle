@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy-efficiency.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "objective–budget"
+              "title": "energy-efficiency"
             }
           },
           {
@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test4.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "first-principles"
+              "title": "test4"
             }
           },
           {
@@ -55,16 +55,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-systolic-array=脉动阵列~TPU.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tag-systolic-array=脉动阵列~TPU"
+              "title": "objective–budget"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -98,7 +98,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": " line:(不可能)",
+                "query": " line:(能效)",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -126,7 +126,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 681.7890625
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "62db58767f8dd99f",
@@ -202,7 +203,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test4.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -230,11 +231,26 @@
       "masking-as-md:Open text file": false
     }
   },
-  "active": "9874db8f59eb06f3",
+  "active": "e951312cbf1244b6",
   "lastOpenFiles": [
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test3.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test4.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-systolic-array=脉动阵列~TPU.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/peak-compute&peak-bandwidth&ridge-point.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-P=performance=computing-power=算力~FLOPS~peak=峰值.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~PPA=(power=功耗+performance=算力+area=面积).md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test3.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-P=performance=computing-power=算力~FLOPS~peak=峰值.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-P=performance=computing-power=算力~FLOPS~area-bound-resource=面积资源.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-P=computing-power=算力~FLOPS~peak=峰值.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-液冷.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-能效=energy-efficiency.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-能效=energy-efficiency.md",
+    "tag-能效=energy-efficiency.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy-efficiency.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
+    "file:/Users/dengkai/Downloads/chip_energy_efficiency.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-Dennard-scaling=缩放.md",
     "compilers/dl-compiler/trade-off-graph/tradeoff-graph.md",
     "compilers/dl-compiler/tradeoff-graph/tradeoff-graph.md",
@@ -242,24 +258,9 @@
     "compilers/dl-compiler/tradeoff-graph/tag-SuperPod=超级节点.md",
     "compilers/dl-compiler/tradeoff-graph",
     "compilers/dl-compiler/trade-off-graph/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
     "file:/Users/dengkai/Documents/GitHub/Parallel-computing/docs/Distributed-computing/Theory/CAP/蒙代尔不可能三角/index.md",
     "compilers/dl-compiler/impls/Halide/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "compilers/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "compilers/dl-compiler/impls/Halide/tagtag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "compilers/compiler/impls/parser-generator/ANTLR/antlr4-allstar/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止~ANTLR.md",
-    "compilers/compiler/silver-bullet/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止~ANTLR.md",
-    "compilers/compiler/silver-bullet/approximation-ladder/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止.md",
-    "compilers/compiler/silver-bullet/approximation-ladder/tag-approximation-ladder=近似阶梯~tradeoff-precision=精度-for-feasibility=主动放弃精度换取可行性可终止 ~projection-approximation=投影近似.md",
-    "compilers/compiler/books&courses/南京大学-软件分析/data-flow-analysis-I/tag-tradeoff~牺牲completeness达到soundness.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test2.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/latency-hiding.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-片上容量.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/architecture.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-低频率+大并行.md",
     "hardware/manufacturers/dl-chips",
     "hardware/manufacturers/dl-chips/Google-TPU",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
