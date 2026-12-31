@@ -9,7 +9,7 @@ DL 芯片的“不可能多边形”可以系统化：先把它拆成**目标层
 ### 图 1 · 二分图本体（只画结构，不画冲突）
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph OBJ["目标层 · Objectives（想要的东西）"]
         direction LR
         P["P · 算力"]
