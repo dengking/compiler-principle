@@ -27,12 +27,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective–budget-bipartite-graph.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "first-principles"
+              "title": "objective–budget-bipartite-graph"
+            }
+          },
+          {
+            "id": "e951312cbf1244b6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-Dennard-scaling=缩放.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "tag-Dennard-scaling=缩放"
             }
           },
           {
@@ -84,8 +98,8 @@
             "state": {
               "type": "search",
               "state": {
-                "query": " line:(VLIW)",
-                "matchingCase": true,
+                "query": " line:(不可能)",
+                "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
                 "extraContext": false,
@@ -188,7 +202,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
+                "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective–budget-bipartite-graph.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -218,14 +232,27 @@
   },
   "active": "9874db8f59eb06f3",
   "lastOpenFiles": [
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/architecture.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/test.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective–budget-bipartite-graph.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/how-to-grasp-AI-chips.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/latency-hiding.md",
+    "compilers/dl-compiler/trade-off-graph/tradeoff-graph.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/first-principles.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-片上容量.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/architecture.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-低频率+大并行.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-chiplet.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-Dennard-scaling=缩放.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-Dennard-scaling=缩放.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-MAC=multiply-accumulate=乘累加=乘加单元-VS-ALU=arithmetic-logic-unit.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-MAC=multiply-accumulate=乘累加=乘加单元-VS-ALU.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/tag-MAC=multiply-accumulate=乘累加=乘加单元.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-MAC=multiply-accumulate=乘累加=乘加单元.md",
+    "file:/Users/dengkai/WorkBuddy/2026-12-28-16-29-25/AI加速器设计的第一性原理（形象化版）.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/first-principles/workload&AI.md",
     "hardware/manufacturers/dl-chips",
     "hardware/manufacturers/dl-chips/Google-TPU/TPU.md",
     "hardware/manufacturers/dl-chips/Google-TPU",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/latency-hiding.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/peak-compute&peak-bandwidth&ridge-point.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-energy~Mark-Horowitz-computing's-energy-problem.md",
@@ -236,19 +263,6 @@
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-DSA=domain-specific-architecture=领域专用架构.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-MAC=multiply-accumulate=乘累加.md",
-    "compilers/compiler/front-end/lexical-analysis/regex-engine/tag-isomorphism=同构~bijection=双射=1V1-correspondence.md",
-    "hardware/manufacturers/how-to-grasp-AI-chips/tag-VLIW=very-long-instruction-word=超长指令字~DSP.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-VLIW=very-long-instruction-word=超长指令字~DSP=digital-signal-processor.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/stationary/tag-VLIW=very-long-instruction-word=超长指令字.md",
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/stationary/stationary.md",
-    "compilers/compiler/learning-path/learning-path.md",
-    "compilers/compiler/books&courses/龙书/compilers-principles/Index/index.md",
-    "compilers/dl-compiler/学习路径/万能锤/万能锤.md",
-    "compilers/dl-compiler/学习路径/万能锤/tag-VLIW=very-long-instruction-word=超长指令字.md",
-    "compilers/compiler/books&courses/龙书/10-Instruction-Level-Parallelism/tag-VLIW=very-long-instruction-word=超长指令字.md",
-    "compilers/compiler/books&courses/龙书/compilers-principles/10-Instruction-Level-Parallelism/10.1-Processor-Architectures.md",
-    "compilers/compiler/books&courses/龙书/1-Introduction/1.5-Applications-of-Compiler-Technology/tag-VLIW=very-long-instruction-word=超长指令字.md",
-    "compilers/compiler/books&courses/龙书/1-Introduction/1.5-Applications-of-Compiler-Technology/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.md",
     "compilers/dl-compiler/impls/TVM/doc/Optimization/Vectorization/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
     "compilers/compiler/middle-end/optimization/loop-optimization/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",
     "compilers/compiler/back-end/code-generation/tag-computer-architecture~vector-machines~vectorization=向量化~SIMD=single-instruction-multiple-data=单指令多数据.txt",

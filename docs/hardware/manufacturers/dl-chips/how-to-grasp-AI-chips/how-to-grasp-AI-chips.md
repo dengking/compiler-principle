@@ -1,6 +1,13 @@
 
 # 深入理解 AI 芯片：微架构(microarchitecture)、内存模型与底层指令集
 
+芯片的要素: 功耗(散热)、芯片的成本(良率)、算力(性能)、带宽
+
+我们都想制造出功耗低、性能高、成本低的芯片
+
+从难以逾越的物理规律来理解它的演进
+
+
 这三件事并非并列的三个科目，而是同一垂直剖面（vertical cross-section）上的三层。要做到真正深入，需要在同一个问题上反复往下切：写一个 GEMM（General Matrix Multiplication，通用矩阵乘）→ 看它在 SM（Streaming Multiprocessor，流式多处理器）上如何调度 → 看它如何访问 HBM（High Bandwidth Memory，高带宽内存）→ 再看编译出来的 PTX（Parallel Thread Execution，NVIDIA 虚拟指令集）与 SASS（Shader Assembly，NVIDIA 真实指令集）长什么样。
 
 三层的分工可以先记成一句话：**微架构决定"数据如何流动"，内存模型决定"什么顺序可被观察"，指令集决定"你如何向它下命令"。**
