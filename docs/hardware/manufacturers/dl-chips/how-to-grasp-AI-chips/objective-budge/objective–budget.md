@@ -72,7 +72,7 @@ flowchart LR
 
 | 符号    | 目标  | 英文                                                                  | 定义（到底想要什么）                              | 计量与形式                              | 方向            | 地位  | 主要争用预算 |
 | ----- | --- | ------------------------------------------------------------------- | --------------------------------------- | ---------------------------------- | ------------- | --- | ------ |
-| **P** | 算力  | **Compute / Throughput**（Peak Compute；PPA 中的 *Performance*）         | 单位时间能完成的张量运算量，决定训练/推理的速度上限              | 峰值 TFLOPS（稠密/稀疏）、有效 tokens/s       | 越大越好          | 主顶点 | ①②⑤    |
+| **P** | 算力  | **Compute / Throughput**<br>Peak Compute；<br>PPA 中的 *Performance*   | 单位时间能完成的张量运算量，决定训练/推理的速度上限              | 峰值 TFLOPS（稠密/稀疏）、有效 tokens/s       | 越大越好          | 主顶点 | ①②⑤    |
 | **W** | 能效  | **Energy Efficiency**（Perf/Watt、perf/W；PPA 中的 *Power*，本文取其倒数）       | 每瓦电换来的算力或吞吐，决定同一机柜里能放几张卡                | TFLOPS/W、tokens/J、PUE 后实测          | 越大越好          | 主顶点 | ①③⑤    |
 | **B** | 带宽  | **Memory Bandwidth**（HBM bandwidth、off-chip I/O bandwidth）          | 单位时间能搬进/搬出计算单元的数据量，含片外带宽与片上容量           | HBM TB/s、SRAM TB/s、容量 GB           | 越大越好          | 主顶点 | ①②③⑤   |
 | **G** | 通用  | **Generality / Programmability**（operator coverage、programmability） | 对未预见算子、数据类型、模型的编程支持面（注意：是“支持面的宽度”，不是性能） | 算子覆盖率、编程模型（CUDA/Triton/DSL）、模型迁移成本 | 越宽越好          | 主顶点 | ②④     |

@@ -57,7 +57,10 @@
               "state": {
                 "file": "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "objective–budget"
@@ -126,7 +129,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 347.546875
+    "width": 406.890625
   },
   "right": {
     "id": "62db58767f8dd99f",
@@ -232,8 +235,11 @@
   },
   "active": "c164dd8eed2503f2",
   "lastOpenFiles": [
-    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy-efficiency.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-precision=精度.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/objective–budget.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/tag-off-chip.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/architecture/tag-on-chip=片上~memory~cache=缓存~SRAM=static-RAM=手边的草稿纸.md",
+    "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/energy-efficiency.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/energy/tag-能效=energy-efficiency=power.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge/test4.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/tag-systolic-array=脉动阵列~TPU.md",
@@ -255,10 +261,7 @@
     "compilers/dl-compiler/trade-off-graph/tradeoff-graph.md",
     "compilers/dl-compiler/tradeoff-graph/tradeoff-graph.md",
     "compilers/dl-compiler/tradeoff-graph/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "compilers/dl-compiler/tradeoff-graph/tag-SuperPod=超级节点.md",
     "compilers/dl-compiler/tradeoff-graph",
-    "compilers/dl-compiler/trade-off-graph/tag-tradeoff~mundellian-trilemma=三元悖论=impossible-trinity=不可能三角~Halide~triangle-tradeoff=three-way=三角权衡~parallelism=并行性~locality=局部性~redundant-work=冗余计算.md",
-    "file:/Users/dengkai/Documents/GitHub/Parallel-computing/docs/Distributed-computing/Theory/CAP/蒙代尔不可能三角/index.md",
     "hardware/manufacturers/dl-chips/how-to-grasp-AI-chips/objective-budge",
     "hardware/manufacturers/dl-chips",
     "hardware/manufacturers/dl-chips/Google-TPU",
